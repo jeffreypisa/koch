@@ -12,8 +12,9 @@ return [
         'topbar'=>'', // optional content, no empty bar
     ],
     'icons' => ['regular','light','solid','brands'],
-    'images' => ['koch-area-feature'=>[2000,962,true], 'blanco-card'=>[900,600,true], 'blanco-wide'=>[1600,900,true], 'koch-hero'=>[1400,1068,true], 'koch-banner'=>[1800,900,true], 'koch-portret'=>[900,1200,true], 'koch-menu-preview'=>[764,922,true]],
+    'images' => ['koch-map'=>[1200,1164,true], 'koch-area-feature'=>[2000,962,true], 'blanco-card'=>[900,600,true], 'blanco-wide'=>[1600,900,true], 'koch-hero'=>[1400,1068,true], 'koch-banner'=>[1800,900,true], 'koch-portret'=>[900,1200,true], 'koch-menu-preview'=>[764,922,true]],
     'image_ratios' => [
+        'koch-map'=>['w'=>367,'h'=>356,'label'=>'Koch kaartachtergrond'],
         'koch-area-feature'=>['w'=>722,'h'=>347,'label'=>'Rechtsgebied tabfoto'],
         'koch-menu-preview'=>['w'=>382,'h'=>461,'label'=>'Koch menufoto'],
         '2x1'=>['w'=>2,'h'=>1,'label'=>'Panorama 2:1'],
@@ -24,7 +25,7 @@ return [
         '3x4'=>['w'=>3,'h'=>4,'label'=>'Portret 3:4'],
         '16x9'=>['w'=>16,'h'=>9,'label'=>'Breed'],
     ],
-    'image_size_ratios' => ['koch-area-feature'=>'koch-area-feature', 'blanco-card'=>'3x2', 'blanco-wide'=>'16x9','koch-hero'=>'koch-hero','koch-banner'=>'2x1','koch-portret'=>'3x4','koch-menu-preview'=>'koch-menu-preview'],
+    'image_size_ratios' => ['koch-map'=>'koch-map', 'koch-area-feature'=>'koch-area-feature', 'blanco-card'=>'3x2', 'blanco-wide'=>'16x9','koch-hero'=>'koch-hero','koch-banner'=>'2x1','koch-portret'=>'3x4','koch-menu-preview'=>'koch-menu-preview'],
     'modules' => ['archive_filters'=>true,'search'=>true,'image_crops'=>true,'svg_uploads'=>true,'gallery'=>true,'templates'=>false,'inpage_nav'=>false,'video'=>false,'motion'=>false,'bars'=>false,'forms'=>true],
     'archives' => ['koch_kennis'=>['post_type'=>'koch_kennis','title'=>'Kennisoverzicht','per_page'=>9,'load'=>'more','search'=>true,'sort'=>true,'filters'=>['rechtsgebied'=>['name'=>'rechtsgebied','label'=>'Rechtsgebied','type'=>'select','source'=>'taxonomy']]]], // Register site-owned public CPTs, then configure their AJAX archives here.
     'single' => [], // Metadata and related content per site-owned CPT.

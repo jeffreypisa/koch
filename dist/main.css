@@ -14426,14 +14426,31 @@ body.admin-bar .header-takeover-menu {
   padding: 0;
   position: relative;
 }
-.koch-has-takeover .koch-menu-toggle:before {
+.koch-has-takeover .koch-menu-toggle:before, .koch-has-takeover .koch-menu-toggle:after {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../images/menu/menu.svg") no-repeat center;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+.koch-has-takeover .koch-menu-toggle:before {
+  background-image: url("../images/menu/menu.svg");
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+.koch-has-takeover .koch-menu-toggle:after {
+  background-image: url("../images/menu/close.svg");
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.65);
 }
 .koch-has-takeover.takeovermenu-open .koch-menu-toggle:before {
-  background-image: url("../images/menu/close.svg");
+  opacity: 0;
+  transform: rotate(90deg) scale(0.65);
+}
+.koch-has-takeover.takeovermenu-open .koch-menu-toggle:after {
+  opacity: 1;
+  transform: rotate(0) scale(1);
 }
 .koch-has-takeover.takeovermenu-open .header {
   position: fixed;
@@ -14845,5 +14862,146 @@ body.admin-bar .header-takeover-menu {
   }
   .koch .card:hover > .overflow-hidden img, .koch .koch-location:hover > .overflow-hidden img {
     transform: scale(1.035);
+  }
+}
+.koch .btn[class*=btn-outline-]:not(.header-takeover-toggle) {
+  background-color: transparent;
+  background-image: linear-gradient(var(--bs-btn-hover-bg), var(--bs-btn-hover-bg));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: left center;
+}
+.koch .btn[class*=btn-outline-]:not(.header-takeover-toggle):is(:hover, :focus-visible, :active):not(:disabled):not(.disabled):not([aria-disabled=true]) {
+  background-size: 100% 100%;
+  color: var(--bs-btn-hover-color);
+  border-color: var(--bs-btn-hover-border-color);
+}
+
+.koch .koch-form-image {
+  position: relative;
+}
+.koch .koch-form-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.koch .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-el-group .ff-el-form-control {
+  min-height: 48px;
+  background: #f3f3f3;
+  border-color: #e2e2e2;
+  font-size: 1rem;
+  box-shadow: none;
+}
+.koch .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-el-group textarea.ff-el-form-control {
+  min-height: 150px;
+}
+.koch .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-el-group .ff-el-form-control:focus {
+  background: #f3f3f3;
+  border-color: #12806b;
+  box-shadow: 0 0 0 0.2rem rgba(18, 128, 107, 0.1215686275);
+}
+.koch .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-el-is-error .ff-el-form-control {
+  border-color: #c83a3a;
+}
+.koch .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-el-is-error .ff-el-form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(200, 58, 58, 0.1215686275);
+}
+.koch .header-inline-nav-link, .koch .koch-footer li a {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom/0 1px;
+}
+.koch .header-inline-nav-link:is(:hover, :focus-visible), .koch .koch-footer li a:is(:hover, :focus-visible) {
+  background-size: 100% 1px;
+  text-decoration: none;
+}
+@media (max-width: 991.98px) {
+  .koch .koch-hero-copy:after {
+    display: none;
+  }
+  .koch .koch-hero-actions {
+    margin: 2rem -2rem -2rem;
+    padding: 1.5rem 2rem;
+    background: #f3f3f3;
+  }
+  .koch .koch-form-image {
+    height: 260px;
+    max-height: none;
+  }
+}
+@media (max-width: 575.98px) {
+  .koch .koch-hero-actions > .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .koch .koch-area-tabs .koch-area-nav a {
+    font-size: 0.875rem;
+    padding: 0.85rem 0.65rem;
+    gap: 0.4rem;
+    min-height: 56px;
+  }
+}
+
+.koch-takeover {
+  overscroll-behavior: contain;
+}
+.koch-takeover .koch-menu-primary a {
+  align-self: flex-start;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom/0 1px;
+}
+.koch-takeover .koch-menu-primary a:is(:hover, :focus-visible) {
+  background-size: 100% 1px;
+}
+@media (max-width: 575.98px) {
+  .koch-takeover .koch-menu-area {
+    font-size: 0.875rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    padding: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .koch .btn[class*=btn-outline-]:not(.header-takeover-toggle) {
+    transition: background-size 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease, border-color 0.28s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .koch-has-takeover .koch-menu-toggle:before, .koch-has-takeover .koch-menu-toggle:after {
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+  }
+  .koch .header-inline-nav-link, .koch .koch-footer li a, .koch-takeover .koch-menu-primary a {
+    transition: background-size 0.3s ease, color 0.25s ease;
+  }
+  .koch-takeover .koch-menu-panel a, .koch .koch-area-nav a span {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .koch .koch-photo-banner > img {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .koch .fluentform .ff-el-form-control {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .koch .fluentform .ff-btn-submit {
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .koch-has-takeover .koch-menu-toggle:hover {
+    transform: scale(1.04);
+  }
+  .koch-takeover .koch-menu-panel a:hover {
+    transform: translateX(3px);
+  }
+  .koch .koch-area-nav a:hover span {
+    transform: translate(2px, -2px);
+  }
+  .koch .koch-photo-banner:hover > img {
+    transform: scale(1.015);
+  }
+  .koch .fluentform .ff-btn-submit:hover {
+    background: #3b3f40;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.0509803922);
   }
 }

@@ -2,6 +2,10 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.15.4 — 2026-10-31
+
+- Verfijn Figma-responsive gedrag, animeer hamburger en outlineknoppen en verbeter formulier- en linkinteracties
+
 ## 1.15.3 — 2026-10-31
 
 - Geef kaarten een zachte hoverlift en schaduw met subtiele beeldzoom binnen de bestaande uitsnede

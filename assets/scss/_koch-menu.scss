@@ -1,8 +1,12 @@
 .koch-has-takeover {
  .header-inline-nav {gap:1.1rem;}
  .koch-menu-toggle {font-size:0!important;width:44px;height:44px;border:0!important;background:transparent!important;box-shadow:none;padding:0;position:relative;}
- .koch-menu-toggle:before {content:'';position:absolute;inset:0;background:url('../images/menu/menu.svg') no-repeat center;}
- &.takeovermenu-open .koch-menu-toggle:before {background-image:url('../images/menu/close.svg');}
+ .koch-menu-toggle:before,.koch-menu-toggle:after {content:'';position:absolute;inset:0;background-repeat:no-repeat;background-position:center;pointer-events:none;}
+ .koch-menu-toggle:before {background-image:url('../images/menu/menu.svg');opacity:1;transform:rotate(0) scale(1);}
+ .koch-menu-toggle:after {background-image:url('../images/menu/close.svg');opacity:0;transform:rotate(-90deg) scale(.65);}
+ &.takeovermenu-open .koch-menu-toggle:before {opacity:0;transform:rotate(90deg) scale(.65);}
+ &.takeovermenu-open .koch-menu-toggle:after {opacity:1;transform:rotate(0) scale(1);}
+
  &.takeovermenu-open .header {position:fixed;inset-inline:0;top:var(--blanco-adminbar-visible,0px);background:#fff!important;}
  .header .main-nav {background:#fff;}
 }
