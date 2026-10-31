@@ -16,7 +16,7 @@ try {
     $areas=WebsiteContent::active_areas();
     $check(array_keys($areas)===['contact','pages','notfound'],'Only active, ordered areas');
     $fields=[];foreach($areas as $area)$fields+=$area['fields'];
-    $check(count($fields)===10,'Explicit content allowlist');
+    $check(count($fields)===12 && isset($fields['field_koch_footer_tekst'],$fields['field_koch_footer_link']),'Explicit Koch content allowlist includes the two editable footer fields');
     $values=['field_blanco_telefoon'=>'012 345 6789','field_blanco_email'=>'example@example.com','field_blanco_niet_gevonden_titel'=>'Find your way','field_blanco_socials'=>[['field_blanco_social_naam'=>'Example','field_blanco_social_url'=>'https://example.com/']]];
     WebsiteContent::store($values);
     $data=WebsiteContent::data();

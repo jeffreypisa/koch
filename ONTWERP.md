@@ -1,116 +1,29 @@
-# Ontwerpafspraken — Koch Notarissen
+# Koch Notarissen — ontwerpkeuzes
 
-Status: **nog in te vullen**. Dit document bevat geen goedgekeurde Figma-keuzes.
+Blanco-basis 1.13.1. Zelfstandige installatie: https://koch.tst:8890/.
+Figma: https://www.figma.com/design/xNfJlSiMN5xyB4ekfrxPOB/Koch-Def--Copy-?node-id=0-1
+Gelezen op 31 oktober 2026. Homepage 1:2856; rechtsgebied 1:3498; kleuren 29:22616.
 
-- Project: Koch Notarissen (`koch`)
-- Lokale website: http://localhost:8893/
-- Blanco-basis bij de start: 1.13.1
-- Figma-bestand / afgesproken versie of datum: **nog invullen**
-- Desktop-frames / node-links: **nog invullen**
-- Mobiele frames / node-links: **nog invullen**
-- Ontbrekende schermen, toestanden of open vragen: **nog invullen**
+## Visuele bronnen en keuzes
 
-Werk dit projectdocument bij; vul het bronsjabloon in `docs/templates/` niet met klantgegevens. De werkwijze staat in `docs/FIGMA-STARTCHECK.md`. Ongewijzigde starterwaarden zijn geen automatisch gekozen Figma-waarden.
+Scope One 400 voor koppen; Source Sans Pro 300/400/600/700 voor tekst/knoppen. Lokaal gehost, geen externe fontaanvragen. Desktopkop 45px; H3 29px. Mobiel schaalbaar met rem/clamp. Bootstrap lg op 992px blijft behouden; desktopcontainer 1200px bij Figma 1440px. Gewone stroken 100px desktop, 64px tablet en 48px mobiel; collectiegap en kaartpadding apart.
 
-## 1. Kleuren en contrast
+Familie koraal #FD897F; onroerend turquoise #15AF97; erfrecht donkergroen #12806B; onderneming geel #F5CD31. Tekst #505456, footer #3B3F40, rustig vlak #F3F3F3. Kleurthema uit de pagina-hiërarchie / vaste rechtsgebiedslugs, geen kleurvelden. Op gekleurde kaarten donkere tekst voor leesbaarheid; labels donkergroen.
 
-| Rol | Figma-keuze / bronverwijzing | Toepassing en relevante toestanden |
-| --- | --- | --- |
-| Primaire actiekleur | Nog invullen | Knoppen, links, hover, focus en actief |
-| Secundaire kleur | Nog invullen | Bewuste tweede rol, inclusief contrast |
-| Bodytekst en pagina-achtergrond | Nog invullen | Gewone tekst en basisondergrond |
-| Subtiele, lichte en donkere vlakken | Nog invullen | Strook-, kaart- en footerachtergronden |
-| Aanvullende rollen | Nog invullen of expliciet niet nodig | Alleen als Figma ze werkelijk gebruikt |
+## Beelden en opbouw
 
-Code: `assets/scss/settings/_design.scss` voor Bootstrap-variabelen; `config/theme.php` → `presentation` kiest achtergrondrollen. Voor een nieuwe rol ook de Sass-map en toegestane rollen in `src/Sections.php` controleren.
+Originele Figma-assets worden lokaal gedownload en foto's in de eigen mediabibliotheek geïmporteerd. Geen demo-media. Hoofdbeeld: koch-hero, 709:541, geregistreerd 1400×1068. Foto-/paginastrip koch-banner 2:1, 1800×900; portret koch-portret 3:4, 900×1200; locatie/kaarten blanco-card 3:2. Alle foto's via de bestaande image-helper en cropketen. Logo's behouden hun SVG-geometrie. Mobiele vertaling stapelt beeld en tekst; geen apart mobiel Figma-frame aangetroffen in de aangeleverde pagina.
 
-- [ ] Werkelijke tekst-/achtergrondcombinaties, links en knopvarianten zijn op contrast beoordeeld.
-- [ ] Hover, focus, actief en eventuele transparante lagen zijn vastgelegd; er zijn geen losse kleurvelden in wp-admin toegevoegd.
+Gedeelde Sections-keten en bestaande menu-/filter-/slider-/galerijtechniek behouden. Nieuwe stroken zijn inhoudsvelden, Twig en noodzakelijke SCSS. De homepage heeft geen verzonnen nieuwsartikelen of recensies. Tijdelijke Figma-teksten worden vervangen door beschrijvende concepttekst; formele inhoud blijft vóór productie te beoordelen.
 
-## 2. Typografie en fonts
+## Nog te toetsen
 
-| Toepassing | Familie / gewicht | Mobiel → desktop: maat, regelhoogte en eventuele tracking |
-| --- | --- | --- |
-| Body | Nog invullen | Nog invullen |
-| H1 en H2 | Nog invullen | Nog invullen |
-| H3–H6 | Nog invullen | Nog invullen |
-| Intro, kleine tekst en bijschrift | Nog invullen | Nog invullen |
-| Menu, knop en formulier | Nog invullen | Nog invullen |
+Visuele vergelijking desktop/mobiel, focus/toetsenbord, menu, formulieren, echte afleverinstellingen en eventuele dossierlink. Figma heeft geen opgegeven actuele dossier-URL. Geen defecte dossierknop opnemen. Productiehosting, mail en licentierechten zijn afzonderlijke opleverpunten.
 
-Code: familie/basis in `assets/scss/settings/_design.scss`, koppen en tekstschaal in `assets/scss/settings/_type.scss`, lokale WOFF2-bestanden via `config/theme.php` → `fonts`. Behoud de bestaande typografieclasses en rem-/responsive schaal.
+## Aanvullende controle en afwijkingen
 
-- [ ] Fontbestanden, beschikbare gewichten en gebruiksrechten zijn gecontroleerd.
-- [ ] Lokale fontregistratie en de werkelijk gebruikte SCSS-familie sluiten op elkaar aan.
-- [ ] Lange koppen, ontbrekende tekst en tekstzoom zijn meegenomen.
+De vijf turquoise illustraties van het onroerendgoed-frame zijn als originele Figma-assets gekoppeld aan Woning kopen, Hypotheek, Appartement, Erfpacht en Verdeling woning. Illustraties behouden hun natuurlijke verhouding; foto’s gebruiken de geregistreerde cropketen. PNG-afgeleiden worden voor dit project als WebP gemaakt; de oorspronkelijke uploads blijven bewaard. De assetinspectie en daadwerkelijke formulierweergave hergebruiken dezelfde voorbereide formulierinstanties, zodat de plugin op zichtbare velden bindt.
 
-## 3. Containers, raster en omslagpunten
+De homepage volgt de broncompositie met eigen beschrijvende conceptkoppen waar Figma tijdelijke teksten had. Daardoor is het geen ongewijzigde pixelkopie van de lorem-ipsumtekst. Voor definitieve inhoud, overige volledige teamgegevens en ontbrekende mobiele Figma-frames blijft een inhoudelijke/visuele ronde nodig.
 
-| Onderdeel | Figma-keuze mobiel / tablet / desktop | Vertaling naar bestaande code |
-| --- | --- | --- |
-| Gemeten framebreedtes | Nog invullen | Kies ook de breedtes tussen de frames om te controleren |
-| Containerbreedte en zijmarges | Nog invullen | Bootstrap-containers en eventueel `$container-max-widths` in `_design.scss` |
-| Tekstkolom / leesbreedte | Nog invullen | Bestaande rich-text/editorial-opmaak |
-| Raster, kolommen en gutters | Nog invullen | Bootstrap-grid en collectieafstanden |
-| Header en menubreekpunt | Nog invullen | `config/theme.php` → `header`; bij afwijkend omslagpunt ook Sass en gedrag afstemmen |
-
-- [ ] Een Figma-framebreedte is niet zonder beoordeling als nieuw breakpoint overgenomen.
-- [ ] Gewone dropdown / mega-dropdown / takeover en static / fixed / reveal zijn bewust gekozen.
-- [ ] Tussenbreedtes en lange menuteksten blijven bruikbaar.
-
-## 4. Afstanden, vlakken en afwerking
-
-| Soort afstand of afwerking | Figma-keuze mobiel → desktop | Codeplek / bewuste uitzondering |
-| --- | --- | --- |
-| Strookruimte boven/onder | Nog invullen | `assets/scss/_presentation.scss` |
-| Afstand tussen collectie-items | Nog invullen | `presentation` → `gap` en gedeelde collectieopmaak |
-| Binnenruimte van kaarten | Nog invullen | Kaartcomponent; dit is geen strook- of collectieruimte |
-| Label, kop, tekst en actie | Nog invullen | Bestaand tekst- en componentritme |
-| Afrondingen, randen en schaduwen | Nog invullen | Centrale Bootstrap-variabelen en bestaande componenten |
-
-- [ ] Gelijke opeenvolgende achtergronden voegen afstand samen; foto/video/overlay blijft een bewuste onderbreking.
-- [ ] Heroafstand, kaartpadding en collectiegap worden niet door elkaar gebruikt.
-- [ ] Sliderfade, schaduwen en focusranden hebben tekenruimte; korte pagina’s houden de footer onderaan.
-
-Volg `docs/OPBOUW.md` voor de werking; noteer hier alleen de projectkeuzes en bedoelde uitzonderingen.
-
-## 5. Beeldrollen en uitsnedes
-
-Voeg één rij toe voor iedere werkelijk gebruikte beeldplek. Hero, kaart, portret en tekst-met-beeld zijn voorbeelden, geen verplichte onderdelen. Neem geen maat of verhouding over omdat die toevallig in de starter staat.
-
-| Beeldplek + Figma-node | Rol / `size` | Ratio desktop / mobiel | Geregistreerde maat en CSS-box | Template/helper + cropkeuze gecontroleerd |
-| --- | --- | --- | --- | --- |
-| Nog invullen | Nog invullen | Nog invullen | Nog invullen | Nog invullen |
-
-Bron van de actuele starterrollen: `config/theme.php` → `images`, `image_ratios` en `image_size_ratios`. Koppel de gekozen rol expliciet aan de bestaande `image()`-helper. De volledige werkwijze staat in `docs/AFBEELDINGEN-EN-CROPS.md`.
-
-- [ ] Rol, geregistreerde maat, verhouding en CSS-box sluiten op elkaar aan.
-- [ ] Iedere gebruikte beeldplek kiest de juiste rol; ook een maatwerkhero en pluginbeeld zijn nagezien.
-- [ ] Eigen crop → focuspunt → midden is met echte beelden gecontroleerd; originelen blijven behouden.
-- [ ] Een afwijkende mobiele compositie is expliciet gebouwd; `srcset`/`sizes` alleen verandert de uitsnede niet.
-- [ ] Logo’s/vrijstaande beelden gebruiken waar passend natural/contain; er is geen onbedoelde tweede crop door CSS.
-- [ ] Hetzelfde beeld met dezelfde ratio mag dezelfde crop delen. Zo niet: een andere bron of bewuste projectoplossing kiezen; alleen een tweede maatnaam lost dit niet op.
-
-## 6. Componenten en interactietoestanden
-
-| Component of patroon | Bestaande Blanco-basis / template | Figma-afwijking en te controleren toestanden |
-| --- | --- | --- |
-| Nog invullen | Nog invullen | Normaal, hover, focus, actief/open, leeg en eventuele fout-/laadtoestand |
-
-- [ ] Bestaande menu-, filter-, slider-, accordion- en galerijwerking is behouden waar deze gebruikt wordt.
-- [ ] Eventuele animaties zijn bewust gekozen; inhoud blijft bruikbaar zonder JS en bij reduced motion.
-- [ ] Bij formulieren of meertaligheid zijn de projectkeuzes uit `PROJECT.md` uitgewerkt.
-
-## 7. Startbesluit en oplevercontrole
-
-Dit is een werkchecklist, geen automatische goedkeuring. Ontbrekende informatie wordt met een concrete vervolgstap genoteerd; de checklist veroorzaakt geen nieuwe toestemmingsvraag als de gebruiker de bouw al heeft opgedragen.
-
-- [ ] Figma-bronnen en open keuzes zijn ingevuld of als bewuste uitzondering onderbouwd.
-- [ ] Centrale tokens, layout- en beeldrollen zijn vóór het bouwen van maatwerkcomponenten gekozen.
-- [ ] De gekozen waarden zijn op de genoemde codeplekken verwerkt en met CodeKit gebouwd.
-- [ ] Nieuwe composities zijn naast Figma vergeleken op desktop, mobiel en tussenbreedtes.
-- [ ] Basis- en browsercontroles uit `docs/QA.md` en `docs/BROWSERTESTS.md` zijn uitgevoerd voor de gebruikte functies.
-- [ ] Resultaten, beperkingen en eventuele afwijkingen zijn hieronder vastgelegd.
-
-Ontwerpkeuzes vastgelegd door / datum: **nog invullen**.
-
-Uitgevoerde visuele controles, resultaat en resterende punten: **nog invullen**.
+De definitieve publieke scan op https://koch.tst:8890/ controleerde 37 URL’s zonder fouten of aandachtspunten. Alle 23 desktop-/mobiele browserregressies slagen ook op MAMP. Algemene footertekst en de afsluitende footerlink staan in Website-inhoud; de bestaande rechten-, validatie- en geschiedenisketen blijft behouden. Het uitgelichte onroerendgoedvlak gebruikt het donkergroen uit het palet voor leesbare witte tekst.

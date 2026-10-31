@@ -1,8 +1,8 @@
 .editor-styles-wrapper, body#tinymce {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #20252d;
+  font-family: "Source Sans Pro", sans-serif;
+  color: #505456;
   background: #fff;
-  line-height: 1.6;
+  line-height: 1.75;
 }
 
 *,
@@ -35,7 +35,8 @@ hr {
 h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1 {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  font-weight: 650;
+  font-family: "Scope One", Georgia, serif;
+  font-weight: 400;
   line-height: 1.2;
   color: var(--bs-heading-color);
 }
@@ -522,7 +523,7 @@ progress {
 }
 
 :root {
-  --bs-h1-font-size:clamp(2.25rem,calc(1.7678571429rem + 2.1428571429vw),3.375rem);
+  --bs-h1-font-size:clamp(2.125rem,calc(1.8303571429rem + 1.3095238095vw),2.8125rem);
 }
 
 :root {
@@ -539,7 +540,7 @@ h1, .h1 {
 }
 
 :root {
-  --bs-h2-font-size:clamp(1.75rem,calc(1.4821428571rem + 1.1904761905vw),2.375rem);
+  --bs-h2-font-size:clamp(1.875rem,calc(1.4732142857rem + 1.7857142857vw),2.8125rem);
 }
 
 :root {
@@ -556,7 +557,7 @@ h2, .h2 {
 }
 
 :root {
-  --bs-h3-font-size:clamp(1.25rem,calc(1.1428571429rem + 0.4761904762vw),1.5rem);
+  --bs-h3-font-size:clamp(1.5rem,calc(1.3660714286rem + 0.5952380952vw),1.8125rem);
 }
 
 :root {

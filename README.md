@@ -2,7 +2,7 @@
 
 Zelfstandig maatwerkthema op basis van Blanco 1.13.1.
 
-- Lokale website: http://localhost:8893/
+- Lokale website: https://koch.tst:8890/
 - Thema-map en pakketnaam: koch
 - Projectkeuzes en resterende inrichting: PROJECT.md
 - Figma-startcheck en ontwerpkeuzes: ONTWERP.md (nog in te vullen)

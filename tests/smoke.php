@@ -50,7 +50,7 @@ try {
  $page=wp_insert_post(['post_type'=>'page','post_status'=>'draft','post_title'=>'Blanco temporary render fixture','post_content'=>'<p>Fixture body</p>']);
  $context=Timber::context();$context['post']=Timber::get_post($page);$context['sections']=$sections;
  foreach(['page.twig','single.twig']as$template){$render=Timber::compile($template,$context);$check(substr_count($render,'<h1')===1&&str_contains($render,'</html>'),'Full '.$template);}
- $check(str_contains(Timber::compile('404.twig',Timber::context()),'Pagina niet gevonden'),'404 template');
+ $check(str_contains(Timber::compile('404.twig',Timber::context()),esc_html(Blanco\WebsiteContent::data()['niet_gevonden_titel'] ?: 'Pagina niet gevonden')),'404 template');
  $items=[['id'=>90001,'title'=>'Parent','link'=>home_url('/'),'classes'=>[],'children'=>[['id'=>90002,'title'=>'Child','link'=>home_url('/'),'classes'=>[],'children'=>[],'menu_item_parent'=>90001]]]];
  foreach(['mega_dropdown'=>'data-dropdown-panel','normal'=>'data-bs-toggle="dropdown"','takeover'=>'data-takeover-menu']as$mode=>$marker){
   $ctx=array_merge($context,['header_menu_mode'=>$mode,'header_menu'=>['items'=>$items],'takeover_primary_menu'=>['items'=>$items],'takeover_secondary_menus'=>[]]);

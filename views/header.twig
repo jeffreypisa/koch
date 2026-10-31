@@ -32,6 +32,7 @@
 
 <header class="header {{ is_takeover_menu ? 'header-takeover-mode' : '' }}" role="banner" data-scroll-mode="{{ header_scroll_mode }}" data-menu-breakpoint="{{ menu_breakpoint }}" data-menu-variant="{{ menu_mode }}" data-menu-interaction="{{ mega_dropdown_interaction|default('hover') }}" data-header-contrast="{{ transparent_header_contrast }}">
 	{% include 'partials/noticebar.twig' %}
+<div class="koch-topbar topbar"><div class="container d-flex justify-content-end gap-4"><a href="{{ koch_contact }}">Contact</a><a href="{{ site.url }}/?s=" aria-label="Zoeken op de website">Zoeken <span aria-hidden="true">⌕</span></a></div></div>
 	{% if header_topbar and not (modules.bars and website_content.meldingen) %}<div class="topbar py-2"><div class="container">{{ header_topbar }}</div></div>{% endif %}
 
 	<div class="main-nav d-flex align-items-center">
@@ -41,7 +42,7 @@
 					<a {{ brand.logo_frame ? ('style="' ~ brand.logo_frame ~ '"')|raw : '' }} class="header-brand{{ brand.logo_frame ? ' brand-logo-frame' : '' }}{{ brand.logo_dark ? ' header-brand-dual' : '' }}" href="{{ site.url }}" rel="home" aria-label="{{ site.name|e('html_attr') }}">
 						{% if brand.logo %}<span class="d-none">{{ site.name }}</span>
 						<img
-							class="header-brand-logo-image"
+							class="header-brand-logo-image" width="167" height="47"
 							src="{{ brand.logo|e('html_attr') }}"
 							alt="">
 						{% if brand.logo_dark %}

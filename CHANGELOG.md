@@ -2,6 +2,10 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.14.0 — 2026-10-31
+
+- Koch Notarissen: Figma-ontwerp met kleurthema per rechtsgebied, bewerkbare maatwerkstroken, lokale fonts en aanvraagformulier
+
 ## 1.13.1 — 2026-10-31
 
 - Beperk tijdelijke menutoewijzingen tot browseraanvragen zodat het opruimen van browserfixtures echte header- en footermenu’s niet meer loskoppelt.

@@ -1,5 +1,5 @@
 $blanco-font-sizes:();
-$blanco-heading-sizes:(h1:(36,54),h2:(28,38),h3:(20,24),h4:(18,20),h5:(17,18),h6:(16,16)) !default;
+$blanco-heading-sizes:(h1:(34,45),h2:(30,45),h3:(24,29),h4:(18,20),h5:(17,18),h6:(16,16)) !default;
 @each $tag,$range in $blanco-heading-sizes {
  $blanco-font-sizes:map-merge($blanco-font-sizes,(str-slice($tag,2):var(--bs-#{$tag}-font-size)));
  $min:nth($range,1);$max:nth($range,2);$slope:($max - $min) / 840;$intercept:($min - $slope * 360) / 16;

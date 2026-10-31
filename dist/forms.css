@@ -1,15 +1,15 @@
 .btn, .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-btn.ff-btn-secondary:not(.ff_btn_no_style), .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-btn.ff-btn-submit {
-  --bs-btn-padding-x: 0.75rem;
-  --bs-btn-padding-y: 0.375rem;
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.75rem;
   --bs-btn-font-family: ;
   --bs-btn-font-size: 1rem;
-  --bs-btn-font-weight: 400;
+  --bs-btn-font-weight: 600;
   --bs-btn-line-height: 1.5;
   --bs-btn-color: var(--bs-body-color);
   --bs-btn-bg: transparent;
   --bs-btn-border-width: var(--bs-border-width);
   --bs-btn-border-color: transparent;
-  --bs-btn-border-radius: var(--bs-border-radius);
+  --bs-btn-border-radius: 2rem;
   --bs-btn-hover-border-color: transparent;
   --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
   --bs-btn-disabled-opacity: 0.65;
@@ -79,36 +79,36 @@
 
 .btn-primary, .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-btn.ff-btn-submit {
   --bs-btn-color: #fff;
-  --bs-btn-bg: #2049b5;
-  --bs-btn-border-color: #2049b5;
+  --bs-btn-bg: #505456;
+  --bs-btn-border-color: #505456;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: rgb(10.6666666667%, 24.3333333333%, 60.3333333333%);
-  --bs-btn-hover-border-color: rgb(10.0392156863%, 22.9019607843%, 56.7843137255%);
-  --bs-btn-focus-shadow-rgb: 65, 100, 192;
+  --bs-btn-hover-bg: rgb(26.6666666667%, 28%, 28.6666666667%);
+  --bs-btn-hover-border-color: rgb(25.0980392157%, 26.3529411765%, 26.9803921569%);
+  --bs-btn-focus-shadow-rgb: 106, 110, 111;
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: rgb(10.0392156863%, 22.9019607843%, 56.7843137255%);
-  --bs-btn-active-border-color: rgb(9.4117647059%, 21.4705882353%, 53.2352941176%);
+  --bs-btn-active-bg: rgb(25.0980392157%, 26.3529411765%, 26.9803921569%);
+  --bs-btn-active-border-color: rgb(23.5294117647%, 24.7058823529%, 25.2941176471%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #2049b5;
-  --bs-btn-disabled-border-color: #2049b5;
+  --bs-btn-disabled-bg: #505456;
+  --bs-btn-disabled-border-color: #505456;
 }
 
 .btn-secondary {
   --bs-btn-color: #fff;
-  --bs-btn-bg: #526073;
-  --bs-btn-border-color: #526073;
+  --bs-btn-bg: #12806b;
+  --bs-btn-border-color: #12806b;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: rgb(27.3333333333%, 32%, 38.3333333333%);
-  --bs-btn-hover-border-color: rgb(25.7254901961%, 30.1176470588%, 36.0784313725%);
-  --bs-btn-focus-shadow-rgb: 108, 120, 136;
+  --bs-btn-hover-bg: rgb(6%, 42.6666666667%, 35.6666666667%);
+  --bs-btn-hover-border-color: rgb(5.6470588235%, 40.1568627451%, 33.568627451%);
+  --bs-btn-focus-shadow-rgb: 54, 147, 129;
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: rgb(25.7254901961%, 30.1176470588%, 36.0784313725%);
-  --bs-btn-active-border-color: rgb(24.1176470588%, 28.2352941176%, 33.8235294118%);
+  --bs-btn-active-bg: rgb(5.6470588235%, 40.1568627451%, 33.568627451%);
+  --bs-btn-active-border-color: rgb(5.2941176471%, 37.6470588235%, 31.4705882353%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #526073;
-  --bs-btn-disabled-border-color: #526073;
+  --bs-btn-disabled-bg: #12806b;
+  --bs-btn-disabled-border-color: #12806b;
 }
 
 .btn-success {
@@ -214,36 +214,36 @@
 }
 
 .btn-outline-primary, .fluentform:is(.ff-default, .ff-inherit-theme-style) .ff-btn.ff-btn-secondary:not(.ff_btn_no_style) {
-  --bs-btn-color: #2049b5;
-  --bs-btn-border-color: #2049b5;
+  --bs-btn-color: #505456;
+  --bs-btn-border-color: #505456;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #2049b5;
-  --bs-btn-hover-border-color: #2049b5;
-  --bs-btn-focus-shadow-rgb: 32, 73, 181;
+  --bs-btn-hover-bg: #505456;
+  --bs-btn-hover-border-color: #505456;
+  --bs-btn-focus-shadow-rgb: 80, 84, 86;
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #2049b5;
-  --bs-btn-active-border-color: #2049b5;
+  --bs-btn-active-bg: #505456;
+  --bs-btn-active-border-color: #505456;
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --bs-btn-disabled-color: #2049b5;
+  --bs-btn-disabled-color: #505456;
   --bs-btn-disabled-bg: transparent;
-  --bs-btn-disabled-border-color: #2049b5;
+  --bs-btn-disabled-border-color: #505456;
   --bs-gradient: none;
 }
 
 .btn-outline-secondary {
-  --bs-btn-color: #526073;
-  --bs-btn-border-color: #526073;
+  --bs-btn-color: #12806b;
+  --bs-btn-border-color: #12806b;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #526073;
-  --bs-btn-hover-border-color: #526073;
-  --bs-btn-focus-shadow-rgb: 82, 96, 115;
+  --bs-btn-hover-bg: #12806b;
+  --bs-btn-hover-border-color: #12806b;
+  --bs-btn-focus-shadow-rgb: 18, 128, 107;
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #526073;
-  --bs-btn-active-border-color: #526073;
+  --bs-btn-active-bg: #12806b;
+  --bs-btn-active-border-color: #12806b;
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --bs-btn-disabled-color: #526073;
+  --bs-btn-disabled-color: #12806b;
   --bs-btn-disabled-bg: transparent;
-  --bs-btn-disabled-border-color: #526073;
+  --bs-btn-disabled-border-color: #12806b;
   --bs-gradient: none;
 }
 
@@ -350,7 +350,7 @@
 }
 
 .btn-link {
-  --bs-btn-font-weight: 400;
+  --bs-btn-font-weight: 300;
   --bs-btn-color: var(--bs-link-color);
   --bs-btn-bg: transparent;
   --bs-btn-border-color: transparent;
@@ -361,7 +361,7 @@
   --bs-btn-disabled-color: #6c757d;
   --bs-btn-disabled-border-color: transparent;
   --bs-btn-box-shadow: 0 0 0 #000;
-  --bs-btn-focus-shadow-rgb: 65, 100, 192;
+  --bs-btn-focus-shadow-rgb: 106, 110, 111;
   text-decoration: underline;
 }
 .btn-link:focus-visible {
@@ -418,7 +418,7 @@
   width: 100%;
   padding: 0.375rem 0.75rem;
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   color: var(--bs-body-color);
   background-color: var(--bs-body-bg);
@@ -472,7 +472,7 @@
   justify-content: center;
   padding: 0.375rem 0.75rem;
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   color: var(--bs-body-color);
   background-color: var(--bs-secondary-bg);

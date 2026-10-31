@@ -54,7 +54,7 @@ try {
  $original=get_attached_file($attachment);$hash=hash_file('sha256',$original);
  update_post_meta($attachment,BlancoImageCrops::META,['focus'=>['x'=>.75,'y'=>.5,'zoom'=>1],'ratios'=>[]]);
  $media=BlancoImageCrops::presentation($attachment,'1x1');$check($media['width']===100 && $media['height']===100,'Crop ratio correct without upscaling');
- $file=dirname($original).'/'.basename(wp_parse_url($media['url'],PHP_URL_PATH));$im=imagecreatefrompng($file);$pixel=imagecolorsforindex($im,imagecolorat($im,50,50));imagedestroy($im);
+ $file=dirname($original).'/'.basename(wp_parse_url($media['url'],PHP_URL_PATH));$im=imagecreatefromstring(file_get_contents($file));$pixel=imagecolorsforindex($im,imagecolorat($im,50,50));imagedestroy($im);
  $check($pixel['blue']>240 && $pixel['red']<10,'Saved focus reaches generated pixels');
  $check(hash_file('sha256',$original)===$hash,'Original image unchanged');
  foreach(['3x2'=>1.5,'3x4'=>.75]as$ratio=>$expected){$variant=BlancoImageCrops::presentation($attachment,$ratio);$check(abs($variant['width']/$variant['height']-$expected)<.02,'New '.$ratio.' crop has the requested geometry');}

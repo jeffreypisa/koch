@@ -1,15 +1,21 @@
-// Eerste plek om een Figma-ontwerp in te vullen. Geen WP-admin ontwerpinstellingen.
-$primary: #2049b5;
-$secondary: #526073;
-$body-color: #20252d;
+$primary: #505456;
+$secondary: #12806b;
+$body-color: #505456;
 $body-bg: #fff;
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
-$headings-font-weight: 650;
-$line-height-base: 1.6;
+$font-family-sans-serif: "Source Sans Pro", sans-serif;
+$headings-font-family: "Scope One", Georgia, serif;
+$headings-font-weight: 400;
+$font-weight-normal: 300;
+$line-height-base: 1.75;
 $input-line-height: 1.5;
 $btn-line-height: 1.5;
-$border-radius: .25rem;
+$border-radius: 0;
+$btn-border-radius: 2rem;
+$btn-padding-x: 1.5rem;
+$btn-padding-y: .75rem;
+$btn-font-weight: 600;
 $enable-smooth-scroll: false;
-
+$container-max-widths: (sm:540px,md:720px,lg:960px,xl:1200px,xxl:1200px);
 $ease: cubic-bezier(.25,.1,.25,1);
-$link-hover-color: $primary;
+$link-hover-color: #12806b;
+$koch-areas: (familierecht:#fd897f,onroerend-goed:#15af97,erfrecht:#12806b,ondernemingsrecht:#f5cd31);

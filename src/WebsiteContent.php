@@ -13,6 +13,8 @@ final class WebsiteContent {
         'notfound'=>'Deze pagina verschijnt wanneer een bezoeker een webadres opent dat niet bestaat of is verwijderd. Help bezoekers met een duidelijke tekst en een nuttige link weer op weg.',
     ];
     private const FIELDS = [
+        'footer_tekst'=>['contact','Footer','Korte footertekst','De korte tekst onder het logo onderaan de website. Leeg laten verbergt de tekst.'],
+        'footer_link'=>['contact','Footer','Link onderaan de footer','Kies een pagina en een herkenbare linktekst. Leeg laten verbergt de link.'],
         'adres'=>['contact','Contactgegevens','Adres','Schrijf straat en huisnummer op de eerste regel en postcode en plaats op de volgende regel.'],
         'telefoon'=>['contact','Contactgegevens','Telefoonnummer','Vul het nummer in waarop bezoekers je kunnen bereiken, inclusief netnummer.'],
         'email'=>['contact','Contactgegevens','E-mailadres','Gebruik het e-mailadres voor vragen van bezoekers.'],

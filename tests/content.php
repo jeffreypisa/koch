@@ -34,7 +34,7 @@ try{
  $hidden=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'collectie','berichttype'=>'missing','leeg'=>'hide','titel'=>'Hidden fixture']]]);
  $check(!str_contains($hidden,'<section'),'Empty hidden collection has no blank strip');
  $message=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'collectie','berichttype'=>'missing','leeg'=>'message','titel'=>'Empty fixture']]]);
- $check(str_contains($message,'Geen berichten gevonden.'),'Explicit empty state renders');
+ $check(str_contains($message,esc_html(Blanco\WebsiteContent::data()['geen_resultaten'] ?: 'Geen berichten gevonden.')),'Explicit empty state renders');
  $meta=Content::metadata($source,['published'=>true,'modified'=>true,'author'=>true,'reading_time'=>true,'taxonomies'=>['category']]);
  $check(count(array_filter($meta['details'],static fn($item)=>!empty($item['datetime'])))===2,'Published and modified retain machine-readable native dates');
  $check(Content::metadata($secret,['published'=>true])===[],'Password article metadata guarded');

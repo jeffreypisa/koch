@@ -1,6 +1,6 @@
 # Build met CodeKit
 
-Blanco gebruikt een eigen CodeKit-project met buildFolderActive=false. De externe server is http://localhost:8893. Deze URL is projectgebonden.
+Blanco gebruikt een eigen CodeKit-project met buildFolderActive=false. De externe server is https://koch.tst:8890. Deze URL is projectgebonden.
 
 - assets/scss/main.scss -> dist/main.css; Sass emitCharset=false.
 - assets/js/main.js -> dist/main.js; Rollup bundelt imports, IIFE voor normale WordPress-scriptinclusie.
