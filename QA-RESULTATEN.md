@@ -26,3 +26,13 @@ De scan onderzoekt geen echte e-mailaflevering, productiehosting, externe dienst
 - output/koch-onroerend-desktop.png en output/koch-onroerend-mobile.png
 
 Rapporten/opnames blijven onder output/ en horen niet in productie.
+
+## Aanvulling rechtsgebiedenmenu — 1.14.1
+
+De Figma-menuvarianten 95:11677, 95:11676, 95:11675, 95:11674 en 95:11673 zijn afzonderlijk bekeken. Het eigen schermvullende Koch-menu vervangt de eerdere dropdown. Desktop (1440×1000) en mobiel (390×844) visueel bekeken: neutrale foto, vier iconen/tegels, actieve kleur, onderwerpkeuze en vaste sluitknop; geen horizontale documentoverloop. Opnames: output/koch-takeover-default.png, output/koch-takeover-onroerend.png en output/koch-takeover-mobile.png.
+
+CodeKit bouwde main.scss en main.js zonder fouten; de bestaande Sass-waarschuwingen blijven bekend. scripts/verify-starter.py: 76 checks/suites, nul fouten. Releasecontrole tegen 5ce64e3 en git diff --check geslaagd. Pakket-/lockfileversie gelijkgetrokken; geen afhankelijkheden gewijzigd. Echte hover activeert familierecht; zonder JavaScript navigeert de headerlink naar /rechtsgebieden/. Login 200, beheer verwijst naar login, ontbrekende pagina 404, lege zoekresultaten en rechtsgebiedenpagina 200.
+
+De eerste extra menutest gebruikte onbedoeld de tijdelijke startermenukop in plaats van het echte Koch-menu en is daarom gecorrigeerd naar een eigen browsercontext zonder fixtureheaders. De bestaande 23 regressies slaagden ook in die eerste run. Er is geen volledige paginascan herhaald voor deze gerichte menuwijziging. De eerder gerapporteerde site-audit en productiebeperkingen blijven van toepassing.
+
+Definitieve browserrun: 25 geslaagd, één bewust overgeslagen desktop-exemplaar van de mobiele beheerbalktest. De twee nieuwe Koch-scenario's controleren alle vier kleuren en echte onderwerp-URL's, één zichtbaar detailpaneel, pijltjestoetsen, Escape, sluitknop, focusherstel en herstelde hoofdinhoud. Alle bestaande menu-, header-, footer-, slider-, galerij-, AJAX- en videoregressies opnieuw geslaagd. Tijdelijke fixtures opgeruimd. Rapport: output/playwright/report/index.html.

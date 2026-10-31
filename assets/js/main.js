@@ -1,3 +1,4 @@
+import { kochMenu } from './scripts/kochMenu.js';
 import { adminBar } from './scripts/adminBar.js';
 import Collapse from 'bootstrap/js/dist/collapse';
 import Carousel from 'bootstrap/js/dist/carousel';
@@ -10,6 +11,7 @@ window.bootstrap = { Collapse, Dropdown, Carousel };
 document.documentElement.classList.remove('no-js');
 adminBar();
 header();
+kochMenu();
 mobileMenu();
 
 if(document.querySelector('[data-inpage-nav-section]'))inpageNav();

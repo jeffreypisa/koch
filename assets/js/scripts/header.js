@@ -8,6 +8,9 @@ export function header() {
     const subNav = document.querySelector('.sub-nav');
     const takeoverToggle = document.querySelector('[data-takeover-toggle]');
     const takeoverMenu = document.querySelector('[data-takeover-menu]');
+    const takeoverOpeners = [...document.querySelectorAll('[data-takeover-open]')];
+    let takeoverOpener = takeoverToggle;
+    const takeoverBackground = new Map();
     const panelTransition = 320;
     const stickyRevealOffset = 600;
     const menuBreakpoint = header?.dataset.menuBreakpoint || 'lg';
@@ -367,24 +370,37 @@ export function header() {
 
         document.body.classList.remove('takeovermenu-open');
         takeoverToggle.setAttribute('aria-expanded', 'false');
+        takeoverOpeners.forEach(opener => opener.setAttribute('aria-expanded','false'));
+        takeoverMenu.inert = true;
+        takeoverBackground.forEach((wasInert, element) => { element.inert = wasInert; });
+        takeoverBackground.clear();
+        takeoverMenu.dispatchEvent(new CustomEvent('takeover:closed'));
         takeoverMenu.setAttribute('aria-hidden', 'true');
         takeoverToggle.textContent = toggleLabelOpen;
         syncTakeoverToggleVariant();
 
         if (returnFocus) {
-            takeoverToggle.focus();
+            (takeoverOpener?.isConnected ? takeoverOpener : takeoverToggle).focus();
         }
     };
 
-    const openTakeover = () => {
+    const openTakeover = ({ opener = takeoverToggle } = {}) => {
         if (!takeoverMenu || !takeoverToggle) return;
 
         closeOpenDropdowns();
+        takeoverOpener = opener;
+        document.querySelectorAll('body > main, body > footer').forEach(element => {
+            if (!takeoverBackground.has(element)) takeoverBackground.set(element, element.inert);
+            element.inert = true;
+        });
+        takeoverMenu.inert = false;
         document.body.classList.add('takeovermenu-open');
         takeoverToggle.setAttribute('aria-expanded', 'true');
+        takeoverOpeners.forEach(trigger => trigger.setAttribute('aria-expanded','true'));
         takeoverMenu.setAttribute('aria-hidden', 'false');
         takeoverToggle.textContent = toggleLabelClose;
         syncTakeoverToggleVariant();
+        takeoverMenu.dispatchEvent(new CustomEvent('takeover:opened', { detail: { opener } }));
     };
 
     const transitionExistingPanel = (panel) => {
@@ -574,7 +590,7 @@ export function header() {
     document.addEventListener('click', (event) => {
         const isToggle = event.target.closest('[data-dropdown-trigger]');
         const isPanel = event.target.closest('[data-dropdown-panel]');
-        const isTakeoverToggle = event.target.closest('[data-takeover-toggle]');
+        const isTakeoverToggle = event.target.closest('[data-takeover-toggle], [data-takeover-open]');
         const isTakeoverMenu = event.target.closest('[data-takeover-menu]');
 
         if (!isToggle && !isPanel) {
@@ -729,6 +745,20 @@ export function header() {
 
         closeOpenDropdowns();
         syncTakeoverToggleVariant();
+    });
+
+    takeoverOpeners.forEach(opener => {
+        opener.setAttribute('role','button');
+        opener.addEventListener('click', event => {
+            if (!isTakeoverVariant()) return;
+            event.preventDefault();
+            openTakeover({ opener });
+        });
+        opener.addEventListener('keydown', event => {
+            if (event.key !== ' ') return;
+            event.preventDefault();
+            opener.click();
+        });
     });
 
     takeoverToggle?.addEventListener('click', () => {

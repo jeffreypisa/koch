@@ -1,0 +1,5 @@
+<ul class="header-inline-nav-list">
+{% for item in header_items %}
+{% set style=item.link_stijl|default(item.meta('link_stijl')|default('link')) %}
+<li class="header-inline-nav-item {{ item.classes|join(' ') }}"><a class="{{ style == 'btn-primary' ? 'btn btn-primary btn-sm' : 'header-inline-nav-link' }}" href="{{ item.link|wp_url }}"{% if item.object_id == koch_menu_root_id %} data-takeover-open aria-expanded="false" aria-controls="header-takeover-menu"{% endif %}{% if item.current %} aria-current="page"{% endif %}{% if item.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a></li>
+{% endfor %}</ul>

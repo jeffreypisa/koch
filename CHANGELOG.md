@@ -2,6 +2,10 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.14.1 — 2026-10-31
+
+- Koch-rechtsgebieden openen het schermvullende Figma-menu met vier kleurthema's, onderwerpkeuze en toetsenbordbediening
+
 ## 1.14.0 — 2026-10-31
 
 - Koch Notarissen: Figma-ontwerp met kleurthema per rechtsgebied, bewerkbare maatwerkstroken, lokale fonts en aanvraagformulier

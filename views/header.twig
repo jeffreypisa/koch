@@ -66,10 +66,10 @@
 				{% elseif is_takeover_menu and header_menu %}
 					<div class="col-auto d-flex align-items-center header-inline-nav">
 						<nav class="d-none d-{{ menu_breakpoint }}-block" aria-label="{{ 'Snelle navigatie'|pll|e('html_attr') }}">
-							{{ takeover.inline(header_items, use_contrast_header_buttons) }}
+							{% if koch_takeover %}{% include 'partials/koch-inline-menu.twig' %}{% else %}{{ takeover.inline(header_items, use_contrast_header_buttons) }}{% endif %}
 						</nav>
 
-						<button class="btn btn-sm {{ takeover_button_class }} header-takeover-toggle" type="button" data-takeover-toggle data-takeover-button-variant="{{ takeover_button_variant }}" data-takeover-button-class-light="{{ takeover_button_class_on_light_header }}" data-takeover-button-class-dark="{{ takeover_button_class_on_dark_header }}" data-takeover-button-active-class-light="{{ takeover_button_active_class_on_light_header }}" data-takeover-button-active-class-dark="{{ takeover_button_active_class_on_dark_header }}" data-label-open="{{ 'Menu'|pll|e('html_attr') }}" data-label-close="{{ 'Sluiten'|pll|e('html_attr') }}" aria-expanded="false" aria-controls="header-takeover-menu">
+						<button class="btn btn-sm {{ takeover_button_class }} header-takeover-toggle{{ koch_takeover ? ' koch-menu-toggle' : '' }}" type="button" data-takeover-toggle data-takeover-button-variant="{{ takeover_button_variant }}" data-takeover-button-class-light="{{ takeover_button_class_on_light_header }}" data-takeover-button-class-dark="{{ takeover_button_class_on_dark_header }}" data-takeover-button-active-class-light="{{ takeover_button_active_class_on_light_header }}" data-takeover-button-active-class-dark="{{ takeover_button_active_class_on_dark_header }}" data-label-open="{{ 'Menu'|pll|e('html_attr') }}" data-label-close="{{ 'Sluiten'|pll|e('html_attr') }}" aria-expanded="false" aria-controls="header-takeover-menu">
 							{{ 'Menu'|pll }}
 						</button>
 					</div>
@@ -86,6 +86,7 @@
 </header>
 
 {% if is_takeover_menu %}
+{% if koch_takeover %}{% include 'partials/koch-takeover.twig' %}{% else %}
 	<div class="header-takeover" id="header-takeover-menu" data-takeover-menu aria-hidden="true">
 		<div class="container-fluid container-{{ menu_breakpoint }} header-takeover-container">
 			<div class="header-takeover-main">
@@ -107,6 +108,7 @@
 			<div class="text-sm">&copy; {{ year }} {{ site.name }}</div>
 		</div>
 	</div>
+{% endif %}
 {% endif %}
 
 {% if header_menu and not is_takeover_menu %}

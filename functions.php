@@ -35,3 +35,6 @@ foreach (['WordPressDefaults','Sections','Content','WebsiteContent','Integration
 
 require_once __DIR__.'/src/Koch.php';
 new Koch\Site();
+
+require_once __DIR__.'/src/KochNavigation.php';
+new Koch\Navigation();

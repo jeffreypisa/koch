@@ -1,0 +1,60 @@
+.koch-has-takeover {
+ .header-inline-nav {gap:1.1rem;}
+ .koch-menu-toggle {font-size:0!important;width:44px;height:44px;border:0!important;background:transparent!important;box-shadow:none;padding:0;position:relative;}
+ .koch-menu-toggle:before {content:'';position:absolute;inset:0;background:url('../images/menu/menu.svg') no-repeat center;}
+ &.takeovermenu-open .koch-menu-toggle:before {background-image:url('../images/menu/close.svg');}
+ &.takeovermenu-open .header {position:fixed;inset-inline:0;top:var(--blanco-adminbar-visible,0px);background:#fff!important;}
+ .header .main-nav {background:#fff;}
+}
+.koch-takeover {
+ --koch-menu-color:#505456;
+ top:calc(var(--header-total-height,158px) + var(--blanco-adminbar-visible,0px));
+ height:calc(100dvh - var(--header-total-height,158px) - var(--blanco-adminbar-visible,0px));
+ background:#3b3f40;color:#fff;transform:none;transition:opacity .2s ease,visibility .2s ease;
+ &:before {content:'';position:absolute;inset:0 0 0 65%;background:var(--koch-menu-color);pointer-events:none;}
+ .koch-takeover-content {position:relative;min-height:100%;display:grid;grid-template-columns:34.25% 33.75% 32%;align-content:center;padding-block:clamp(40px,10vh,120px) 100px;padding-inline:0;border-inline:1px solid #ffffff45;}
+ .koch-menu-primary {display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding-inline:64px 24px;}
+ .koch-menu-primary a {font-size:clamp(1.45rem,2.45vw,2.1875rem);line-height:1.35;font-weight:300;color:#c0c2c2;text-decoration:none;}
+ .koch-menu-primary a.is-active,.koch-menu-primary a:hover,.koch-menu-primary a:focus-visible {color:#fff;}
+ .koch-menu-areas {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ .koch-menu-area {border:1px solid #ffffff20;border-radius:0;background:#ffffff05;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.7rem;aspect-ratio:202.5/230;padding:2rem 1.5rem;font:400 1rem/1.35 'Source Sans Pro',sans-serif;text-align:left;}
+ .koch-menu-area img {height:auto;max-width:100%;display:block;margin:0;}
+ .koch-menu-area[aria-pressed='true'] {background:var(--koch-accent);}
+ .koch-menu-area:focus-visible {position:relative;z-index:1;outline:3px solid white;outline-offset:-5px;}
+ .koch-menu-details {position:relative;display:flex;align-items:stretch;}
+ .koch-menu-preview {width:100%;overflow:hidden;}
+ .koch-menu-preview img {height:100%;width:100%;aspect-ratio:auto!important;object-fit:cover;display:block;}
+ .koch-menu-preview[hidden],.koch-menu-panel[hidden] {display:none;}
+ .koch-menu-panel {width:100%;padding:3rem clamp(24px,4.6vw,70px) 2rem clamp(24px,5.55vw,80px);background:#00000008;}
+ .koch-menu-panel a {color:inherit;display:block;text-decoration:none;font-weight:400;padding:1rem 0;line-height:1.4;overflow-wrap:anywhere;}
+ .koch-menu-panel a:hover,.koch-menu-panel a:focus-visible {text-decoration:underline;text-underline-offset:.25em;}
+ .koch-menu-panel li {border-top:1px solid currentColor; border-color:color-mix(in srgb,currentColor,transparent 70%);}
+ .koch-menu-overview {font-weight:600!important;}
+ .koch-menu-overview span {display:none;}
+ .koch-menu-credit {position:absolute;bottom:2.5rem;left:3.5rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:.875rem;color:#c0c2c2;}
+ .koch-menu-credit a {color:inherit;text-decoration:none;border-left:1px solid #ffffff50;padding-left:1rem;}
+ @each $name,$color in $koch-areas {&[data-active-area='#{$name}'] {--koch-menu-color:#{$color};}}
+ // Preserve the yellow brand surface with a legible dark text combination.
+ &[data-active-area='ondernemingsrecht'] .koch-menu-panel,&[data-active-area='familierecht'] .koch-menu-panel {color:#3b3f40;}
+ .area-ondernemingsrecht[aria-pressed='true'],.area-familierecht[aria-pressed='true'] {color:#3b3f40;}
+ @include media-breakpoint-down(xl) {
+  .koch-takeover-content {grid-template-columns:30% 36% 34%;}
+  &:before {left:66%;}
+  .koch-menu-primary {padding-left:2rem;}
+  .koch-menu-area {padding:1.5rem 1rem;}
+  .koch-menu-panel {padding:1.5rem;}
+ }
+ @include media-breakpoint-down(lg) {
+  &:before {display:none;}
+  .koch-takeover-content {display:flex;flex-direction:column;gap:1.5rem;min-height:100%;padding:1.5rem 1.5rem 0;border:0;}
+  .koch-menu-primary {padding:0;flex-direction:row;flex-wrap:wrap;gap:.5rem 1.25rem;}
+  .koch-menu-primary a {font-size:1.15rem;}
+  .koch-menu-area {aspect-ratio:auto;min-height:130px;padding:1.25rem;}
+  .koch-menu-areas {flex-shrink:0;}
+  .koch-menu-preview {display:none;}
+  .koch-menu-details {margin:0 -1.5rem;background:var(--koch-menu-color);}
+  .koch-menu-panel {padding:1rem 2rem 1.5rem;}
+  .koch-menu-credit {position:static;padding:0 0 1.5rem;font-size:.75rem;}
+ }
+}
+@media(prefers-reduced-motion:reduce){.koch-takeover {transition:none;}}
