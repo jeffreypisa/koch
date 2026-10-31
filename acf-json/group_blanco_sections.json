@@ -1743,11 +1743,11 @@
                     "sub_fields": [
                         {
                             "key": "field_koch_feature_gebied",
-                            "label": "Rechtsgebied",
+                            "label": "Standaard geopend rechtsgebied",
                             "name": "gebied",
                             "aria-label": "",
                             "type": "post_object",
-                            "instructions": "",
+                            "instructions": "De vier tabs gebruiken de titel, introductie, foto en onderliggende pagina’s van ieder rechtsgebied. Kies hier welke tab bij het openen zichtbaar is.",
                             "required": 0,
                             "conditional_logic": false,
                             "wrapper": {
@@ -1868,5 +1868,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1793466962
+    "modified": 1793473527
 }

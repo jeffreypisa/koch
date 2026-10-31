@@ -41,9 +41,10 @@ final class Site {
     private static function palette(): array {return ['familierecht'=>'Familierecht','onroerend-goed'=>'Onroerend goed','erfrecht'=>'Erfrecht','ondernemingsrecht'=>'Ondernemingsrecht'];}
     public static function areas(): array {
         $items=[];
-        foreach(self::palette() as $slug=>$title){$page=get_page_by_path('rechtsgebieden/'.$slug);if(!$page||$page->post_status!=='publish')continue;
+        foreach(self::palette() as $slug=>$title){$page=get_page_by_path('rechtsgebieden/'.$slug);if(!$page||$page->post_status!=='publish'||$page->post_password!=='')continue;
             $children=get_posts(['post_type'=>'page','post_parent'=>$page->ID,'post_status'=>'publish','has_password'=>false,'orderby'=>'menu_order','order'=>'ASC','numberposts'=>20]);
-            $items[]=['slug'=>$slug,'title'=>get_the_title($page),'url'=>get_permalink($page),'intro'=>(string)get_field('koch_intro',$page->ID),'image'=>get_field('koch_afbeelding',$page->ID),'children'=>array_map(static fn($p)=>['title'=>$p->post_title,'url'=>get_permalink($p)],$children)];
+            $icons=['familierecht'=>['images/menu/familierecht.svg',29.7623,26.6853],'onroerend-goed'=>['images/figma/1-2856-imgPhHouseThin.svg',49,48],'erfrecht'=>['images/menu/erfrecht.svg',33.9267,33],'ondernemingsrecht'=>['images/menu/ondernemingsrecht.svg',29.7223,29.7223]];
+            $items[]=['icon'=>$icons[$slug][0],'icon_width'=>$icons[$slug][1],'icon_height'=>$icons[$slug][2],'slug'=>$slug,'title'=>get_the_title($page),'url'=>get_permalink($page),'intro'=>(string)get_field('koch_intro',$page->ID),'image'=>get_field('koch_afbeelding',$page->ID),'children'=>array_map(static fn($p)=>['title'=>$p->post_title,'url'=>get_permalink($p)],$children)];
         }
         return $items;
     }

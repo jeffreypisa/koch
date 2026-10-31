@@ -2,7 +2,6 @@
 <section class="koch-home-hero" aria-labelledby="page-title">
 <div class="container"><div class="row g-0 align-items-stretch"><div class="col-lg-6 koch-hero-copy"><p class="koch-label">{{ koch_hero.label }}</p><h1 id="page-title">{{ post.title }}</h1><p class="lead">{{ koch_hero.intro }}</p><div class="d-flex flex-wrap align-items-center gap-4 koch-hero-actions">{{ button(koch_hero.link)|raw }}<a class="koch-text-link" href="{{ koch_about }}">Leer ons kennen <span aria-hidden="true">→</span></a></div></div><div class="col-lg-6 koch-hero-image">{{ image(koch_hero.image,{size:'koch-hero',eager:true,sizes:'(min-width: 992px) 50vw, 100vw'})|raw }}</div></div></div>
 </section>
-<nav class="koch-area-nav container" aria-label="Rechtsgebieden"><div class="row g-0">{% for area in koch_areas %}<div class="col-6 col-lg-3"><a class="area-{{ area.slug }}" href="{{ area.url }}">{{ area.title }}<span aria-hidden="true">↗</span></a></div>{% endfor %}</div></nav>
 {% else %}
 <section class="koch-page-hero{{ koch_hero.image ? ' has-image' : '' }}" aria-labelledby="page-title">
 {% if koch_hero.image %}<div class="koch-page-hero-image">{{ image(koch_hero.image,{size:'koch-banner',eager:true,sizes:'100vw'})|raw }}</div>{% endif %}

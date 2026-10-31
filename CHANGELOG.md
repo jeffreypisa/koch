@@ -2,6 +2,10 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.15.0 — 2026-10-31
+
+- Maak rechtsgebieden echte Bootstrap-tabs met eigen foto, links en kleurvlak; laat brede foto's en achtergronden schermbreed doorlopen
+
 ## 1.14.2 — 2026-10-31
 
 - Lijn de ronde Koch-strookvormen uit op het Figma-raster en voorkom overlap met aangrenzende stroken

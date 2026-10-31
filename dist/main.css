@@ -13923,7 +13923,7 @@ body.admin-bar .header-takeover-menu {
   position: relative;
 }
 .koch .koch-home-hero > .container {
-  max-width: 1440px;
+  max-width: none;
   padding: 0;
 }
 .koch .koch-hero-copy {
@@ -14088,7 +14088,7 @@ body.admin-bar .header-takeover-menu {
   padding: 0;
 }
 .koch .section-koch_banner > .container {
-  max-width: 1440px;
+  max-width: none;
   padding: 0;
   border: 0;
 }
@@ -14143,7 +14143,7 @@ body.admin-bar .header-takeover-menu {
   padding: 0;
 }
 .koch .section-koch_formulier > .container {
-  max-width: 1440px;
+  max-width: none;
   padding: 0;
   border: 0;
 }
@@ -14158,7 +14158,7 @@ body.admin-bar .header-takeover-menu {
   opacity: 0.65;
 }
 .koch .koch-form-copy {
-  padding: 5rem 5rem 5rem 6rem;
+  padding: 5rem max(2rem, (100vw - 1050px) / 2) 5rem 6rem;
 }
 .koch .koch-form-copy h2, .koch .koch-form-copy .h2 {
   font-size: var(--bs-h2-font-size);
@@ -14371,85 +14371,6 @@ body.admin-bar .header-takeover-menu {
     transition: none !important;
   }
 }
-.koch .section-koch_uitgelicht {
-  padding: 0;
-}
-
-.koch .section-koch_uitgelicht > .container {
-  max-width: 1440px;
-  border: 0;
-  padding: 0;
-}
-
-.koch-area-feature {
-  position: relative;
-  overflow: hidden;
-}
-
-.koch-area-feature > img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  object-fit: cover;
-}
-
-.koch-area-feature-copy {
-  position: absolute;
-  inset: 0 45% 0 0;
-  background: color-mix(in srgb, var(--koch-accent), transparent 8%);
-  color: #fff;
-  padding: 5rem max(2rem, (100vw - 1050px) / 2);
-  padding-right: 3rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.koch-area-feature-copy h2, .koch-area-feature-copy .h2 {
-  font-size: var(--bs-h3-font-size);
-}
-
-.koch-area-feature-copy a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.koch-area-feature-copy li a {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4392156863);
-  padding: 0.65rem 0;
-  font-size: 0.9rem;
-}
-
-.koch-area-feature-copy .koch-text-link {
-  font-size: 0.9rem;
-}
-
-@media (max-width: 1199px) {
-  .koch-area-feature-copy {
-    padding: 3rem;
-    right: 35%;
-  }
-}
-@media (max-width: 767px) {
-  .koch-area-feature-copy {
-    position: relative;
-    inset: auto;
-    padding: 2rem;
-    color: #fff;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    background: #12806b;
-  }
-  .koch-area-feature > img {
-    aspect-ratio: 3/2;
-  }
-  .koch-area-feature-copy ul {
-    margin: 0;
-  }
-}
 .koch .koch-page-hero-copy {
   border-top: 6px solid var(--koch-accent);
 }
@@ -14490,10 +14411,6 @@ body.admin-bar .header-takeover-menu {
 }
 .koch .header .btn {
   border-radius: 30px;
-}
-
-.koch-area-feature.area-onroerend-goed .koch-area-feature-copy {
-  background: rgba(18, 128, 107, 0.96);
 }
 
 .koch-has-takeover .header-inline-nav {
@@ -14752,5 +14669,123 @@ body.admin-bar .header-takeover-menu {
 @media (prefers-reduced-motion: reduce) {
   .koch-takeover {
     transition: none;
+  }
+}
+.koch .section-koch_uitgelicht {
+  padding: 0;
+}
+
+.koch .section-koch_uitgelicht > .container {
+  max-width: none;
+  border: 0;
+  padding: 0;
+}
+
+.koch-area-tabs .koch-area-nav a {
+  height: 100%;
+  background: #fff;
+  gap: 0.75rem;
+  font-size: clamp(1rem, 1.39vw, 1.25rem);
+}
+.koch-area-tabs .koch-area-nav a span {
+  flex-shrink: 0;
+}
+.koch-area-tabs .koch-area-nav a[aria-selected=true] {
+  background: color-mix(in srgb, var(--koch-accent), white 89%);
+  font-weight: 600;
+}
+.koch-area-tabs .koch-area-nav a:focus-visible {
+  outline-offset: -5px;
+}
+.koch-area-tabs .koch-area-feature {
+  position: relative;
+  min-height: clamp(560px, 48.1vw, 820px);
+  isolation: isolate;
+  scroll-margin-top: 2rem;
+}
+.koch-area-tabs .koch-area-feature-image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.koch-area-tabs .koch-area-feature-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.koch-area-tabs .koch-area-feature-copy {
+  position: relative;
+  width: 55.9%;
+  min-height: inherit;
+  background: color-mix(in srgb, var(--koch-accent), transparent 8%);
+  color: #fff;
+  padding: clamp(3rem, 6vw, 6rem) max(2rem, 5.5vw) clamp(3rem, 6vw, 6rem) max(2rem, (100vw - 1050px) / 2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+.koch-area-tabs .koch-area-feature-copy h2, .koch-area-tabs .koch-area-feature-copy .h2 {
+  font-size: var(--bs-h3-font-size);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.koch-area-tabs .koch-area-feature-copy a {
+  color: inherit;
+  text-decoration: none;
+}
+.koch-area-tabs .koch-area-feature-copy a:hover {
+  text-decoration: underline;
+}
+.koch-area-tabs .koch-area-feature-copy li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid currentColor;
+  padding: 0.7rem 0;
+  font-size: 1rem;
+}
+.koch-area-tabs .koch-area-feature-copy .koch-text-link {
+  font-size: 1rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.koch-area-tabs .area-familierecht .koch-area-feature-copy, .koch-area-tabs .area-ondernemingsrecht .koch-area-feature-copy {
+  color: #3b3f40;
+}
+.koch-area-tabs .area-familierecht .koch-area-feature-copy > div > img, .koch-area-tabs .area-ondernemingsrecht .koch-area-feature-copy > div > img {
+  filter: brightness(0);
+  opacity: 0.75;
+}
+@media (max-width: 991.98px) {
+  .koch-area-tabs .koch-area-feature-copy {
+    width: 62%;
+    padding: 3rem 2rem;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767.98px) {
+  .koch-area-tabs .koch-area-feature {
+    min-height: 0;
+  }
+  .koch-area-tabs .koch-area-feature-image {
+    position: relative;
+    z-index: 0;
+  }
+  .koch-area-tabs .koch-area-feature-image img {
+    height: auto;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+  }
+  .koch-area-tabs .koch-area-feature-copy {
+    width: 100%;
+    padding: 2rem 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    background: var(--koch-accent);
   }
 }

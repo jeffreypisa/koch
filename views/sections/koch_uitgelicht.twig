@@ -1,1 +1,17 @@
-{% if featured_area %}<div class="koch-area-feature area-{{ featured_area.slug }}">{{ image(featured_area.image,{size:'koch-banner',sizes:'100vw'})|raw }}<div class="koch-area-feature-copy"><div><img src="{{ function('get_template_directory_uri') }}/images/figma/1-2856-imgPhHouseThin.svg" width="49" height="48" alt="" class="mb-3"><h2>{{ featured_area.title }}</h2><p>{{ featured_area.intro }}</p><a href="{{ featured_area.url }}" class="koch-text-link">Meer over dit rechtsgebied →</a></div><ul class="list-unstyled">{% for child in featured_area.children %}<li><a href="{{ child.url }}">{{ child.title }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul></div></div>{% endif %}
+{% if featured_area and koch_areas %}
+{% set tabs_id = function('wp_unique_id','koch-gebieden-') %}
+<div class="koch-area-tabs" data-area-tabs data-default-area="{{ featured_area.slug }}">
+<nav class="koch-area-nav container" aria-label="Rechtsgebieden"><div class="row g-0" data-area-tablist>
+{% for area in koch_areas %}<div class="col-6 col-lg-3"><a class="area-{{ area.slug }}" id="{{ tabs_id }}tab-{{ area.slug }}" href="#{{ tabs_id }}panel-{{ area.slug }}" data-area-tab="{{ area.slug }}">{{ area.title }}<span aria-hidden="true">↗</span></a></div>{% endfor %}
+</div></nav>
+<div data-area-panels>
+{% for area in koch_areas %}
+<div class="koch-area-feature area-{{ area.slug }}" id="{{ tabs_id }}panel-{{ area.slug }}" data-area-panel="{{ area.slug }}">
+<div class="koch-area-feature-image">{{ image(area.image,{size:'koch-area-feature',sizes:'100vw'})|raw }}</div>
+<div class="koch-area-feature-copy">
+<div><img src="{{ function('get_template_directory_uri') }}/{{ area.icon }}" width="{{ area.icon_width }}" height="{{ area.icon_height }}" alt="" class="mb-3"><h2>{{ area.title }}</h2><p>{{ area.intro }}</p><a href="{{ area.url|wp_url }}" class="koch-text-link">Meer over dit rechtsgebied <span aria-hidden="true">→</span></a></div>
+<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}">{{ child.title }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+</div></div>
+{% endfor %}
+</div></div>
+{% endif %}
