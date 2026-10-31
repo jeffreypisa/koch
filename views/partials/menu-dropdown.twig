@@ -1,0 +1,122 @@
+{% macro nav(items, use_contrast_buttons, menu_interaction, navigation_style = {}) %}
+    <ul class="navbar-nav w-100 {{ navigation_style.list_class|default('') }}">
+        {% for item in items %}
+            {% set item_title_lower = item.title|lower|trim %}
+            {% set is_search_item = item.children|length == 0 and (item_title_lower in ['zoek', 'zoeken', 'search'] or '/search' in item.link or '?s=' in item.link) %}
+            {% set item_link_stijl = item.link_stijl|default(item.meta('link_stijl')|default('link')) %}
+            {% set linkstijl = 'nav-link ' ~ navigation_style.link_class|default('') %}
+            {% set item_classes = item.classes|default([]) %}
+            {% if item_link_stijl == 'btn-primary' %}
+                {% set linkstijl = 'btn btn-primary btn-sm' %}
+            {% elseif item_link_stijl == 'btn-secondary' %}
+                {% set linkstijl = 'btn btn-outline-primary btn-sm' %}
+            {% endif %}
+
+            <li class="nav-item {{ item.children|length > 0 ? 'has-dropdown' }} {{ item_classes | join(' ') }} d-flex align-items-center">
+                {% if item.children|length > 0 %}
+                    {% if menu_interaction == 'hover' %}
+                        <a class="{{ linkstijl }} dropdown-toggle nav-button" href="{{ item.link }}" id="dropdown-trigger-{{ item.id }}" data-dropdown-trigger="dropdown-{{ item.id }}" aria-expanded="false" aria-haspopup="true" aria-controls="dropdown-{{ item.id }}" {% if item.current %}aria-current="page" {% endif %} {% if item.target %}target="{{ item.target }}" rel="noopener noreferrer" {% endif %}>
+                            <span class="nav-link-label">{{ item.title }}</span>
+                            {{ icon({
+                                icon: 'chevron-down',
+                                style: 'regular',
+                                class: 'menu-chevron',
+                                icon_wrapper_height: 10,
+                                icon_wrapper_width: 10,
+                                gap: 0
+                            }) }}
+                        </a>
+                    {% else %}
+                        <button class="{{ linkstijl }} dropdown-toggle nav-button" type="button" id="dropdown-trigger-{{ item.id }}" data-dropdown-trigger="dropdown-{{ item.id }}" aria-expanded="false" aria-haspopup="true" aria-controls="dropdown-{{ item.id }}">
+                            <span class="nav-link-label">{{ item.title }}</span>
+                            {{ icon({
+                                icon: 'chevron-down',
+                                style: 'regular',
+                                class: 'menu-chevron',
+                                icon_wrapper_height: 10,
+                                icon_wrapper_width: 10,
+                                gap: 0
+                            }) }}
+                            <span class="visually-hidden">{{ 'Open submenu'|pll }}</span>
+                        </button>
+                    {% endif %}
+                {% else %}
+                    <a class="{{ linkstijl }}{% if is_search_item %} nav-link--icon nav-link--search{% endif %}" href="{{ item.link }}" {% if item.current %}aria-current="page" {% endif %} {% if item.target %}target="{{ item.target }}" rel="noopener noreferrer" {% endif %}>
+                        {% if is_search_item %}
+                            {{ icon({
+                                icon: 'magnifying-glass',
+                                style: 'light',
+                                class: 'menu-search-icon',
+                                icon_wrapper_height: 16,
+                                icon_wrapper_width: 16,
+                                gap: 0
+                            }) }}
+                            <span class="visually-hidden">{{ item.title }}</span>
+                        {% else %}
+                            {{ item.title }}
+                        {% endif %}
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endmacro %}
+
+{% macro panels(items) %}
+    {% for item in items %}
+        {% if item.children|length > 0 %}
+            {% set dropdown_cta_link = item.meta('dropdown_cta_link') %}
+            {% set dropdown_cta_url = dropdown_cta_link.url|default('')|trim %}
+            {% set dropdown_cta_target = dropdown_cta_link.target|default('')|trim %}
+            {% set dropdown_cta_title = dropdown_cta_link.title|default('')|trim %}
+            <div class="mega-dropdown-panel w-100 mt-0 border-0" id="dropdown-{{ item.id }}" data-dropdown-panel="dropdown-{{ item.id }}" aria-labelledby="dropdown-trigger-{{ item.id }}">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-lg-4 dropdown-menu__intro">
+                            <h3 class="dropdown-menu__title">{{ item.title }}</h3>
+                            {% if item.meta('dropdown_intro') %}
+                            <div class="dropdown-menu__content text-sm">{{ item.meta('dropdown_intro')|raw }}</div>
+                            {% endif %}
+                            {% if dropdown_cta_title and dropdown_cta_url %}
+                            <div class="dropdown-menu__cta">
+                                <a class="btn btn-link btn-link-arrow p-0" href="{{ dropdown_cta_url }}" {% if dropdown_cta_target %}target="{{ dropdown_cta_target }}"{% endif %} {% if dropdown_cta_target == '_blank' %}rel="noopener noreferrer"{% endif %} aria-label="{{ dropdown_cta_title }}">
+                                    <span>{{ dropdown_cta_title }}</span>
+                                    <span class="btn-icon btn-icon--after btn-icon-move" aria-hidden="true">
+                                        {{ icon({
+                                            icon: 'chevron-right',
+                                            style: 'light',
+                                            icon_wrapper_height: 16,
+                                            icon_wrapper_width: 16
+                                        }) }}
+                                    </span>
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-lg offset-lg-1">
+                            <div class="row g-2 dropdown-menu__links">
+                                {% for child in item.children %}
+                                <div class="col-md-6">
+                                    <a class="dropdown-item {{ child.classes | join(' ') }}" href="{{ child.link }}" {% if child.current %}aria-current="page"{% endif %} {% if child.target %}target="{{ child.target }}" rel="noopener noreferrer" {% endif %}>
+                                        {{ icon({
+                                            icon: 'chevron-right',
+                                            style: 'regular',
+                                            class: 'menu-chevron',
+                                            icon_wrapper_height: 10,
+                                            icon_wrapper_width: 10,
+                                            gap: 0
+                                        }) }}
+                                        <span class="dropdown-item__label">{{ child.title }}</span>
+                                    </a>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endmacro %}
+
+{% import _self as dropdown %}

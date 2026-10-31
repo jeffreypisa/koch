@@ -1,0 +1,14 @@
+@import "../../node_modules/photoswipe/dist/photoswipe";
+.pswp {z-index:100000;--pswp-bg:#111;}
+.pswp__button:focus-visible,.pswp__blanco-thumbnails button:focus-visible {outline:2px solid #fff;outline-offset:-3px;}
+.pswp__button--arrow:disabled {visibility:hidden;}
+.pswp__blanco-caption {position:absolute;left:1rem;right:1rem;bottom:6rem;text-align:center;color:#fff;font-size:14px;line-height:1.5;pointer-events:none;}
+.pswp__blanco-thumbnails {position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;gap:8px;max-width:calc(100% - 2rem);overflow-x:auto;pointer-events:auto;}
+.pswp__blanco-thumbnails button {flex:0 0 56px;width:56px;height:48px;padding:2px;border:2px solid transparent;background:transparent;color:#fff;cursor:pointer;}
+.pswp__blanco-thumbnails button[aria-current=true] {border-color:#fff;}
+.pswp__blanco-thumbnails img {width:100%;height:100%;object-fit:cover;display:block;}
+
+.pswp__video {position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
+.pswp__video iframe {width:100%;height:100%;border:0;}
+.pswp__video-link {position:absolute;bottom:-2rem;left:0;right:0;text-align:center;color:#fff;}
+.pswp__video-link:focus-visible {outline:2px solid #fff;}

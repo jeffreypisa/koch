@@ -1,0 +1,140 @@
+{
+  "key": "group_blanco_website",
+  "title": "Website-inhoud",
+  "fields": [
+    {
+      "key": "field_blanco_adres",
+      "name": "adres",
+      "label": "Adres",
+      "type": "textarea",
+      "new_lines": "br"
+    },
+    {
+      "key": "field_blanco_telefoon",
+      "name": "telefoon",
+      "label": "Telefoon",
+      "type": "text"
+    },
+    {
+      "key": "field_blanco_email",
+      "name": "email",
+      "label": "E-mailadres",
+      "type": "email"
+    },
+    {
+      "key": "field_blanco_socials",
+      "name": "socials",
+      "label": "Sociale profielen",
+      "type": "repeater",
+      "layout": "table",
+      "sub_fields": [
+        {
+          "key": "field_blanco_social_naam",
+          "name": "naam",
+          "label": "Naam",
+          "type": "text"
+        },
+        {
+          "key": "field_blanco_social_url",
+          "name": "url",
+          "label": "URL",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "key": "field_blanco_meldingen",
+      "name": "meldingen",
+      "label": "Meldingen",
+      "type": "repeater",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_blanco_melding_tekst",
+          "name": "text",
+          "label": "Tekst",
+          "type": "text"
+        },
+        {
+          "key": "field_blanco_melding_link",
+          "name": "link",
+          "label": "Link",
+          "type": "link",
+          "return_format": "array"
+        }
+      ]
+    },
+    {
+      "key": "field_blanco_niet_gevonden_titel",
+      "name": "niet_gevonden_titel",
+      "label": "404-titel",
+      "type": "text"
+    },
+    {
+      "key": "field_blanco_niet_gevonden_tekst",
+      "name": "niet_gevonden_tekst",
+      "label": "404-tekst",
+      "type": "textarea"
+    },
+    {
+      "key": "field_blanco_niet_gevonden_link",
+      "name": "niet_gevonden_link",
+      "label": "404-link",
+      "type": "link",
+      "return_format": "array"
+    },
+    {
+      "key": "field_blanco_geen_resultaten",
+      "name": "geen_resultaten",
+      "label": "Melding bij geen resultaten",
+      "type": "text"
+    },
+    {
+      "key": "field_blanco_gerelateerde_titel",
+      "name": "gerelateerde_titel",
+      "label": "Titel gerelateerde berichten",
+      "type": "text"
+    },
+    {
+      "key": "field_blanco_archiefteksten",
+      "name": "archiefteksten",
+      "label": "Archiefintroducties",
+      "type": "repeater",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_blanco_archief_type",
+          "name": "berichttype",
+          "label": "Berichttype",
+          "type": "select",
+          "choices": {}
+        },
+        {
+          "key": "field_blanco_archief_titel",
+          "name": "titel",
+          "label": "Titel",
+          "type": "text"
+        },
+        {
+          "key": "field_blanco_archief_intro",
+          "name": "tekst",
+          "label": "Introductie",
+          "type": "wysiwyg",
+          "toolbar": "basic",
+          "media_upload": 0
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "blanco_content"
+      }
+    ]
+  ],
+  "active": true,
+  "modified": 1793380000
+}

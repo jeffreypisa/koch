@@ -1,0 +1,22 @@
+{% extends 'base.twig' %}
+{% block content %}<section class="section" {{ section_attributes(section_design('archive'))|raw }}><div class="container"><h1>{{ archive_title }}</h1>{% for intro in website_content.archiefteksten %}{% if intro.berichttype == archive_key %}{{ text(intro.tekst,{class:'rich-text'})|raw }}{% endif %}{% endfor %}
+<form method="get" action="{{ archive_base }}" {% if ajax_enabled %}data-filter-form{% endif %} data-post-type="{{ archive_key }}" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="{{ load_mode }}" class="my-4">
+<input type="hidden" name="archive_key" value="{{ archive_key }}"><input type="hidden" name="configured_archive" value="1">
+<div class="filter-controls"><div class="row g-4">
+{% if archive_config.search %}<div class="col-md-6"><label class="form-label" for="archive-search">Zoeken</label><input class="form-control" type="search" id="archive-search" name="s" value="{{ search_term }}" data-filter-name="s" data-filter-url-sync-input="true" data-filter-url-sync-enabled="true" data-filter-url-sync-mode="query" data-filter-url-base="{{ archive_base }}"></div>{% endif %}
+{% if archive_config.sort %}<div class="col-md-6">{{ sort_select(sort_value, {label:'Sorteren', options:{'relevance':'Relevantie','date_desc':'Nieuwste eerst','date_asc':'Oudste eerst','title_asc':'Titel A–Z','title_desc':'Titel Z–A'}}) }}</div>{% endif %}
+</div>
+{% if filters %}<details class="mt-3" data-filter-disclosure open><summary class="fw-semibold mb-3">Filters</summary><div class="row g-4">{% for key, definition in filters %}<div class="col-md-6">{{ filter(definition, {values_resolved:true, show_option_counts:true, filter_context:filters, option_counts:option_counts[key], limit_options:6}) }}</div>{% endfor %}</div></details>{% endif %}
+<div class="d-flex flex-wrap gap-3 mt-3"><button class="btn btn-primary" type="submit">Toon resultaten</button>{% if ajax_enabled %}<button class="btn btn-outline-dark" type="reset" data-filter-reset>Wis filters</button>{% else %}<a class="btn btn-outline-dark" href="{{ archive_base }}">Wis filters</a>{% endif %}</div>
+</div>
+{{ active_filters() }}
+</form>
+<p data-result-count role="status" aria-live="polite">{{ total }} {{ total == 1 ? 'resultaat gevonden' : 'resultaten gevonden' }}</p>
+<div class="position-relative"><div class="d-none" data-filter-loader aria-hidden="true"><span class="spinner-border"></span></div>
+<div id="filter-results">{% include 'partials/archive-results.twig' %}</div></div>
+{% if not ajax_enabled and load_mode != 'pages' %}<nav class="mt-4 d-flex gap-3" aria-label="Resultaatpagina’s">{% if previous_link %}<a class="btn btn-outline-primary" href="{{ previous_link|wp_url }}">Vorige pagina</a>{% endif %}{% if next_link %}<a class="btn btn-primary" href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</nav>{% elseif load_mode != 'pages' %}<div class="mt-5 text-center">
+{% if load_mode == 'auto' %}<div data-load-more-sentinel class="{{ next_link ? '' : 'd-none' }}" aria-hidden="true"></div><div data-load-more-loader class="d-none" aria-hidden="true"><span class="spinner-border"></span></div>
+<noscript>{% if next_link %}<a class="btn btn-primary" href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</noscript>
+{% else %}<button type="button" class="btn btn-primary{{ next_link ? '' : ' d-none' }}" data-load-more>Laad meer</button><noscript>{% if next_link %}<a class="btn btn-primary" href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</noscript>{% endif %}
+</div>{% endif %}
+</div></section>{% endblock %}

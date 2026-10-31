@@ -1,0 +1,127 @@
+{% set menu_breakpoint = header_menu_breakpoint|default('lg') %}
+{# header_menu_breakpoint accepteert 'sm' | 'md' | 'lg' | 'xl' | 'xxl' #}
+{% set menu_mode = header_menu_mode|default('normal') %}
+
+{% set is_takeover_menu = menu_mode == 'takeover' %}
+{% set is_mega_dropdown_menu = menu_mode == 'mega_dropdown' %}
+{% set is_normal_menu = menu_mode == 'normal' %}
+{% set is_transparent_header = 'header-transparent' in (body_class|default('')) %}
+{% set transparent_header_contrast = 'header-contrast-dark' in (body_class|default('')) ? 'dark' : 'light' %}
+{% set transparent_header_uses_light_text = transparent_header_contrast == 'light' %}
+{% set use_contrast_header_buttons = is_transparent_header and transparent_header_uses_light_text %}
+
+{% import "partials/menu-dropdown.twig" as dropdown %}
+{% import "partials/menu-takeover.twig" as takeover %}
+
+{% set header_items = header_menu ? header_menu.items : [] %}
+{% set takeover_primary_items = takeover_primary_menu ? takeover_primary_menu.items : [] %}
+{% set takeover_secondary_menus = takeover_secondary_menus|default([]) %}
+{% set takeover_button_variant = takeover_button_variant|default('auto') %}
+{% set takeover_button_class_on_light_header = takeover_button_class_on_light_header|default('btn-outline-dark') %}
+{% set takeover_button_class_on_dark_header = takeover_button_class_on_dark_header|default('btn-light') %}
+{% set takeover_button_active_class_on_light_header = takeover_button_active_class_on_light_header|default(takeover_button_class_on_light_header) %}
+{% set takeover_button_active_class_on_dark_header = takeover_button_active_class_on_dark_header|default(takeover_button_class_on_dark_header) %}
+{% set takeover_button_class = takeover_button_variant == 'dark'
+	? takeover_button_class_on_dark_header
+	: (takeover_button_variant == 'light'
+		? takeover_button_class_on_light_header
+		: (is_transparent_header
+			? (transparent_header_uses_light_text ? takeover_button_class_on_dark_header : takeover_button_class_on_light_header)
+			: takeover_button_class_on_light_header)) %}
+{% set mobile_items = mobile_menu and mobile_menu.items|length > 0 ? mobile_menu.items : header_items %}
+
+<header class="header {{ is_takeover_menu ? 'header-takeover-mode' : '' }}" role="banner" data-scroll-mode="{{ header_scroll_mode }}" data-menu-breakpoint="{{ menu_breakpoint }}" data-menu-variant="{{ menu_mode }}" data-menu-interaction="{{ mega_dropdown_interaction|default('hover') }}" data-header-contrast="{{ transparent_header_contrast }}">
+	{% include 'partials/noticebar.twig' %}
+	{% if header_topbar and not (modules.bars and website_content.meldingen) %}<div class="topbar py-2"><div class="container">{{ header_topbar }}</div></div>{% endif %}
+
+	<div class="main-nav d-flex align-items-center">
+		<div class="container-fluid container-{{ menu_breakpoint }}">
+			<div class="row w-100 g-2">
+				<div class="col d-flex align-items-center">
+					<a {{ brand.logo_frame ? ('style="' ~ brand.logo_frame ~ '"')|raw : '' }} class="header-brand{{ brand.logo_frame ? ' brand-logo-frame' : '' }}{{ brand.logo_dark ? ' header-brand-dual' : '' }}" href="{{ site.url }}" rel="home" aria-label="{{ site.name|e('html_attr') }}">
+						{% if brand.logo %}<span class="d-none">{{ site.name }}</span>
+						<img
+							class="header-brand-logo-image"
+							src="{{ brand.logo|e('html_attr') }}"
+							alt="">
+						{% if brand.logo_dark %}
+							<img class="header-brand-logo-image header-brand-logo-light" src="{{ brand.logo_dark|e('html_attr') }}" alt="">
+						{% endif %}
+						{% else %}<span class="brand-wordmark">{{ site.name }}</span>{% endif %}
+					</a>
+				</div>
+				{% if header_menu and is_mega_dropdown_menu %}
+					<div class="col-auto d-none d-{{ menu_breakpoint }}-flex align-items-center">
+						<nav class="primary-navigation" data-nav-hover="{{ header_navigation.hover }}" data-nav-active="{{ header_navigation.active }}" aria-label="{{ 'Hoofdnavigatie'|pll|e('html_attr') }}">
+							{{ dropdown.nav(header_items, use_contrast_header_buttons, mega_dropdown_interaction|default('hover'), header_navigation) }}
+						</nav>
+					</div>
+				{% elseif header_menu and is_normal_menu %}
+					<div class="col-auto d-none d-{{ menu_breakpoint }}-flex align-items-center">
+						<nav class="primary-navigation" data-nav-hover="{{ header_navigation.hover }}" data-nav-active="{{ header_navigation.active }}" aria-label="{{ 'Hoofdnavigatie'|pll|e('html_attr') }}">
+							{% include "partials/menu-horizontal.twig" with {'items': header_items, 'menu_interaction': mega_dropdown_interaction|default('hover'), 'use_contrast_buttons': use_contrast_header_buttons, 'navigation_style': header_navigation, 'list_class': header_navigation.list_class} %}
+						</nav>
+					</div>
+				{% elseif is_takeover_menu and header_menu %}
+					<div class="col-auto d-flex align-items-center header-inline-nav">
+						<nav class="d-none d-{{ menu_breakpoint }}-block" aria-label="{{ 'Snelle navigatie'|pll|e('html_attr') }}">
+							{{ takeover.inline(header_items, use_contrast_header_buttons) }}
+						</nav>
+
+						<button class="btn btn-sm {{ takeover_button_class }} header-takeover-toggle" type="button" data-takeover-toggle data-takeover-button-variant="{{ takeover_button_variant }}" data-takeover-button-class-light="{{ takeover_button_class_on_light_header }}" data-takeover-button-class-dark="{{ takeover_button_class_on_dark_header }}" data-takeover-button-active-class-light="{{ takeover_button_active_class_on_light_header }}" data-takeover-button-active-class-dark="{{ takeover_button_active_class_on_dark_header }}" data-label-open="{{ 'Menu'|pll|e('html_attr') }}" data-label-close="{{ 'Sluiten'|pll|e('html_attr') }}" aria-expanded="false" aria-controls="header-takeover-menu">
+							{{ 'Menu'|pll }}
+						</button>
+					</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+
+	{% if header_menu and is_mega_dropdown_menu %}
+		<div class="sub-nav d-none d-{{ menu_breakpoint }}-block" aria-hidden="true">
+			{{ dropdown.panels(header_items) }}
+		</div>
+	{% endif %}
+</header>
+
+{% if is_takeover_menu %}
+	<div class="header-takeover" id="header-takeover-menu" data-takeover-menu aria-hidden="true">
+		<div class="container-fluid container-{{ menu_breakpoint }} header-takeover-container">
+			<div class="header-takeover-main">
+				<div class="row g-4 g-xl-5 w-100">
+					<div class="col-lg-4">
+						<nav aria-label="{{ 'Take-over primair menu'|pll|e('html_attr') }}">
+							{{ takeover.primary(takeover_primary_items) }}
+						</nav>
+					</div>
+
+					<div class="col-lg-8">
+						<nav aria-label="{{ 'Take-over secundair menu'|pll|e('html_attr') }}">
+							{{ takeover.secondary(takeover_secondary_menus) }}
+						</nav>
+					</div>
+				</div>
+			</div>
+
+			<div class="text-sm">&copy; {{ year }} {{ site.name }}</div>
+		</div>
+	</div>
+{% endif %}
+
+{% if header_menu and not is_takeover_menu %}
+	<!-- Hamburger menu button -->
+	<button id="mobilemenubtn" class="d-{{ menu_breakpoint }}-none" aria-label="{{ 'Navigatie openen of sluiten'|pll|e('html_attr') }}" aria-controls="mobilemenu" aria-expanded="false">
+		<span class="lines" aria-hidden="true">
+			<span></span>
+			<span></span>
+			<span></span>
+		</span>
+	</button>
+
+	<!-- Mobile menu -->
+	<nav class="mobilemenu d-{{ menu_breakpoint }}-none" id="mobilemenu" aria-label="{{ 'Mobiele navigatie'|pll|e('html_attr') }}" aria-hidden="true">
+		{% include "partials/mobile-menu.twig" with { 'items': mobile_items } %}
+	</nav>
+{% endif %}
+
+<noscript><nav class="container py-3" aria-label="Navigatie zonder JavaScript"><ul class="list-unstyled d-flex flex-wrap gap-4">{% for item in header_items %}<li><a href="{{ item.link }}">{{ item.title }}</a>{% if item.children %}<ul>{% for child in item.children %}<li><a href="{{ child.link }}">{{ child.title }}</a></li>{% endfor %}</ul>{% endif %}</li>{% endfor %}</ul></nav></noscript>

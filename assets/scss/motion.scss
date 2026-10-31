@@ -1,0 +1,25 @@
+@import "../../node_modules/bootstrap/scss/functions";
+@import "settings/design";
+@import "../../node_modules/bootstrap/scss/variables";
+@import "../../node_modules/bootstrap/scss/variables-dark";
+@import "../../node_modules/bootstrap/scss/maps";
+@import "../../node_modules/bootstrap/scss/mixins";
+@import "text-motion";
+@import "image-motion";
+
+// Only JavaScript-capable browsers hide configured parts before bundle initialization.
+// Without JavaScript or with reduced motion, the initial HTML remains visible.
+@media (prefers-reduced-motion: no-preference) {
+    @each $part in label, title, text, usps, buttons, media {
+        html.hero-motion-pending [data-hero-reveal~="#{$part}"]:not(:focus-within) {
+            .hero-motion-#{$part}, [data-hero-part="#{$part}"] {
+                opacity: 0;
+                transition: none;
+            }
+        }
+    }
+}
+
+
+html.no-js [class*="animate-"],html.hero-motion-expired [class*="animate-"] {opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important;}
+@media print { [class*="animate-"] {opacity:1!important;transform:none!important;clip-path:none!important;} }

@@ -1,0 +1,61 @@
+{% set use_contrast_buttons = use_contrast_buttons|default(false) %}
+{% set menu_interaction = menu_interaction|default('click') %}
+<ul class="navbar-nav flex-row {{ list_class|default('') }}">
+	{% for item in items %}
+		{% set item_link_stijl = item.link_stijl|default(item.meta('link_stijl')|default('link')) %}
+		{% set item_title_lower = item.title|lower|trim %}
+		{% set is_search_item = item.children|length == 0 and (item_title_lower in ['zoek', 'zoeken', 'search'] or '/search' in item.link or '?s=' in item.link) %}
+		{% set linkstijl = 'nav-link ' ~ navigation_style.link_class|default('') %}
+		{% if item_link_stijl == 'btn-primary' %}
+			{% set linkstijl = 'btn btn-primary btn-sm' %}
+		{% elseif item_link_stijl == 'btn-secondary' %}
+			{% set linkstijl = 'btn btn-outline-primary btn-sm' %}
+		{% endif %}
+		{% set has_children = item.children|length > 0 %}
+		{% set parent_is_link = menu_interaction == 'hover' and item.link|default('')|trim not in ['', '#'] %}
+		{% set tag = has_children and not parent_is_link ? 'button' : 'a' %}
+		<li class="nav-item {% if item.children|length > 0 %}dropdown{% endif %} {{ item.classes | join(' ') }} d-flex align-items-center">
+			<{{ tag }}
+				class="{{ linkstijl }}{% if has_children %} dropdown-toggle{% endif %}{% if is_search_item %} nav-link--icon nav-link--search{% endif %}"
+				{% if tag == 'a' %}href="{{ item.link }}"{% else %}type="button"{% endif %}
+				{% if item.current %}aria-current="page"{% endif %}
+				{% if tag == 'a' and item.target %}target="{{ item.target }}" rel="noopener noreferrer"{% endif %}
+				{% if has_children %}data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"{% endif %}
+			>
+				{% if is_search_item %}
+					{{ icon({
+						icon: 'magnifying-glass',
+						style: 'light',
+						class: 'menu-search-icon',
+						icon_wrapper_height: 16,
+						icon_wrapper_width: 16,
+						gap: 0
+					}) }}
+					<span class="visually-hidden">{{ item.title }}</span>
+				{% else %}
+					<span class="nav-link-label">{{ item.title }}</span>
+				{% endif %}
+				{% if item.children|length > 0 %}
+					{{ icon({
+						icon: 'chevron-down',
+						style: 'regular',
+						class: 'menu-chevron',
+						icon_wrapper_height: 10,
+						icon_wrapper_width: 10,
+						gap: 0
+					}) }}
+				{% endif %}
+			</{{ tag }}>
+
+			{% if item.children|length > 0 %}
+				<ul class="dropdown-menu">
+					{% for child in item.children %}
+						<li class="{{ child.classes | join(' ') }}">
+							<a class="dropdown-item" href="{{ child.link }}" {% if child.current %}aria-current="page"{% endif %} {% if child.target %}target="{{ child.target }}" rel="noopener noreferrer" {% endif %}>{{ child.title }}</a>
+						</li>
+					{% endfor %}
+				</ul>
+			{% endif %}
+		</li>
+	{% endfor %}
+</ul>

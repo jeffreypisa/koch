@@ -1,0 +1,1 @@
+{% if not hero_design.hidden %}<header class="section section-hero" {{ section_attributes(hero_design)|raw }}><div class="container"><h1>{{ post.title }}</h1>{% if single_meta %}{% include 'partials/article-meta.twig' %}{% endif %}</div></header>{% else %}<h1 class="visually-hidden">{{ post.title }}</h1>{% endif %}

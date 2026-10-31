@@ -1,0 +1,343 @@
+// Fluent Forms gebruikt rechtstreeks Bootstrap Sass-instellingen en kleurmodustokens.
+.fluentform:is(.ff-default, .ff-inherit-theme-style) {
+	--fluentform-primary: var(--bs-primary);
+	--fluentform-primary-rgb: var(--bs-primary-rgb);
+	--fluentform-danger: var(--bs-form-invalid-color);
+
+	.ff-el-group {
+		margin-bottom: $spacer;
+		font-size: $font-size-base;
+		line-height: var(--bs-body-line-height);
+	}
+
+	.ff-el-group label {
+		display: inline-block;
+		margin-bottom: $form-label-margin-bottom;
+		color: inherit;
+		font-size: $form-label-font-size;
+		font-style: $form-label-font-style;
+		font-weight: $form-label-font-weight;
+	}
+
+	.ff-el-group input[type="text"],
+	.ff-el-group input[type="email"],
+	.ff-el-group input[type="url"],
+	.ff-el-group input[type="tel"],
+	.ff-el-group input[type="number"],
+	.ff-el-group input[type="password"],
+	.ff-el-group textarea,
+	.ff-el-group select,
+	.ff-el-form-control {
+		display: block;
+		width: 100%;
+		padding: $input-padding-y $input-padding-x;
+		font-size: $font-size-base;
+		font-weight: $input-font-weight;
+		line-height: $input-line-height;
+		color: $input-color;
+		background-color: $input-bg;
+		background-clip: padding-box;
+		border: $input-border-width solid $input-border-color;
+		border-radius: $input-border-radius;
+		appearance: none;
+		transition: $input-transition;
+
+		&::placeholder {
+			color: $input-placeholder-color;
+			opacity: 1;
+		}
+
+		&:focus {
+			color: $input-color;
+			background-color: $input-bg;
+			border-color: var(--bs-primary);
+			outline: 0;
+			box-shadow: 0 0 var(--bs-focus-ring-blur) var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+		}
+	}
+
+	.ff_input-group {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		width: 100%;
+	}
+
+	.ff_input-group .ff_input-group-prepend {
+		display: flex;
+		align-items: stretch;
+		flex: 0 0 auto;
+	}
+
+	.ff_input-group .ff_input-group-text {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: $input-padding-y $input-padding-x;
+		font-size: $font-size-base;
+		font-weight: $input-font-weight;
+		line-height: $input-line-height;
+		color: var(--bs-body-color);
+		background-color: var(--bs-secondary-bg);
+		border: $input-border-width solid $input-border-color;
+		border-right: 0;
+		border-radius: $input-border-radius 0 0 $input-border-radius;
+		white-space: nowrap;
+	}
+
+	.ff_input-group > .ff-el-form-control {
+		flex: 1 1 auto;
+		min-width: 0;
+		border-radius: 0 $input-border-radius $input-border-radius 0;
+	}
+
+	.ff-el-group .ff-el-input--checkbox,
+	.ff-el-group .ff-el-input--radio {
+		display: flex;
+		align-items: center;
+		gap: .5rem;
+	}
+
+	.ff-el-form-check {
+		margin-bottom: .5rem;
+	}
+
+	.ff-el-form-check-label {
+		display: inline-flex;
+		align-items: center;
+		gap: .55rem;
+		margin-bottom: 0;
+		cursor: pointer;
+	}
+
+	.ff-el-group input[type="checkbox"],
+	.ff-el-group input[type="radio"],
+	.ff-el-form-check-input.ff-el-form-check-checkbox,
+	.ff-el-form-check-input.ff-el-form-check-radio {
+		width: $form-check-input-width;
+		height: $form-check-input-width;
+		margin-top: 0;
+		vertical-align: top;
+		background-color: $input-bg;
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: contain;
+		border: $form-check-input-border;
+		appearance: none;
+		print-color-adjust: exact;
+		flex: 0 0 auto;
+		transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+	}
+
+	.ff-el-group input[type="radio"],
+	.ff-el-form-check-input.ff-el-form-check-radio {
+		border-radius: 50%;
+	}
+
+	.ff-el-group input[type="checkbox"],
+	.ff-el-form-check-input.ff-el-form-check-checkbox {
+		border-radius: .25em;
+	}
+
+	.ff-el-group input[type="checkbox"]:checked,
+	.ff-el-group input[type="radio"]:checked,
+	.ff-el-form-check-input.ff-el-form-check-checkbox:checked,
+	.ff-el-form-check-input.ff-el-form-check-radio:checked {
+		background-color: var(--bs-primary);
+		border-color: var(--bs-primary);
+	}
+
+	.ff-el-group input[type="checkbox"]:checked,
+	.ff-el-form-check-input.ff-el-form-check-checkbox:checked {
+		background-image: var(--bs-palette-check-image);
+		background-size: .85rem .85rem;
+	}
+
+	.ff-el-group input[type="radio"]:checked,
+	.ff-el-form-check-input.ff-el-form-check-radio:checked {
+		background-image: radial-gradient(circle, var(--bs-primary-contrast) 0 35%, transparent 38%);
+		background-size: .8rem .8rem;
+	}
+
+	.ff-el-group input[type="checkbox"]:focus,
+	.ff-el-group input[type="radio"]:focus,
+	.ff-el-form-check-input.ff-el-form-check-checkbox:focus,
+	.ff-el-form-check-input.ff-el-form-check-radio:focus {
+		border-color: var(--bs-primary);
+		outline: 0;
+		box-shadow: 0 0 var(--bs-focus-ring-blur) var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+	}
+
+	.ff_list_buttons .ff_el_checkable_photo_holders {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+		gap: 1rem;
+	}
+
+	.ff_list_buttons .ff_el_checkable_photo_holders .ff-el-form-check-label span {
+		color: var(--bs-body-color) !important;
+	}
+
+	.ff_list_buttons .ff-el-form-check.ff-el-image-holder {
+		border: 1px solid color-mix(in srgb, var(--bs-border-color) 92%, transparent);
+		border-radius: var(--bs-border-radius);
+		background: var(--bs-body-bg);
+		box-shadow: var(--bs-box-shadow-sm);
+		overflow: hidden;
+		transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+	}
+
+	.ff_list_buttons .ff-el-form-check.ff-el-image-holder:hover {
+		transform: translateY(-1px);
+		box-shadow: var(--bs-box-shadow);
+	}
+
+	.ff_list_buttons .ff-el-form-check.ff-el-image-holder.ff_item_selected {
+		border-color: var(--bs-primary) !important;
+		box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), 0.18) !important;
+	}
+
+	.ff_list_buttons .ff_el_checkable_photo_holders .ff-el-form-check.ff-el-image-holder input[type="checkbox"],
+	.ff_list_buttons .ff_el_checkable_photo_holders .ff-el-form-check.ff-el-image-holder .ff-el-form-check-input.ff-el-form-check-checkbox {
+		border-color: color-mix(in srgb, var(--bs-primary) 45%, var(--bs-border-color)) !important;
+	}
+
+	.ff_list_buttons .ff_el_checkable_photo_holders .ff-el-form-check.ff-el-image-holder input[type="checkbox"]:checked,
+	.ff_list_buttons .ff_el_checkable_photo_holders .ff-el-form-check.ff-el-image-holder .ff-el-form-check-input.ff-el-form-check-checkbox:checked {
+		background-color: var(--bs-primary) !important;
+		border-color: var(--bs-primary) !important;
+	}
+
+	.ff_list_buttons .ff_el_checkable_photo_holders .ff-el-form-check.ff-el-image-holder input[type="checkbox"]:focus,
+	.ff_list_buttons .ff_el_checkable_photo_holders .ff-el-form-check.ff-el-image-holder .ff-el-form-check-input.ff-el-form-check-checkbox:focus {
+		border-color: var(--bs-primary) !important;
+		box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), 0.22) !important;
+		outline: 0 !important;
+	}
+
+	.ff_list_buttons .ff-el-form-check.ff-el-image-holder .ff-el-form-check-label {
+		display: flex;
+		padding: .75rem;
+	}
+
+	.ff_list_buttons .ff-el-form-check.ff-el-image-holder .ff-el-image-input-src {
+		aspect-ratio: 16 / 10;
+		width: 100%;
+		background-size: cover;
+		background-position: center;
+		display: block;
+	}
+
+	.ff-btn.ff-btn-submit {
+		@extend .btn;
+		@extend .btn-primary;
+
+		// Fluent Forms voegt standaard opacity toe op hover; die houden we uit.
+		opacity: 1;
+		&:hover,
+		&:focus,
+		&:focus-visible,
+		&:active,
+		&.active {
+			opacity: 1;
+		}
+	}
+
+	.ff-btn.ff-btn-secondary:not(.ff_btn_no_style) {
+		@extend .btn;
+		@extend .btn-outline-primary;
+		opacity: 1;
+	}
+
+	.ff_repeater_table.ff_flexible_table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	.ff_repeater_table.ff_flexible_table th:last-child,
+	.ff_repeater_table.ff_flexible_table td.repeat_btn {
+		width: 5.5rem;
+		white-space: nowrap;
+	}
+
+	.ff_repeater_table.ff_flexible_table td {
+		vertical-align: middle;
+	}
+
+	.ff_repeater_table.ff_flexible_table td .ff-el-group {
+		margin-bottom: 0;
+	}
+
+	.ff_repeater_table.ff_flexible_table td.repeat_btn {
+		padding-left: .5rem;
+	}
+
+	.ff_repeater_table.ff_flexible_table .ff-el-repeat-buttons-list {
+		display: inline-flex;
+		align-items: center;
+		gap: .35rem;
+	}
+
+	.ff_repeater_table.ff_flexible_table .repeat-plus,
+	.ff_repeater_table.ff_flexible_table .repeat-minus {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: $border-radius-pill;
+		background: var(--bs-primary);
+		color: var(--bs-primary-contrast);
+		cursor: pointer;
+	}
+
+	.ff_repeater_table.ff_flexible_table .repeat-minus {
+		background: var(--bs-dark);
+	}
+
+	.ff_repeater_table.ff_flexible_table .repeat-plus svg,
+	.ff_repeater_table.ff_flexible_table .repeat-minus svg {
+		width: 1rem;
+		height: 1rem;
+		fill: currentColor;
+	}
+	
+	.ff-step-header {
+		margin-bottom: 30px;
+	}
+	
+	.ff-inner_submit_container,
+	.ff_step_nav,
+	.step-nav {
+		margin-top: 1.25rem;
+		padding-top: 1rem;
+		border-top: 1px solid color-mix(in srgb, var(--bs-border-color) 85%, transparent);
+	}
+
+	:is(.ff-el-is-error, .ff-el-is-invalid) .ff-el-form-control,
+	.ff-el-form-control[aria-invalid="true"] {
+		border-color: var(--bs-form-invalid-border-color);
+	}
+
+	:is(.ff-el-is-error, .ff-el-is-invalid) .ff-el-form-control:focus,
+	.ff-el-form-control[aria-invalid="true"]:focus {
+		border-color: var(--bs-form-invalid-border-color);
+		box-shadow: 0 0 var(--bs-focus-ring-blur) var(--bs-focus-ring-width) rgba(var(--bs-danger-rgb), var(--bs-focus-ring-opacity));
+	}
+
+	.ff-error-msg,
+	.text-danger {
+		display: block;
+		margin-top: .25rem;
+		color: var(--bs-form-invalid-color);
+		font-size: $form-text-font-size;
+	}
+}
+
+/* Fluent Forms list-buttons selected state hardcoded blue override */
+.fluentform .ff-el-group.ff_list_buttons .ff-el-form-check.ff_item_selected label > span {
+	background-color: var(--bs-primary) !important;
+	border-color: var(--bs-primary) !important;
+	box-shadow: -1px 0 0 0 color-mix(in srgb, var(--bs-primary) 35%, #fff) !important;
+	color: var(--bs-primary-contrast) !important;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="projectkochnotarissen">Project Koch Notarissen</h1>
+
+<p>Blanco-basis: 1.13.1. Lokale URL: http://localhost:8893/. Thema: koch.
+Startstatus: <strong>gereed</strong>. De machineleesbare overdracht staat in project-start.json.</p>
+
+<h2 id="pluginselectie">Pluginselectie</h2>
+
+<ul>
+<li>fluentform: 6.2.16</li>
+<li>advanced-custom-fields-pro: 6.8.1</li>
+<li>websitebeheer: 1.1.2</li>
+</ul>
+
+<h2 id="nogprojectmatiginrichtenencontroleren">Nog projectmatig inrichten en controleren</h2>
+
+<ul>
+<li>Vul ONTWERP.md in volgens docs/FIGMA-STARTCHECK.md vóór maatwerkcomponenten bouwen. Koppel Figma aan bestaande tokens, containers, afstanden en beeldrollen/crops. De checklist maakt geen ontwerpkeuzes automatisch.</li>
+<li>Website-inhoud en het eigen bureau-/supportprofiel invullen. Menu’s en gewenste berichttypen inrichten.</li>
+<li>ACF Pro en Websitebeheer gebruiken met passende eigen pakketten/licenties; Font Awesome Pro-rechten controleren.</li>
+<li>Bij formulieren: Fluent Forms-configuratie, formulierinhoud, validatie, spam/toestemming en echte mailaflevering controleren. Het script importeert geen projectformulier. Fluent Forms kan eigen voorbeeldformulieren aanmaken; controleer of vervang die vóór gebruik.</li>
+<li>Bij meertaligheid: talen, standaardtaal, URL-opzet, taalmenu’s, vertalingen, centrale inhoud en eventuele formulieren per taal inrichten en controleren. Polylang-installatie is geen afgeronde meertalige integratie.</li>
+<li>De lokale site blijft bij activering noindex; productie-indexeerbaarheid pas bewust bij oplevering instellen.</li>
+<li>Automatische basis- en browsertests uitvoeren volgens docs/QA.md en docs/BROWSERTESTS.md. Voer daarna npm run audit:site uit volgens docs/OPLEVERCONTROLE.md met de echte pagina’s en beelden. Het nieuwe ontwerp, plugins en hosting apart controleren.</li>
+</ul>
+
+<p>Het startscript verwijdert geen bestaande WordPress-inhoud. Een aanwezige homepage en primaire menutoewijzing blijven behouden. De standaard WordPress-berichten blijven verborgen door de themabasis.</p>
+
+</body>
+</html>
+

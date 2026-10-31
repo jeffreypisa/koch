@@ -1,0 +1,5 @@
+<div class="accordion" id="{{ accordion_id }}">
+{% for item in items %}<div class="accordion-item">
+<h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ accordion_id }}-{{ loop.index }}" aria-expanded="false" aria-controls="{{ accordion_id }}-{{ loop.index }}">{{ item.titel }}</button></h3>
+<div class="accordion-collapse collapse" id="{{ accordion_id }}-{{ loop.index }}" data-bs-parent="#{{ accordion_id }}"><div class="accordion-body">{{ item.tekst|raw }}</div></div>
+</div>{% endfor %}</div>

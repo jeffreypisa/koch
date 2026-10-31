@@ -1,0 +1,491 @@
+{
+  "key": "group_blanco_sections",
+  "title": "Pagina-inhoud",
+  "fields": [
+    {
+      "key": "field_blanco_stroken",
+      "name": "stroken",
+      "label": "Stroken",
+      "type": "flexible_content",
+      "layouts": {
+        "layout_blanco_tekst": {
+          "key": "layout_blanco_tekst",
+          "name": "tekst",
+          "label": "Tekst",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_tekst_anker",
+              "name": "anker",
+              "label": "Anker",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_tekst_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_tekst_tekst",
+              "name": "tekst",
+              "label": "Tekst",
+              "type": "wysiwyg",
+              "tabs": "all",
+              "toolbar": "basic",
+              "media_upload": 0
+            },
+            {
+              "key": "field_blanco_tekst_link",
+              "name": "link",
+              "label": "Link",
+              "type": "link",
+              "return_format": "array"
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_blanco_tekst_beeld": {
+          "key": "layout_blanco_tekst_beeld",
+          "name": "tekst_beeld",
+          "label": "Tekst met beeld",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_tekst_beeld_anker",
+              "name": "anker",
+              "label": "Anker",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_tekst_beeld_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_tekst_beeld_tekst",
+              "name": "tekst",
+              "label": "Tekst",
+              "type": "wysiwyg",
+              "tabs": "all",
+              "toolbar": "basic",
+              "media_upload": 0
+            },
+            {
+              "key": "field_blanco_tekst_beeld_link",
+              "name": "link",
+              "label": "Link",
+              "type": "link",
+              "return_format": "array"
+            },
+            {
+              "key": "field_blanco_tekst_beeld_afbeelding",
+              "name": "afbeelding",
+              "label": "Afbeelding",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium"
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_blanco_kaarten": {
+          "key": "layout_blanco_kaarten",
+          "name": "kaarten",
+          "label": "Kaarten",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_kaarten_anker",
+              "name": "anker",
+              "label": "Anker",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_kaarten_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_kaarten_weergave",
+              "name": "weergave",
+              "label": "Weergave",
+              "type": "select",
+              "choices": {
+                "grid": "Grid",
+                "slider": "Slider",
+                "mobile_slider": "Slider op mobiel, raster op desktop"
+              },
+              "default_value": "grid"
+            },
+            {
+              "key": "field_blanco_kaarten_items",
+              "name": "items",
+              "label": "Kaarten",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Kaart toevoegen",
+              "sub_fields": [
+                {
+                  "key": "field_blanco_kaarten_item_afbeelding",
+                  "name": "afbeelding",
+                  "label": "Afbeelding",
+                  "type": "image",
+                  "return_format": "id"
+                },
+                {
+                  "key": "field_blanco_kaarten_item_titel",
+                  "name": "titel",
+                  "label": "Titel",
+                  "type": "text"
+                },
+                {
+                  "key": "field_blanco_kaarten_item_tekst",
+                  "name": "tekst",
+                  "label": "Tekst",
+                  "type": "textarea",
+                  "new_lines": "wpautop"
+                },
+                {
+                  "key": "field_blanco_kaarten_item_link",
+                  "name": "link",
+                  "label": "Link",
+                  "type": "link",
+                  "return_format": "array"
+                }
+              ]
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_blanco_accordion": {
+          "key": "layout_blanco_accordion",
+          "name": "accordion",
+          "label": "Accordion",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_accordion_anker",
+              "name": "anker",
+              "label": "Anker",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_accordion_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_accordion_items",
+              "name": "items",
+              "label": "Onderwerpen",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Onderwerp toevoegen",
+              "sub_fields": [
+                {
+                  "key": "field_blanco_accordion_item_titel",
+                  "name": "titel",
+                  "label": "Titel",
+                  "type": "text",
+                  "required": 1
+                },
+                {
+                  "key": "field_blanco_accordion_item_tekst",
+                  "name": "tekst",
+                  "label": "Tekst",
+                  "type": "wysiwyg",
+                  "toolbar": "basic",
+                  "media_upload": 0
+                }
+              ]
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_blanco_galerij": {
+          "key": "layout_blanco_galerij",
+          "name": "galerij",
+          "label": "Galerij",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_galerij_anker",
+              "name": "anker",
+              "label": "Anker",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_galerij_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_galerij_afbeeldingen",
+              "name": "afbeeldingen",
+              "label": "Afbeeldingen",
+              "type": "gallery",
+              "return_format": "id",
+              "preview_size": "medium"
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_blanco_cta": {
+          "key": "layout_blanco_cta",
+          "name": "cta",
+          "label": "Call to action",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_cta_anker",
+              "name": "anker",
+              "label": "Anker",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_cta_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_cta_tekst",
+              "name": "tekst",
+              "label": "Tekst",
+              "type": "wysiwyg",
+              "tabs": "all",
+              "toolbar": "basic",
+              "media_upload": 0
+            },
+            {
+              "key": "field_blanco_cta_link",
+              "name": "link",
+              "label": "Link",
+              "type": "link",
+              "return_format": "array"
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_blanco_collectie": {
+          "key": "layout_blanco_collectie",
+          "name": "collectie",
+          "label": "Collectie",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_collectie_anker",
+              "name": "anker",
+              "label": "Anker",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_collectie_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_collectie_berichttype",
+              "name": "berichttype",
+              "label": "Berichttype",
+              "type": "select",
+              "choices": {},
+              "default_value": "",
+              "allow_null": 1
+            },
+            {
+              "key": "field_blanco_collectie_selectie",
+              "name": "selectie",
+              "label": "Inhoudsselectie",
+              "type": "select",
+              "choices": {
+                "auto": "Automatisch",
+                "manual": "Handmatig"
+              },
+              "default_value": "auto"
+            },
+            {
+              "key": "field_blanco_collectie_geselecteerd",
+              "name": "geselecteerd",
+              "label": "Berichten",
+              "type": "relationship",
+              "return_format": "id",
+              "filters": [
+                "search",
+                "post_type"
+              ],
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_blanco_collectie_selectie",
+                    "operator": "==",
+                    "value": "manual"
+                  }
+                ]
+              ]
+            },
+            {
+              "key": "field_blanco_collectie_taxonomie",
+              "name": "taxonomie",
+              "label": "Taxonomie",
+              "type": "select",
+              "choices": {},
+              "allow_null": 1
+            },
+            {
+              "key": "field_blanco_collectie_termen",
+              "name": "termen",
+              "label": "Onderwerpen",
+              "type": "select",
+              "multiple": 1,
+              "ui": 1,
+              "choices": {},
+              "allow_null": 1
+            },
+            {
+              "key": "field_blanco_collectie_aantal",
+              "name": "aantal",
+              "label": "Aantal",
+              "type": "number",
+              "default_value": 3,
+              "min": 1,
+              "max": 100
+            },
+            {
+              "key": "field_blanco_collectie_sortering",
+              "name": "sortering",
+              "label": "Sortering",
+              "type": "select",
+              "choices": {
+                "date_desc": "Nieuwste eerst",
+                "date_asc": "Oudste eerst",
+                "title_asc": "Titel A–Z"
+              },
+              "default_value": "date_desc"
+            },
+            {
+              "key": "field_blanco_collectie_weergave",
+              "name": "weergave",
+              "label": "Weergave",
+              "type": "select",
+              "choices": {
+                "grid": "Grid",
+                "list": "Lijst",
+                "slider": "Slider",
+                "mobile_slider": "Slider op mobiel, raster op desktop"
+              },
+              "default_value": "grid"
+            },
+            {
+              "key": "field_blanco_collectie_leeg",
+              "name": "leeg",
+              "label": "Geen resultaten",
+              "type": "select",
+              "choices": {
+                "hide": "Strook verbergen",
+                "message": "Melding tonen"
+              },
+              "default_value": "hide"
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_blanco_contact": {
+          "key": "layout_blanco_contact",
+          "name": "contact",
+          "label": "Contact",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_contact_anker",
+              "name": "anker",
+              "label": "Anker",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_contact_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_contact_tekst",
+              "name": "tekst",
+              "label": "Tekst",
+              "type": "wysiwyg",
+              "toolbar": "basic",
+              "media_upload": 0
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_blanco_video": {
+          "key": "layout_blanco_video",
+          "name": "video",
+          "label": "Video",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_blanco_video_titel",
+              "name": "titel",
+              "label": "Titel",
+              "type": "text"
+            },
+            {
+              "key": "field_blanco_video_url",
+              "name": "url",
+              "label": "Video-URL",
+              "type": "url"
+            },
+            {
+              "key": "field_blanco_video_poster",
+              "name": "poster",
+              "label": "Video-voorvertoning",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "library": "all",
+              "instructions": "Optioneel eigen beeld voor de videoknop; er wordt geen externe thumbnail opgehaald."
+            }
+          ]
+        }
+      },
+      "button_label": "Strook toevoegen",
+      "min": "",
+      "max": ""
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": true,
+  "description": "",
+  "show_in_rest": 0,
+  "modified": 1793383600
+}

@@ -1,0 +1,17 @@
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert/strict');
+const source = fs.readFileSync('assets/js/scripts/filter.js','utf8');
+const helper = source.slice(source.indexOf('        const updateBrowserUrlFromForm'),source.indexOf('\n\tlet currentPage'));
+let updated;
+const entries=[['archive_key','post'],['configured_archive','1'],['s','Blanco & zoek'],['sort','title_asc'],['category[]','demonstratie'],['category[]','techniek'],['nonce','not-for-url']];
+const sync={dataset:{filterName:'category',filterUrlSyncMode:'query',filterUrlBase:'https://blanco.tst:8890/berichten/'}};
+const context={URL,URLSearchParams,FormData:class{entries(){return entries[Symbol.iterator]();}},filterForm:{dataset:{filterUrlBase:'https://blanco.tst:8890/berichten/'},querySelectorAll(selector){return selector.includes('enabled=')?[sync]:[];}},window:{location:{origin:'https://blanco.tst:8890',pathname:'/berichten/',href:'https://blanco.tst:8890/berichten/'},history:{replaceState(_state,_title,url){updated=url;}}}};
+vm.createContext(context);vm.runInContext(helper+'\nupdateBrowserUrlFromForm();',context);
+const url=new URL(updated,'https://blanco.tst:8890');
+assert.deepEqual(url.searchParams.getAll('category[]'),['demonstratie','techniek']);
+assert.equal(url.searchParams.get('s'),'Blanco & zoek');
+assert.equal(url.searchParams.get('sort'),'title_asc');
+assert.equal(url.pathname,'/berichten/');
+for(const name of ['nonce','configured_archive','archive_key'])assert.equal(url.searchParams.has(name),false);
+console.log('PASS: multiple taxonomy values survive a shared URL; search/sort preserved; internal fields omitted.');

@@ -1,0 +1,38 @@
+@mixin blanco-card-colors($bg) {
+ $text:if(contrast-ratio($bg,$body-color)>=4.5,$body-color,color-contrast($bg));
+ $link:if(contrast-ratio($bg,$primary)>=4.5,$primary,if(contrast-ratio($bg,$secondary)>=4.5,$secondary,$text));
+ --bs-card-bg:#{$bg};--bs-card-color:#{$text};--bs-body-color:#{$text};--bs-link-color-rgb:#{to-rgb($link)};--bs-link-hover-color-rgb:#{to-rgb($link)};
+}
+$section-surfaces:map-merge($theme-colors,(body:$body-bg,tertiary:$body-tertiary-bg,white:$white));
+$uninterrupted:':not([data-section-background-media]):not(:has(.extra-background, > .achtergrond, > .archive-title__media))';
+:root {--section-space-mobile:3rem;--section-space-tablet:4rem;--section-space-desktop:5rem;--collection-gap:24px;}
+.section {padding-block:var(--section-space-mobile);}
+@include media-breakpoint-up(md){.section {padding-block:var(--section-space-tablet);}}
+@include media-breakpoint-up(lg){.section {padding-block:var(--section-space-desktop);}}
+.section[data-section-spacing="none"] {padding-block:0;}
+.collection.row {--bs-gutter-x:var(--collection-gap);--bs-gutter-y:var(--collection-gap);}
+@each $name,$color in $section-surfaces {
+ $tone:if(contrast-ratio($color,$body-color)>=4.5,$body-color,color-contrast($color));
+ $card:if($color==$body-tertiary-bg,$body-bg,$body-tertiary-bg);
+ @if $card==$color {$card:if($light!=$color,$light,$dark);}
+ $accent:if(contrast-ratio($color,$primary)>=4.5,$primary,if(contrast-ratio($color,$secondary)>=4.5,$secondary,$tone));
+ [data-page-surface="#{$name}"],.section[data-section-surface="#{$name}"] {
+  --bs-body-bg:#{$color};--bs-body-color:#{$tone};--bs-link-color:#{$accent};--bs-link-hover-color:#{$accent};--bs-link-color-rgb:#{to-rgb($accent)};--bs-link-hover-color-rgb:#{to-rgb($accent)};
+  --blanco-card-bg:#{$card};--blanco-card-color:#{color-contrast($card)};color:$tone;
+ }
+ [data-page-surface="#{$name}"],.section[data-section-background="#{$name}"] {background-color:$color;}
+ .section[data-section-surface="#{$name}"] [data-card-surface="auto"] {@include blanco-card-colors($card);}
+ @each $next,$next-color in $section-surfaces {
+  @if $color==$next-color {.section[data-section-surface="#{$name}"]#{$uninterrupted} + .section[data-section-surface="#{$next}"]#{$uninterrupted} {padding-top:0;}}
+  .section[data-section-surface="#{$name}"] [data-card-surface="#{$next}"] {
+   @include blanco-card-colors(if($color==$next-color,$card,$next-color));
+  }
+ }
+}
+.section[data-section-background="transparent"] {background-color:transparent;}
+[data-card-surface="auto"] {--bs-card-bg:var(--blanco-card-bg,var(--bs-tertiary-bg));--bs-card-color:var(--blanco-card-color,var(--bs-body-color));}
+[data-card-surface="transparent"] {--bs-card-bg:transparent;--bs-card-color:inherit;.card-body {padding:0;}.card-img-top + .card-body {margin-top:1rem;}}
+
+.section :focus-visible {outline-color:var(--bs-body-color);}
+
+.card > img {flex-shrink:0;}

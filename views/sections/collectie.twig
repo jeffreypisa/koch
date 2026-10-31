@@ -1,0 +1,4 @@
+{% set items=section.items %}{{ heading(section.titel, {class:items ? 'mb-4' : ''})|raw }}
+{% if not items %}<p>{{ website_content.geen_resultaten|default('Geen berichten gevonden.') }}</p>
+{% elseif section.weergave in ['slider','mobile_slider'] %}{{ swiper(items, section.design.slider|merge({spaceBetween:section.design.gap_pixels, mobileOnly:section.weergave == 'mobile_slider' or section.design.slider.mobileOnly}), 'card.twig', {card_surface:section.design.card_surface})|raw }}
+{% else %}<div class="row collection {{ section.weergave == 'list' ? 'row-cols-1' : 'row-cols-1 row-cols-md-2 row-cols-xl-' ~ collection_columns(items,section.design.columns) }}">{% for item in items %}<div class="col">{% include 'card.twig' %}</div>{% endfor %}</div>{% endif %}

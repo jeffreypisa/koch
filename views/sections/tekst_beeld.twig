@@ -1,0 +1,3 @@
+{% set intro %}{{ heading(section.titel)|raw }}{{ text(section.tekst, {tag:'div', class:'rich-text'})|raw }}{{ button(section.link)|raw }}{% endset %}
+{% set media=image(section.afbeelding, {size:'blanco-card', sizes:intro|trim ? '(min-width: 992px) 50vw, 100vw' : '(min-width: 992px) 66vw, 100vw'}) %}
+<div class="row g-4 g-lg-5 align-items-center">{% if intro|trim %}<div class="{{ media ? 'col-lg-6' : 'col-lg-8' }} section-intro">{{ intro|raw }}</div>{% endif %}{% if media %}<div class="{{ intro|trim ? 'col-lg-6' : 'col-lg-8' }}">{{ media|raw }}</div>{% endif %}</div>

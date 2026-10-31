@@ -1,0 +1,40 @@
+<?php
+/** Technical and design choices in code; editors manage only content. */
+return [
+    'menus' => ['primary'=>'Hoofdnavigatie', 'footer'=>'Footernavigatie', 'mobile'=>'Mobiele navigatie (optioneel)', 'takeover_primary'=>'Takeover hoofdmenu', 'takeover_secondary_1'=>'Takeover kolom 1', 'takeover_secondary_2'=>'Takeover kolom 2', 'takeover_secondary_3'=>'Takeover kolom 3'],
+    'header' => [
+        'mode'=>'mega_dropdown', // mega_dropdown | normal (dropdown) | takeover
+        'interaction'=>'hover', // hover | click; keyboard and touch are preserved
+        'scroll'=>'reveal', // static | fixed | reveal
+        'breakpoint'=>'lg',
+        'transparent'=>false,
+        'contrast'=>'dark', // text tone when a transparent header is enabled
+        'topbar'=>'', // optional content, no empty bar
+    ],
+    'icons' => ['regular','light','solid','brands'],
+    'images' => ['blanco-card'=>[900,600,true], 'blanco-wide'=>[1600,900,true]],
+    'image_ratios' => [
+        '1x1'=>['w'=>1,'h'=>1,'label'=>'Vierkant'],
+        '4x3'=>['w'=>4,'h'=>3,'label'=>'Liggend 4:3'],
+        '3x2'=>['w'=>3,'h'=>2,'label'=>'Liggend 3:2'],
+        '3x4'=>['w'=>3,'h'=>4,'label'=>'Portret 3:4'],
+        '16x9'=>['w'=>16,'h'=>9,'label'=>'Breed'],
+    ],
+    'image_size_ratios' => ['blanco-card'=>'3x2', 'blanco-wide'=>'16x9'],
+    'modules' => ['archive_filters'=>true,'search'=>true,'image_crops'=>true,'svg_uploads'=>true,'gallery'=>true,'templates'=>false,'inpage_nav'=>false,'video'=>false,'motion'=>false,'bars'=>false,'forms'=>true],
+    'archives' => [], // Register site-owned public CPTs, then configure their AJAX archives here.
+    'single' => [], // Metadata and related content per site-owned CPT.
+    'breadcrumbs' => true,
+    'bottom_templates' => ['single'=>[], 'archive'=>[]],
+    'inpage_nav' => ['title'=>'Inhoud','headings'=>'h2h3'],
+    'fonts' => [], // ['family'=>'Projectfont','file'=>'fonts/project.woff2','weight'=>'100 900','style'=>'normal']
+    'video' => ['display'=>'popup'], // Opt-in video module: popup or inline. Popup also requires gallery.
+    'bars' => ['autoplay'=>false,'interval'=>5000],
+    'presentation' => [
+        'page_surface'=>'body',
+        'defaults'=>['background'=>'transparent','gap'=>'standard','columns'=>3,'card_surface'=>'auto','background_media'=>false,'overlay'=>false,'spacing'=>true,'slider'=>['arrows'=>'desktop','dots'=>'mobile','mobileOnly'=>false]],
+        'types'=>['cta'=>['background'=>'tertiary']],
+        'hero'=>['background'=>'transparent','hidden'=>false],
+    ],
+    'sections' => ['tekst','tekst_beeld','kaarten','collectie','accordion','galerij','cta','contact'],
+];

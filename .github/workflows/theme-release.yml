@@ -1,0 +1,42 @@
+name: Theme release
+on: [push, pull_request]
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check release metadata and changed theme version
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          base="$PR_BASE"
+          if [ -z "$base" ]; then base="$PUSH_BASE"; fi
+          if [ -n "$base" ] && [ "$base" != "0000000000000000000000000000000000000000" ]; then
+            python3 scripts/theme-release.py --check --base "$base"
+          else
+            python3 scripts/theme-release.py --check
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check reusable interaction regressions
+        run: |
+          node tests/test-gallery.cjs
+          node tests/test-gallery-video.cjs
+          node tests/test-delivery-audit.cjs
+          node tests/test-admin-bar.cjs
+          node tests/test-header-scroll.cjs
+          node tests/test-filter-interaction.cjs
+          node tests/test-archive-loading.cjs
+          node tests/test-filter-url.cjs
+          node tests/test-hero-motion.cjs
+          node tests/test-character-animation.cjs
+          node tests/test-topbar-slider.cjs
+          node tests/test-inpage-navigation.cjs
+          node tests/test-slider-layout.cjs
+          node tests/test-website-content.cjs
+      - name: Check clean project setup and Figma checklist
+        run: python3 tests/test_start_site.py

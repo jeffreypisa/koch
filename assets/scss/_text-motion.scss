@@ -1,0 +1,211 @@
+.animate-fade-in {
+	opacity: 0;
+	transform: translate3d(0, 10px, 0);
+	transition: transform calc(0.6s / var(--inview-speed-factor, 1)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(0.45s / var(--inview-speed-factor, 1)) ease;
+	will-change: transform, opacity;
+
+	&.in-view {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+.text-no-last-margin > :last-child {
+	margin-bottom: 0;
+}
+
+.animate-typewriter {
+	opacity: 0;
+	visibility: hidden;
+
+	&.in-view {
+		opacity: 1;
+		visibility: visible;
+	}
+}
+
+.animate-word-rise {
+	opacity: 0;
+
+	.word-rise-word {
+		display: inline-block;
+		filter: blur(2px);
+		opacity: 0;
+		transform: translate3d(0, 1.05em, 0) skewY(3deg);
+		vertical-align: baseline;
+		transition: transform calc(0.7s / var(--inview-speed-factor, 1)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(0.55s / var(--inview-speed-factor, 1)) ease, filter calc(0.55s / var(--inview-speed-factor, 1)) ease;
+		will-change: transform, opacity, filter;
+	}
+
+	&.in-view {
+		opacity: 1;
+	}
+
+	&.in-view .word-rise-word {
+		filter: blur(0);
+		opacity: 1;
+		transform: translate3d(0, 0, 0) skewY(0deg);
+	}
+}
+
+.animate-parallax-in,
+.animate-blur-up {
+	opacity: 0;
+	transition: transform calc(0.8s / var(--inview-speed-factor, 1)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(0.6s / var(--inview-speed-factor, 1)) ease, filter calc(0.6s / var(--inview-speed-factor, 1)) ease, clip-path calc(0.8s / var(--inview-speed-factor, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform, opacity, filter, clip-path;
+}
+
+.animate-parallax-in {
+	transform: translate3d(0, 24px, 0) scale(0.985);
+
+	&.in-view {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+}
+
+.animate-blur-up {
+	filter: blur(8px);
+	transform: translate3d(0, 14px, 0);
+
+	&.in-view {
+		filter: blur(0);
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+.animate-line-reveal,
+.animate-stagger-lines {
+	opacity: 0;
+
+	.line-reveal-line,
+	.stagger-lines-line {
+		display: block;
+		overflow: hidden;
+		// Extend the mask itself for descenders without changing the line advance.
+		padding-bottom: 0.2em;
+		margin-bottom: -0.2em !important;
+	}
+
+	.line-reveal-line-inner,
+	.stagger-lines-line-inner {
+		display: inline-block;
+		line-height: inherit;
+		opacity: 0;
+		vertical-align: top;
+		transform: translate3d(0, 105%, 0);
+		transition: transform calc(0.78s / var(--inview-speed-factor, 1)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(0.58s / var(--inview-speed-factor, 1)) ease;
+		will-change: transform, opacity;
+	}
+}
+
+.animate-line-reveal {
+	&.in-view {
+		opacity: 1;
+	}
+
+	&.in-view .line-reveal-line-inner {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+.animate-stagger-lines {
+	&.in-view {
+		opacity: 1;
+	}
+
+	&.in-view .stagger-lines-line-inner {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+.animate-char-fade-soft {
+	opacity: 0;
+
+	.char-fade-soft-word {
+		display: inline-block;
+		white-space: nowrap;
+	}
+
+	.char-fade-soft-char {
+		display: inline-block;
+		opacity: 0;
+		transform: translate3d(0, 0.85em, 0);
+		vertical-align: baseline;
+		transition: transform calc(0.58s / var(--inview-speed-factor, 1)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(0.45s / var(--inview-speed-factor, 1)) ease;
+		will-change: transform, opacity;
+	}
+
+	&.in-view {
+		opacity: 1;
+	}
+
+	&.in-view .char-fade-soft-char {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+.animate-underline-draw {
+	.underline-draw-line {
+		display: block;
+	}
+
+	.underline-draw-line-inner {
+		background-image: linear-gradient(currentColor, currentColor);
+		background-position: left calc(100% - 0.02em);
+		background-repeat: no-repeat;
+		background-size: 0% 2px;
+		display: inline;
+		padding-bottom: 0em;
+		transition: background-size calc(0.72s / var(--inview-speed-factor, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+		transition-delay: var(--underline-delay, 0ms);
+	}
+
+	&.in-view .underline-draw-line-inner {
+		background-size: 100% 3px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-word-rise,
+	.animate-fade-in,
+	.animate-parallax-in,
+	.animate-blur-up,
+	.animate-line-reveal,
+	.animate-stagger-lines,
+	.animate-char-fade-soft,
+	.animate-underline-draw {
+		opacity: 1 !important;
+		transform: none !important;
+		filter: none !important;
+		clip-path: none !important;
+		transition: none !important;
+
+		.word-rise-word {
+			filter: none;
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+
+		.line-reveal-line-inner,
+		.stagger-lines-line-inner,
+		.char-fade-soft-char,
+		.underline-draw-line-inner {
+			opacity: 1;
+			transform: none;
+			transition: none;
+			background-size: 100% 2px;
+		}
+	}
+}
+
+// Hover titles stay readable without JavaScript; effects use the component classes.
+[data-teaser-title-animation] {
+	display: block;
+	width: 100%;
+}

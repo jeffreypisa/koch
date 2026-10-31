@@ -1,0 +1,207 @@
+body {
+	&.takeovermenu-open {
+		overflow: hidden;
+
+		.header {
+			&.is-sticky {
+				transform: translateY(0);
+				opacity: 1;
+			}
+		}
+	}
+}
+
+.header-takeover {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 9500;
+	height: 100dvh;
+	background: var(--bs-light);
+	color: var(--bs-dark);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(100%);
+	transition: transform 0.5s $ease, opacity 0.35s $ease, visibility 0.35s $ease;
+	overflow: auto;
+}
+
+body.theme-glass-ui {
+	.header-takeover {
+		background: rgba(var(--bs-light-rgb), var(--bs-glass-opacity, .82));
+		-webkit-backdrop-filter: blur(var(--bs-glass-blur, 14px));
+		backdrop-filter: blur(var(--bs-glass-blur, 14px));
+		box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.05);
+	}
+}
+
+body.takeovermenu-open {
+	.header-takeover {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transform: translateY(0);
+	}
+}
+
+.header-takeover-container {
+	min-height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 30px;
+	padding-top: clamp(40px, 6vh, 88px);
+	padding-bottom: clamp(40px, 8vh, 110px);
+}
+
+.header-takeover-main {
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	padding: calc(var(--header-total-height) + clamp(48px, 6vh, 88px)) 0 50px;
+}
+
+.takeover-primary-menu {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.takeover-primary-menu-link {
+	color: var(--bs-dark);
+	font-size: var(--bs-h2-font-size);
+	font-weight: 700;
+	line-height: var(--bs-h2-line-height);
+	text-decoration: none;
+	display: inline-block;
+	transform: translateY(22px);
+	opacity: 0;
+	transition: transform 0.45s $ease, opacity 0.45s $ease, color 0.2s $ease;
+
+	&:hover {
+		color: var(--bs-contrast-accent);
+	}
+}
+
+.takeover-secondary-menu {
+	display: grid;
+	grid-template-columns: repeat(var(--takeover-secondary-columns, 3), minmax(170px, 1fr));
+	gap: clamp(16px, 3vw, 40px);
+}
+
+.takeover-secondary-menu-heading {
+	color: rgba(var(--bs-dark-rgb), 0.72);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	font-size: $font-size-sm;
+	font-weight: 700;
+	text-decoration: none;
+	margin-bottom: 14px;
+	display: inline-block;
+	transform: translateY(22px);
+	opacity: 0;
+	transition: transform 0.45s $ease, opacity 0.45s $ease, color 0.2s $ease;
+
+	&:hover {
+		color: var(--bs-contrast-accent);
+	}
+}
+
+.takeover-secondary-menu-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.takeover-secondary-menu-link {
+	color: rgba(var(--bs-dark-rgb), 0.82);
+	font-size: $font-size-base;
+	font-weight: 500;
+	line-height: var(--bs-line-height-sm);
+	text-decoration: none;
+	transform: translateY(22px);
+	opacity: 0;
+	transition: transform 0.45s $ease, opacity 0.45s $ease, color 0.2s $ease;
+
+	&:hover {
+		color: var(--bs-contrast-accent);
+	}
+}
+
+.header-takeover {
+	.footer-meta {
+		border-top: 1px solid rgba(var(--bs-dark-rgb), 0.08);
+		color: rgba(var(--bs-dark-rgb), 0.72);
+	}
+
+	.footer-copyright,
+	.footer-meta-right a,
+	.footer-meta-links a {
+		color: rgba(var(--bs-dark-rgb), 0.72);
+	}
+
+	.footer-meta-right a:hover,
+	.footer-meta-links a:hover {
+		color: var(--bs-contrast-accent);
+	}
+}
+
+body.takeovermenu-open {
+	.takeover-primary-menu-item,
+	.takeover-secondary-menu-column,
+	.takeover-secondary-menu-item {
+		@for $i from 1 through 12 {
+			&:nth-child(#{$i}) {
+				.takeover-primary-menu-link,
+				.takeover-secondary-menu-heading,
+				.takeover-secondary-menu-link {
+					transition-delay: #{0.08 + ($i * 0.03)}s, #{0.08 + ($i * 0.03)}s, 0s;
+				}
+			}
+		}
+	}
+
+	.takeover-primary-menu-link,
+	.takeover-secondary-menu-heading,
+	.takeover-secondary-menu-link {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@include media-breakpoint-down(lg) {
+	.header-takeover {
+		top: 0;
+		height: 100dvh;
+	}
+
+	.header-takeover-container {
+		padding-top: 28px;
+		padding-bottom: 36px;
+	}
+
+	.header-takeover-main {
+		align-items: flex-start;
+		padding: calc(var(--header-height) + 28px) 0 32px;
+	}
+
+
+	.takeover-secondary-menu {
+		grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+		gap: 20px;
+	}
+}
+
+@include media-breakpoint-down(md) {
+	.takeover-secondary-menu {
+		grid-template-columns: 1fr;
+	}
+}

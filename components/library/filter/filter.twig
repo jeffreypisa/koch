@@ -1,0 +1,240 @@
+{#
+🧩 Filter Component – filter.twig
+
+Gebruik dit component uitsluitend voor presentatie-instellingen van filters.
+
+Voorbeeld:
+{{ filter(filters.uren, {
+  limit_options: 3,
+  option_list_expand_label: 'Meer opties',
+  option_list_collapse_label: 'Minder opties',
+  placeholder: 'Maak een keuze',
+  layout: 'horizontal',
+  show_field_label: true,
+  show_option_counts: true,
+  button_class: 'btn-outline-primary',
+  all_label: 'Alles',
+  show_all_button: true,
+  date_format: 'd-m-Y'
+}) }}
+
+Types: 'select', 'checkbox', 'radio', 'buttons', 'range', 'date' en 'date_range'.
+
+Datumfilters vullen automatisch de oudste en nieuwste beschikbare datum in wanneer er geen waarde is opgegeven.
+
+Beschikbare data-opties: `name`, `label`, `type`, `source`, `options`, `value`, `sort_options`, `hide_empty_options`.
+
+Beschikbare presentatie-opties:
+- limit_options: int – aantal direct zichtbare opties vóór "Toon meer"
+- option_list_expand_label: string – tekst voor uitklappen
+- option_list_collapse_label: string – tekst voor inklappen
+- placeholder: string – placeholdertekst bij select
+- layout: 'vertical' (default) of 'horizontal'
+- show_field_label: true/false (default: true)
+- show_option_counts: true/false – toon aantal resultaten per optie
+- hide_zero_counts: true/false – verberg lege opties (standaard aan bij zichtbare tellingen)
+- date_format: string – formaat voor datumvelden
+- button_class: string – knopstijl (alleen voor type 'buttons')
+- all_label: string – label voor 'alles'-knop (alleen voor type 'buttons')
+- show_all_button: true/false – toon 'alles'-knop (alleen voor type 'buttons')
+- show_hierarchy: true/false – toon taxonomieën hiërarchisch met subniveau's
+- url_sync: true/false – synchroniseer deze filter naar de URL
+  - taxonomy wordt automatisch als path behandeld (bijv. /resources/cao/)
+  - overige bronnen worden als querystring behandeld
+#}
+
+{% macro render_option_node(node, type, name, selected, show_option_counts, option_counts) %}
+  <div class="filter-option" data-filter-option>
+    <div class="form-check filter-option-row">
+      <input id="filter-option-{{ name }}-{{ node.value }}" class="form-check-input" type="{{ type }}" name="{{ name }}{% if type == 'checkbox' %}[]{% endif %}" value="{{ node.value }}" {% if node.value in selected %}checked{% endif %}>
+      <div class="filter-option-text">
+        <label class="form-check-label" for="filter-option-{{ name }}-{{ node.value }}">{{ node.label }}</label>
+      {% if node.children|length %}
+        <button type="button" class="filter-branch-toggle" data-filter-branch-toggle aria-expanded="true" aria-controls="filter-children-{{ name }}-{{ node.value }}" aria-label="{{ ('Subgroepen van %s openen of sluiten'|pll)|format(node.label)|e('html_attr') }}"></button>
+      {% endif %}
+      {% if show_option_counts and option_counts[node.value] is defined %}
+        <span class="muted">(<span class="filter-option-count" data-option-count="{{ name }}:{{ node.value }}">{{ option_counts[node.value] }}</span>)</span>
+      {% endif %}
+      </div>
+    </div>
+
+    {% if node.children|length %}
+      <div class="filter-branch-children ms-4" id="filter-children-{{ name }}-{{ node.value }}">
+        {% for child in node.children %}
+          {{ _self.render_option_node(child, type, name, selected, show_option_counts, option_counts) }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% set name = name ?? acf_field ?? '' %}
+{% set acf_field = acf_field ?? name %}
+{% set value = value ?? '' %}
+{% set type = type ?? '' %}
+{% set label = label ?? '' %}
+{% set options = options ?? {} %}
+{% set options_tree = options_tree ?? [] %}
+{% set placeholder = placeholder ?? ('Maak een keuze'|pll) %}
+{% set show_field_label = show_field_label ?? true %}
+{% set show_option_counts = show_option_counts ?? false %}
+{% set limit_options = limit_options ?? 0 %}
+{% set option_list_expand_label = option_list_expand_label ?? ('Toon meer'|pll) %}
+{% set option_list_collapse_label = option_list_collapse_label ?? ('Toon minder'|pll) %}
+{% set date_format = date_format ?? 'd-m-Y' %}
+{% set layout = layout ?? null %}
+{% set show_hierarchy = show_hierarchy ?? true %}
+{% set active_value = active_value ?? value ?? '' %}
+{% set url_sync = url_sync ?? {} %}
+{% set url_sync_enabled = url_sync.enabled ?? false %}
+{% set url_sync_mode = url_sync.mode ?? 'query' %}
+{% set url_sync_base_url = url_sync.base_url ?? '' %}
+{% set url_sync_path_prefix = url_sync.path_prefix ?? '' %}
+
+{% if not name %}
+  <pre>❌ Ongeldige filterdata ontvangen</pre>
+{% else %}
+
+<div
+  class="mb-4"
+  data-filter-name="{{ name|e('html_attr') }}"
+  {% if (hide_zero_counts ?? show_option_counts) %}data-hide-zero-counts="true"{% endif %}
+  {% if url_sync_enabled %}
+    data-filter-url-sync-enabled="true"
+    data-filter-url-sync-mode="{{ url_sync_mode|e('html_attr') }}"
+    data-filter-url-path-prefix="{{ url_sync_path_prefix|e('html_attr') }}"
+    {% if url_sync_base_url %}
+      data-filter-url-base="{{ url_sync_base_url|e('html_attr') }}"
+    {% endif %}
+  {% endif %}
+>
+        {# Single Select #}
+        {% if type == 'select' %}
+        {% set select_layout = layout ?? 'vertical' %}
+        {% if select_layout == 'horizontal' %}
+        <div class="d-flex align-items-center gap-2">
+                {% if label and show_field_label %}
+                <label class="form-label mb-0">{{ label }}</label>
+                {% endif %}
+                <select name="{{ name }}" class="form-select">
+                        <option value="">{{ placeholder }}</option>
+                        {% for key, val in options %}
+                        <option value="{{ val }}" {{ val == value ? 'selected' : '' }}>{{ key }}</option>
+                        {% endfor %}
+                </select>
+        </div>
+        {% else %}
+                {% if label and show_field_label %}
+                <label class="form-label">{{ label }}</label>
+                {% endif %}
+                <select name="{{ name }}" class="form-select">
+                        <option value="">{{ placeholder }}</option>
+                        {% for key, val in options %}
+                        <option value="{{ val }}" {{ val == value ? 'selected' : '' }}>{{ key }}</option>
+                        {% endfor %}
+                </select>
+        {% endif %}
+
+        {# Radio of Checkbox #}
+        {% elseif type == 'checkbox' or type == 'radio' %}
+        {% if label and show_field_label %}
+        <label class="form-label">{{ label }}</label>
+        {% endif %}
+        {% set selected = value is iterable ? value : [value] %}
+        <div class="filter-options-wrapper{% if show_hierarchy %} filter-options-hierarchical{% endif %}" data-limit-options="{{ limit_options }}" data-expand-label="{{ option_list_expand_label }}" data-collapse-label="{{ option_list_collapse_label }}">
+          {% if show_hierarchy and options_tree|length %}
+            {% for node in options_tree %}
+              {{ _self.render_option_node(node, type, name, selected, show_option_counts, option_counts) }}
+            {% endfor %}
+          {% else %}
+            {% for key, val in options %}
+              {{ _self.render_option_node({value: val, label: key, children: []}, type, name, selected, show_option_counts, option_counts) }}
+            {% endfor %}
+          {% endif %}
+
+          <button type="button" class="btn btn-sm btn-link filter-toggle-btn d-none" aria-expanded="false"></button>
+        </div>
+
+        {# Buttons #}
+        {% elseif type == 'buttons' %}
+        {% if label and show_field_label %}
+        <label class="form-label">{{ label }}</label>
+        {% endif %}
+        {% set layout = layout ?? 'horizontal' %}
+        {% set button_class = button_class ?? 'btn-outline-primary' %}
+        {% set all_label = all_label ?? ('Alles'|pll) %}
+        {% set show_all_button = show_all_button ?? true %}
+
+	<div class="filter-buttons {{ layout == 'vertical'
+	? 'd-grid gap-2'
+	: 'd-flex flex-wrap gap-2' }}" role="group">
+	  {% if show_all_button %}
+		<button type="button"
+		  class="btn {{ button_class }}{{ active_value == '' ? ' active' }}"
+		  data-filter-button
+		  data-value="" aria-pressed="{{ active_value == '' ? 'true' : 'false' }}">
+		  {{ all_label }}
+		</button>
+	  {% endif %}
+	  {% for label, val in options %}
+		<button type="button"
+		  class="btn {{ button_class }}{{ active_value == val ? ' active' }}"
+		  data-filter-button
+		  data-value="{{ val }}" aria-pressed="{{ active_value == val ? 'true' : 'false' }}">
+		  {{ label }}
+		</button>
+	  {% endfor %}
+	</div>
+        <input
+          type="hidden"
+          name="{{ name }}"
+          value="{{ active_value }}"
+          {% if url_sync_enabled %}
+            data-filter-url-sync-input="true"
+            data-filter-name="{{ name|e('html_attr') }}"
+            data-filter-url-sync-mode="{{ url_sync_mode|e('html_attr') }}"
+            data-filter-url-path-prefix="{{ url_sync_path_prefix|e('html_attr') }}"
+            {% if url_sync_base_url %}
+              data-filter-url-base="{{ url_sync_base_url|e('html_attr') }}"
+            {% endif %}
+          {% endif %}
+        >
+
+        {# Single Date Field #}
+        {% elseif type == 'date' %}
+        {% if label and show_field_label %}
+        <label class="form-label">{{ label }}</label>
+        {% endif %}
+        <input type="text" class="form-control" name="{{ name }}" value="{{ value }}" data-date-picker data-date-format="{{ date_format }}" data-filter-default-value="{{ default_value|default('')|e('html_attr') }}">
+
+        {# Date Range #}
+        {% elseif type == 'date_range' %}
+        {% if label and show_field_label %}
+        <label class="form-label">{{ label }}</label>
+        {% endif %}
+        <div class="d-flex gap-2 align-items-center mb-3">
+                <input type="text" class="form-control" name="from_{{ acf_field }}" value="{{ value.from ?? '' }}" data-date-range-start="{{ acf_field }}" data-date-format="{{ date_format }}" data-filter-default-value="{{ default_from|default('')|e('html_attr') }}">
+                <span class="text-muted">{{ 'tot'|pll }}</span>
+                <input type="text" class="form-control" name="to_{{ acf_field }}" value="{{ value.to ?? '' }}" data-date-range-end="{{ acf_field }}" data-date-format="{{ date_format }}" data-filter-default-value="{{ default_to|default('')|e('html_attr') }}">
+        </div>
+
+        {# Range Slider #}
+        {% elseif type == 'range' %}
+        {% if label and show_field_label %}
+        <label class="form-label">{{ label }}</label>
+        {% endif %}
+        <div class="range-wrapper">
+                <div class="d-flex gap-2 align-items-center mb-3">
+                        <input type="number" class="form-control" name="min_{{ acf_field }}" value="{{ value.min ?? options.min }}" min="{{ options.min }}" max="{{ options.max }}" data-filter-default-value="{{ default_min is not null ? default_min : options.min }}">
+
+                        <span class="text-muted">{{ 'tot'|pll }}</span>
+
+                        <input type="number" class="form-control" name="max_{{ acf_field }}" value="{{ value.max ?? options.max }}" min="{{ options.min }}" max="{{ options.max }}" data-filter-default-value="{{ default_max is not null ? default_max : options.max }}">
+                </div>
+
+                <div class="range-slider" data-slider data-min="{{ options.min }}" data-max="{{ options.max }}">
+                </div>
+        </div>
+{% endif %}
+</div>
+{% endif %}

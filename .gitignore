@@ -1,0 +1,7 @@
+/vendor/
+/node_modules/
+/.playwright-cli/
+/output/
+.DS_Store
+/build/
+__pycache__/

@@ -1,0 +1,33 @@
+.icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    gap: 10px;
+}
+
+.icon__text {
+    display: inline-block;
+}
+
+.icon--left {
+    flex-direction: row-reverse;
+}
+
+.icon--right {
+    flex-direction: row;
+}
+
+.icon--top {
+    flex-direction: column-reverse;
+}
+
+.icon--bottom {
+    flex-direction: column;
+}
+
+.icon svg,
+.icon i {
+    display: inline-block;
+    flex: 0 0 auto;
+    fill: currentColor;
+}

@@ -1,0 +1,14 @@
+@import "../../node_modules/bootstrap/scss/functions";
+@import "settings/design";
+@import "../../node_modules/bootstrap/scss/variables";
+@import "../../node_modules/bootstrap/scss/variables-dark";
+@import "../../node_modules/bootstrap/scss/maps";
+@import "../../node_modules/bootstrap/scss/mixins";
+@import "../../components/library/filter/filter";
+@import "../../node_modules/nouislider/dist/nouislider";
+@import "../../node_modules/flatpickr/dist/flatpickr";
+.no-js .fade-in-item { opacity: 1; transform: none; }
+.filter-controls { padding: 1.5rem; background: var(--bs-tertiary-bg); }
+#filter-results { position: relative; }
+[data-filter-loader] { position: absolute; z-index: 1; inset: 1rem auto auto 50%; }
+@media (prefers-reduced-motion: reduce) { .fade-in-item { opacity: 1; transform: none; transition: none; } }

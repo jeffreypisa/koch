@@ -1,0 +1,10 @@
+{% set mobile_controls=settings.arrows or settings.dots %}{% set desktop_controls=settings.desktopArrows or settings.desktopDots %}
+<div class="swiper-shell{{ settings.desktopArrows ? ' swiper-desktop-arrows' : '' }}{{ settings.mobileOnly ? ' swiper-mobile-only' : '' }}" role="region" aria-label="Kaarten slider" style="--collection-gap:{{ settings.spaceBetween }}px;--slider-tablet-columns:{{ settings.breakpoints[768].slidesPerView|default(2) }};--slider-desktop-columns:{{ settings.breakpoints[1200].slidesPerView|default(3) }}">
+<div class="swiper-viewport swiper-viewport-horizontal"><div class="swiper-container js-swiper" data-swiper-id="{{ slider_id }}" data-swiper-settings="{{ settings|json_encode|e('html_attr') }}"><div class="swiper-wrapper">
+{% for item in items %}<div class="swiper-slide">{% include item_template with item_context %}</div>{% endfor %}
+</div></div></div>
+{% if mobile_controls or desktop_controls %}<div class="slider-controls d-flex align-items-center justify-content-center gap-3 mt-4{{ not mobile_controls ? ' swiper-control-desktop-only' : (not desktop_controls ? ' swiper-control-mobile-only' : '') }}">
+{% if settings.arrows or settings.desktopArrows %}<button type="button" class="btn btn-outline-primary swiper-button-prev-{{ slider_id }}{{ not settings.arrows ? ' swiper-control-desktop-only' : (not settings.desktopArrows ? ' swiper-control-mobile-only' : '') }}" aria-label="Vorige slides">←</button>{% endif %}
+{% if settings.dots or settings.desktopDots %}<div class="swiper-pagination{{ not settings.dots ? ' swiper-control-desktop-only' : (not settings.desktopDots ? ' swiper-control-mobile-only' : '') }}"></div>{% endif %}
+{% if settings.arrows or settings.desktopArrows %}<button type="button" class="btn btn-outline-primary swiper-button-next-{{ slider_id }}{{ not settings.arrows ? ' swiper-control-desktop-only' : (not settings.desktopArrows ? ' swiper-control-mobile-only' : '') }}" aria-label="Volgende slides">→</button>{% endif %}
+</div>{% endif %}</div>

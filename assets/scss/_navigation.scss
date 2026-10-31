@@ -1,0 +1,23 @@
+// The same CSS variables as Skeletor, now sourced from this project’s SCSS.
+:root {
+ --bs-logo-height-mobile: 28px; --bs-logo-height-desktop: 36px; --bs-logo-height-footer: 36px; --bs-logo-image-scale: 1;
+ --bs-contrast-color: var(--bs-dark); --bs-contrast-accent: var(--bs-primary); --bs-light-accent: var(--bs-primary);
+ --bs-primary-contrast: #fff; --bs-surface-radius: .25rem;
+ --bs-line-height-sm: #{$line-height-sm}; --bs-glass-opacity: .96; --bs-navigation-glass-opacity: .96; --bs-glass-strong-opacity: .98;
+}
+.brand-wordmark { font-size: 1.75rem; font-weight: 700; color: var(--bs-dark); }
+.text-sm { font-size: $font-size-sm; }
+.no-js .sub-nav, .no-js .header-takeover, .no-js .mobilemenu { display: none; }
+.no-js #mobilemenubtn, .no-js [data-takeover-toggle] { display: none; }
+.no-js .navigation-fallback { display: block; }
+.navigation-fallback { display: none; }
+.no-js .accordion-collapse.collapse { display: block; }
+@media (prefers-reduced-motion: reduce) { .header *, .header-takeover, .mobilemenu, #mobilemenubtn { transition: none !important; } }
+
+.header-brand { text-decoration: none; }
+
+// Wide panel gutters must not create document overflow at the desktop breakpoint.
+.header[data-menu-variant='mega_dropdown'] .sub-nav {overflow-x:clip;}
+
+// Same styles, independent behavior: Bootstrap delegates keys on .dropdown-menu.
+.mega-dropdown-panel {@extend .dropdown-menu;}

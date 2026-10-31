@@ -1,0 +1,13 @@
+#blanco-crop-dialog { box-sizing: border-box; width: min(840px, calc(100vw - 48px)); max-height: calc(100vh - 64px); overflow: auto; border: 1px solid #c3c4c7; border-radius: 8px; padding: 24px; color: #1d2327; }
+#blanco-crop-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+#blanco-crop-dialog .crop-heading, #blanco-crop-dialog .crop-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#blanco-crop-dialog h2 { margin: 0; }
+#blanco-crop-dialog label { display: block; font-weight: 600; }
+#blanco-crop-dialog select { margin-left: 8px; max-width: 100%; }
+#blanco-crop-dialog .crop-stage { position: relative; overflow: hidden; margin: 20px auto; width: min(100%, 560px); max-height: 50vh; background: #f0f0f1; cursor: grab; touch-action: none; }
+#blanco-crop-dialog .crop-stage:active { cursor: grabbing; }
+#blanco-crop-dialog .crop-stage img { position: absolute; max-width: none; max-height: none; pointer-events: none; }
+#blanco-crop-dialog .crop-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#blanco-crop-dialog input[type=range] { width: 100%; display: block; margin-top: 8px; }
+[data-open-image-crops] { margin-top: 8px !important; }
+@media (max-width: 600px) { #blanco-crop-dialog .crop-controls { grid-template-columns: 1fr; } }

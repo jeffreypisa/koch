@@ -1,0 +1,24 @@
+{% if single_meta %}
+    <div class="article-meta small mb-4 mb-md-5 pb-4 border-bottom" aria-label="Artikelgegevens">
+        {% if single_meta.details %}
+            <ul class="list-unstyled d-flex flex-wrap align-items-center gap-3 gap-md-4 mb-0">
+                {% for item in single_meta.details %}
+                    <li class="d-flex align-items-center gap-2" data-article-meta="{{ item.kind|e('html_attr') }}">
+                        {{ icon({ icon: item.icon, icon_wrapper_height: 16, icon_wrapper_width: 16, gap: 0 }) }}
+                        <span>{{ item.label }} {% if item.datetime %}<time datetime="{{ item.datetime|e('html_attr') }}">{{ item.value }}</time>{% elseif item.kind == 'author' %}<strong class="fw-semibold">{{ item.value }}</strong>{% else %}{{ item.value }}{% endif %}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% for group in single_meta.groups %}
+            <nav class="d-flex flex-wrap align-items-center gap-2 {{ single_meta.details or not loop.first ? 'mt-3' : '' }}" aria-label="{{ group.label|e('html_attr') }}">
+                <span class="fw-semibold">{{ group.label }}:</span>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                    {% for term in group.items %}
+                        <li><a class="btn btn-outline-primary btn-sm rounded-pill" href="{{ term.url|e('html_attr') }}">{{ term.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endfor %}
+    </div>
+{% endif %}

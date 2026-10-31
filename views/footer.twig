@@ -1,0 +1,4 @@
+<footer class="site-footer bg-body-tertiary py-5 mt-0"><div class="container d-md-flex justify-content-between gap-4">
+<p class="mb-3 mb-md-0">&copy; {{ year }} {{ site.name }}</p>
+{% if footer_menu %}<nav aria-label="Footernavigatie"><ul class="list-unstyled d-flex flex-wrap gap-4 mb-0">{% for item in footer_menu.items %}<li><a href="{{ item.link }}">{{ item.title }}</a></li>{% endfor %}</ul></nav>{% endif %}
+</div></footer>

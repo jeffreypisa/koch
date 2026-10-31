@@ -1,0 +1,1 @@
+<nav aria-label="Broodkruimelpad" class="container py-3"><ol class="breadcrumb mb-0">{% for crumb in crumbs %}<li class="breadcrumb-item{{ loop.last ? ' active' : '' }}"{% if loop.last %} aria-current="page"{% endif %}>{% if crumb.url and not loop.last %}<a href="{{ crumb.url|wp_url }}">{{ crumb.title }}</a>{% else %}{{ crumb.title }}{% endif %}</li>{% endfor %}</ol></nav>

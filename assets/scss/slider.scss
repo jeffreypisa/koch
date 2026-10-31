@@ -1,0 +1,46 @@
+@import "../../node_modules/swiper/swiper-bundle";
+.swiper-shell {position:relative;display:flow-root;min-width:0;}
+// Same compensated painting area as Skeletor: cards remain on the content line.
+.swiper-viewport {overflow:visible;}
+.section:has(.swiper-shell) {overflow-x:clip;}
+.swiper-viewport-horizontal > .js-swiper {overflow:visible;}
+@media(min-width:992px){
+ .swiper-viewport-horizontal {
+  padding:3rem 1.5rem;margin:-3rem -1.5rem;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 1.5rem,#000 calc(100% - 1.5rem),transparent);
+  mask-image:linear-gradient(to right,transparent,#000 1.5rem,#000 calc(100% - 1.5rem),transparent);
+ }
+ .swiper-viewport-horizontal:focus-within,.swiper-nav-hidden .swiper-viewport-horizontal {-webkit-mask-image:none;mask-image:none;}
+ .swiper-desktop-arrows.swiper-arrows-outside:not(.swiper-nav-hidden) {
+  > .slider-controls > button {position:absolute;top:calc(var(--swiper-track-height) / 2);transform:translateY(-50%);width:44px;height:44px;z-index:2;}
+  > .slider-controls > button:first-child {left:-68px;}
+  > .slider-controls > button:last-child {right:-68px;}
+  &:not(.has-pagination) > .slider-controls {margin-top:0!important;}
+ }
+}
+.slider-controls > button:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+@media(min-width:768px){
+ .swiper-mobile-only .swiper-viewport-horizontal {padding:0;margin:0;overflow:visible;-webkit-mask-image:none;mask-image:none;}
+}
+
+.swiper-container { min-width:0; }
+.js-swiper .swiper-wrapper { align-items:stretch; }
+.js-swiper .swiper-slide { height:auto; }
+.swiper-pagination { position:static; width:auto !important; }
+.swiper-nav-hidden .slider-controls { display:none !important; }
+// Keep its space so the other arrow does not jump when a boundary is reached.
+.slider-controls > button:is(:disabled,.disabled-swiper-button,.swiper-button-disabled) {visibility:hidden;pointer-events:none;}
+.swiper-pagination-bullet { width:12px;height:12px; }
+@media(max-width:991.98px){.swiper-control-desktop-only {display:none!important;}}
+@media(min-width:992px){.swiper-control-mobile-only {display:none!important;}}
+@media(min-width:768px){
+ .swiper-mobile-only {
+  .swiper-wrapper { display:grid;grid-template-columns:repeat(var(--slider-tablet-columns),minmax(0,1fr));gap:var(--collection-gap);transform:none!important; }
+  .swiper-slide {width:auto!important;margin-right:0!important;}
+  .slider-controls {display:none!important;}
+ }
+}
+@media(min-width:1200px){.swiper-mobile-only .swiper-wrapper {grid-template-columns:repeat(var(--slider-desktop-columns),minmax(0,1fr));}}
+.no-js .swiper-viewport {overflow:visible;padding:0;margin:0;-webkit-mask-image:none;mask-image:none;}
+.no-js .slider-controls {display:none!important;}
+.js-swiper:not(.swiper-initialized) .swiper-wrapper {display:grid;gap:var(--collection-gap,24px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));}

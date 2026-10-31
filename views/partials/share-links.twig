@@ -1,0 +1,1 @@
+{% set links=share_links(post.id) %}{% if links %}<nav aria-label="Deel dit artikel"><ul class="list-unstyled d-flex gap-3">{% for link in links %}<li><a href="{{ link.url|wp_url }}">{{ link.title }}</a></li>{% endfor %}</ul></nav>{% endif %}

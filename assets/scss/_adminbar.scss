@@ -1,0 +1,12 @@
+// The toolbar is fixed on desktop, but scrolls away on narrow WordPress viewports.
+body.admin-bar {
+ #mobilemenubtn {top:calc(21px + var(--topbar-height,0px) + var(--wp-admin--admin-bar--height,32px));}
+ &.mobile-menu-button-sticky #mobilemenubtn,
+ &.mobilemenu-open #mobilemenubtn,
+ &.mobilemenu-closing #mobilemenubtn {top:calc(21px + var(--topbar-height,0px) + var(--blanco-adminbar-visible,0px));}
+ &.header-sticky-active .header,
+ &.mobilemenu-open .header,
+ &.mobilemenu-closing .header {top:var(--blanco-adminbar-visible,0px);}
+ .mobilemenu {top:var(--blanco-adminbar-visible,0px);height:calc(100dvh - var(--blanco-adminbar-visible,0px));}
+ .header-takeover-menu {top:var(--blanco-adminbar-visible,0px);height:calc(100dvh - var(--blanco-adminbar-visible,0px));}
+}

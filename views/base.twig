@@ -1,0 +1,11 @@
+<!doctype html>
+<html class="no-js" {{ site.language_attributes|raw }}>
+<head><meta charset="{{ site.charset }}"><meta name="viewport" content="width=device-width, initial-scale=1">{% if modules.motion %}<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('hero-motion-pending');setTimeout(function(){if(document.documentElement.classList.contains('hero-motion-pending')){document.documentElement.classList.remove('hero-motion-pending');document.documentElement.classList.add('hero-motion-expired');}},5000);}</script>{% endif %}{{ function('wp_head')|raw }}</head>
+<body class="{{ body_class }}">
+{{ function('wp_body_open')|raw }}
+<a class="visually-hidden-focusable skip-link" href="#content">Ga naar de inhoud</a>
+{% include 'header.twig' %}
+<main id="content" tabindex="-1" data-page-surface="{{ page_surface|default('body') }}">{% if show_breadcrumbs %}{{ breadcrumbs()|raw }}{% endif %}{% block content %}{% endblock %}{% block bottom_content %}{% if bottom_sections %}{% include 'sections.twig' with {sections:bottom_sections} %}{% endif %}{% endblock %}</main>
+{% include 'footer.twig' %}
+{{ function('wp_footer')|raw }}
+</body></html>

@@ -1,0 +1,8 @@
+{% extends 'base.twig' %}
+{% block content %}{% if modules.inpage_nav and not post.password_required %}<div class="container inpage-nav-section" data-inpage-nav-section data-inpage-headings="{{ inpage_settings.headings }}"><div class="row"><aside class="col-lg-3 py-4">{{ inpage_nav({title:inpage_settings.title})|raw }}</aside><div class="col-lg-9 inpage-nav-content" data-inpage-nav-content>{% endif %}
+{% include 'partials/page-hero.twig' %}
+{% if post.content %}<section class="section section-article" {{ section_attributes(section_design('article'))|raw }}><div class="container"><div class="rich-text">{{ post.content|raw }}</div></div></section>{% endif %}
+{% include 'sections.twig' with {sections:sections|merge(bottom_sections|default([]))} %}
+{% if modules.inpage_nav and not post.password_required %}</div></div></div>{% endif %}{% endblock %}
+
+{% block bottom_content %}{% endblock %}

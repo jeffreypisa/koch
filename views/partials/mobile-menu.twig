@@ -1,0 +1,64 @@
+{% macro mobile_menu_list(items, parent, company) %}
+	{% set is_root = parent is null %}
+	<ul class="mobilemenu__level{% if is_root %} is-active{% endif %}" id="submenu-{{ is_root ? 'root' : parent.id }}" data-menu-panel {% if not is_root %}data-parent-panel="{{ parent.menu_item_parent ? 'submenu-' ~ parent.menu_item_parent : 'submenu-root' }}" {% endif %} aria-hidden="{{ is_root ? 'false' : 'true' }}">
+		{% if not is_root %}
+			<li class="mobilemenu__meta">
+				<button class="mobilemenu__back" type="button" data-submenu-back="{{ parent.menu_item_parent ? 'submenu-' ~ parent.menu_item_parent : 'submenu-root' }}">
+					<div class="container-fluid">
+						<span class="chevron chevron-left" aria-hidden="true"></span>
+						<span class="mobilemenu__back-label">{{ 'Terug'|pll }}</span>
+					</div>
+				</button>
+			</li>
+
+			{% set parent_link = parent.link|default('')|trim %}
+			{% if parent_link and parent_link != '#' %}
+				<li class="mobilemenu__item">
+					<a class="mobilemenu__link" href="{{ parent_link }}"{% if parent.target %} target="{{ parent.target }}" rel="noopener noreferrer"{% endif %}{% if parent.current %} aria-current="page"{% endif %}>
+						<div class="container-fluid">
+							<span class="mobilemenu__label">{{ parent.title }}</span>
+						</div>
+					</a>
+				</li>
+			{% endif %}
+		{% endif %}
+
+		{% for item in items %}
+			<li class="mobilemenu__item {{ item.children|length > 0 ? 'has-children' }} {{ item.classes|join(' ')|e('html_attr') }}">
+				{% if item.children|length > 0 %}
+					<button class="mobilemenu__link-button" type="button" data-submenu-target="submenu-{{ item.id }}" aria-label="{{ ('Open submenu van %s'|pll)|format(item.title)|e('html_attr') }}">
+						<div class="container-fluid">
+							<span class="mobilemenu__label">{{ item.title }}</span>
+							<span class="chevron chevron-right" aria-hidden="true"></span>
+						</div>
+					</button>
+				{% else %}
+					<a class="mobilemenu__link" href="{{ item.link }}" {% if item.target %}target="{{ item.target }}" rel="noopener noreferrer" {% endif %} {% if item.current %}aria-current="page" {% endif %}>
+						<div class="container-fluid">
+							{{ item.title }}
+						</div>
+					</a>
+				{% endif %}
+			</li>
+		{% endfor %}
+		{% if not parent and company.show_mobile and (company.name or company.address or company.phone or company.email) %}
+			<li class="container-fluid py-4">
+				{% include 'partials/contact-details.twig' with { company: company } only %}
+			</li>
+		{% endif %}
+	</ul>
+
+	{% for item in items %}
+		{% if item.children|length > 0 %}
+			{{ _self.mobile_menu_list(item.children, item, company) }}
+		{% endif %}
+	{% endfor %}
+
+{% endmacro %}
+
+{% import _self as mobile %}
+
+
+<div class="mobilemenu__panels">
+	{{ mobile.mobile_menu_list(items, null, company) }}
+</div>

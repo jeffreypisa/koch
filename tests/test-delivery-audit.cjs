@@ -1,0 +1,35 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const audit=require('../scripts/audit-site.cjs');
+const options=audit.parseArgs(['--url','https://client.test/','--path','contact/','--asset-origin','https://cdn.example']);
+assert.equal(audit.normalizeUrl('../image.png#crop','https://client.test/folder/page/'),'https://client.test/folder/image.png');
+for(const value of ['mailto:user@example.test','javascript:alert(1)','https://user:password@client.test/'])assert.equal(audit.normalizeUrl(value),null);
+for(const value of ['/wp-admin/','/%77p-admin/','/wp-login.php?action=logout','/product/?add-to-cart=1','/?_wpnonce=token'])assert.equal(audit.withinScope(new URL(value,options.url).href,options),false);
+assert.equal(audit.withinScope('https://elsewhere.test/',options),false);
+assert.equal(audit.withinScope('https://cdn.example/photo.png',options,true),true);
+assert.equal(audit.withinScope('https://cdn.example/page/',options),false);
+const sub=audit.parseArgs(['--url','https://client.test/wordpress/']);assert.equal(audit.withinScope('https://client.test/other/',sub),false);
+assert.throws(()=>audit.parseArgs(['--url','https://client.test/','--max-pages','0']));
+assert.throws(()=>audit.parseArgs(['--url','https://client.test/','--unknown','x']));
+assert.throws(()=>audit.parseArgs(['--url','https://client.test/','--path','https://other.test/']));
+const image={kind:'img',url:'https://client.test/photo.png',hasSource:true,width:'900',height:'600',complete:true,naturalWidth:900,status:200,bytes:25000,visible:true};
+assert.deepEqual(audit.imageFindings(image,50000),[]);
+assert.ok(audit.imageFindings({...image,width:null},50000).some(f=>f.code==='image_dimensions'));
+assert.ok(audit.imageFindings({...image,status:404,naturalWidth:0},50000).some(f=>f.code==='image_unreachable'&&f.severity==='error'));
+assert.ok(audit.imageFindings({...image,naturalWidth:0},50000).some(f=>f.code==='image_decode'));
+assert.ok(!audit.imageFindings({...image,complete:false,seenInViewport:false},50000).some(f=>f.code==='image_pending'));
+assert.ok(audit.imageFindings({...image,complete:false,seenInViewport:true},50000).some(f=>f.code==='image_pending'));
+assert.ok(audit.imageFindings({...image,bytes:70000},50000).some(f=>f.code==='image_budget'));
+assert.ok(audit.imageFindings({...image,bytes:null},50000).some(f=>f.code==='image_size_unknown'));
+const external=audit.imageFindings({...image,naturalWidth:0,skipped:'external'},50000);assert.deepEqual(external.map(f=>f.code),['image_unchecked']);
+assert.ok(!audit.imageFindings({...image,kind:'background',width:null,height:null},50000).some(f=>f.code==='image_dimensions'));
+const directory=fs.mkdtempSync(path.join(os.tmpdir(),'blanco-audit-unit-'));
+try {
+ fs.writeFileSync(path.join(directory,'index.html'),'Keep original');assert.throws(()=>audit.validateOutput(directory));assert.equal(fs.readFileSync(path.join(directory,'index.html'),'utf8'),'Keep original');
+ const output=path.join(directory,'report');
+ const report={format:audit.FORMAT,url:options.url,scopePath:'/',version:'test',createdAt:'2026-10-31T12:00:00Z',options:{imageBudgetKb:500},summary:{errors:1,warnings:0,uniquePages:1,linksChecked:1,imagesInspected:1,limitsReached:[]},findings:[{code:'test',severity:'error',page:options.url,url:options.url,message:'<script>alert("unsafe")</script>'}],pages:[],skippedLinks:{}};
+ audit.writeReports(report,output);const html=fs.readFileSync(path.join(output,'index.html'),'utf8');assert.ok(!html.includes('<script>alert('));assert.ok(html.includes('&lt;script&gt;'));
+ assert.equal(JSON.parse(fs.readFileSync(path.join(output,'report.json'))).summary.errors,1);audit.writeReports(report,output);
+ assert.throws(()=>audit.validateOutput(path.resolve(__dirname,'..')));
+}finally{fs.rmSync(directory,{recursive:true,force:true});}
+console.log('PASS: audit URL/action scope, dimensions/decode/weight, honest exclusions, escaped report and protected output.');

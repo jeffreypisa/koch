@@ -1,0 +1,13 @@
+{
+  "name": "emonks/blanco",
+  "description": "Timber starter voor maatwerk",
+  "type": "wordpress-theme",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.1",
+    "timber/timber": "2.x-dev",
+    "enshrined/svg-sanitize": "^1.0"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
