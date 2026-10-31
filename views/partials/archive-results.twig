@@ -2,6 +2,6 @@
 <span hidden data-filter-result-count>{{ total }} {{ total == 1 ? 'resultaat gevonden' : 'resultaten gevonden' }}</span>
 <div data-option-counts="{{ option_counts|json_encode|e('html_attr') }}" hidden></div>
 <div class="row collection" data-content-results data-archive-results>
-{% for item in posts %}<div class="col-md-6 col-xl-4"><article class="card h-100 border-0" data-card-surface="auto">{{ image(item.thumbnail)|raw }}<div class="card-body"><h2 class="h4"><a href="{{ item.link }}">{{ item.title }}</a></h2><p>{{ item.preview.length(22).read_more(false) }}</p></div></article></div>{% else %}<p>{{ website_content.geen_resultaten|default('Geen resultaten gevonden.') }}</p>{% endfor %}
+{% for item in posts %}<div class="col-md-6 col-xl-4"><article class="card h-100 border-0" data-card-surface="auto">{% set media=image(item.thumbnail) %}{% if media %}<div class="overflow-hidden flex-shrink-0">{{ media|raw }}</div>{% endif %}<div class="card-body"><h2 class="h4"><a href="{{ item.link }}">{{ item.title }}</a></h2><p>{{ item.preview.length(22).read_more(false) }}</p></div></article></div>{% else %}<p>{{ website_content.geen_resultaten|default('Geen resultaten gevonden.') }}</p>{% endfor %}
 </div>
 {% if load_mode == 'pages' %}<nav class="mt-4 d-flex gap-3" aria-label="Resultaatpagina’s" data-filter-pagination>{% if previous_link %}<a class="btn btn-outline-primary" href="{{ previous_link|wp_url }}">Vorige pagina</a>{% endif %}{% if next_link %}<a class="btn btn-primary" href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</nav>{% endif %}

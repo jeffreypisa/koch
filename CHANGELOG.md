@@ -2,6 +2,10 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.15.3 — 2026-10-31
+
+- Geef kaarten een zachte hoverlift en schaduw met subtiele beeldzoom binnen de bestaande uitsnede
+
 ## 1.15.2 — 2026-10-31
 
 - Laat volledige strookinhoud consequent en eenmalig infaden bij scrollen, met behoud van reduced motion en bereikbaarheid
