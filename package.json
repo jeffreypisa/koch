@@ -1,6 +1,6 @@
 {
   "name": "koch",
-  "version": "1.14.1",
+  "version": "1.14.2",
   "private": true,
   "description": "Maatwerk WordPress starter met Timber, ACF en CodeKit",
   "dependencies": {

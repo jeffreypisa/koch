@@ -14047,23 +14047,42 @@ body.admin-bar .header-takeover-menu {
   font-weight: 600;
   padding-top: 1.5rem;
 }
+.koch .section-koch_quote {
+  --koch-curve-height:min(49.1vw,708px);
+  position: relative;
+  isolation: isolate;
+  min-height: var(--koch-curve-height);
+  display: grid;
+  align-items: center;
+}
 .koch .koch-circle-copy {
-  z-index: 0;
   padding-block: 3rem;
   position: relative;
+  padding-inline-start: calc(var(--bs-gutter-x) * 0.5 + 2rem);
 }
-.koch .koch-circle-copy:before {
-  content: "";
+.koch .koch-quote-text {
+  padding-inline-start: calc(var(--bs-gutter-x) * 0.5 + 4rem);
+}
+.koch .koch-quote-shape {
   position: absolute;
-  width: 600px;
-  height: 600px;
-  border: 1px solid #ddd;
-  border-radius: 50%;
-  right: 0;
   top: 50%;
+  left: max(0px, (100% - 1440px) / 2);
+  width: calc(var(--koch-curve-height) * 1.04982);
+  height: var(--koch-curve-height);
   transform: translateY(-50%);
   pointer-events: none;
   z-index: -1;
+  opacity: 0.35;
+}
+.koch .koch-quote-shape:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--koch-curve-height);
+  aspect-ratio: 708.525/743.824;
+  background: url("../images/figma/koch-quote-curve.svg") no-repeat center/contain;
+  transform: translate(-50%, -50%) rotate(-90deg);
 }
 .koch .section-koch_banner {
   padding: 0;
@@ -14092,10 +14111,16 @@ body.admin-bar .header-takeover-menu {
   justify-content: center;
   padding: 4rem max(2rem, (100vw - 1050px) / 2);
   padding-right: 2rem;
-  background: rgba(255, 255, 255, 0.8078431373);
-  border-radius: 0 100% 100% 0;
-  backdrop-filter: blur(4px);
-  border: 1px solid white;
+  background: transparent;
+  isolation: isolate;
+}
+.koch .koch-banner-copy:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/figma/koch-banner-curve.svg") no-repeat left center/100% 100%;
+  pointer-events: none;
+  z-index: -1;
 }
 .koch .koch-banner-copy h2, .koch .koch-banner-copy .h2 {
   max-width: 350px;
@@ -14262,9 +14287,17 @@ body.admin-bar .header-takeover-menu {
   .koch .koch-form-image {
     max-height: 300px;
   }
-  .koch .koch-circle-copy:before {
-    width: 400px;
-    height: 400px;
+  .koch .koch-quote-shape {
+    display: none;
+  }
+  .koch .section-koch_quote {
+    min-height: 0;
+  }
+  .koch .koch-circle-copy {
+    padding-block: 0;
+  }
+  .koch .koch-circle-copy, .koch .koch-quote-text {
+    padding-inline-start: calc(var(--bs-gutter-x) * 0.5);
   }
   .koch .koch-page-hero.has-image {
     padding-top: 220px;
@@ -14309,8 +14342,11 @@ body.admin-bar .header-takeover-menu {
   .koch .koch-photo-banner > img {
     aspect-ratio: 3/2;
   }
-  .koch .koch-circle-copy:before {
+  .koch .koch-quote-shape, .koch .koch-banner-copy:before {
     display: none;
+  }
+  .koch .section-koch_quote {
+    min-height: 0;
   }
   .koch .koch-circle-copy {
     padding-block: 0;

@@ -48,13 +48,19 @@
  .koch-area-number {font-size:.8rem;letter-spacing:.12em;font-weight:600;}
  .section-koch_quote blockquote {font-size:1.6875rem;line-height:1.5;font-weight:300;}
  .section-koch_quote figcaption {font-size:.875rem;font-weight:600;padding-top:1.5rem;}
- .koch-circle-copy {z-index:0;padding-block:3rem;position:relative;}
- .koch-circle-copy:before {content:'';position:absolute;width:600px;height:600px;border:1px solid #ddd;border-radius:50%;right:0;top:50%;transform:translateY(-50%);pointer-events:none;z-index:-1;}
+ // The Figma curve belongs to the whole section, rather than a text column.
+ .section-koch_quote {--koch-curve-height:min(49.1vw,708px);position:relative;isolation:isolate;min-height:var(--koch-curve-height);display:grid;align-items:center;}
+ .koch-circle-copy {padding-block:3rem;position:relative;padding-inline-start:calc(var(--bs-gutter-x)*.5 + 2rem);}
+ .koch-quote-text {padding-inline-start:calc(var(--bs-gutter-x)*.5 + 4rem);}
+ .koch-quote-shape {position:absolute;top:50%;left:max(0px,calc((100% - 1440px)/2));width:calc(var(--koch-curve-height)*1.04982);height:var(--koch-curve-height);transform:translateY(-50%);pointer-events:none;z-index:-1;opacity:.35;}
+ .koch-quote-shape:before {content:'';position:absolute;left:50%;top:50%;width:var(--koch-curve-height);aspect-ratio:708.525/743.824;background:url('../images/figma/koch-quote-curve.svg') no-repeat center / contain;transform:translate(-50%,-50%) rotate(-90deg);}
+
  .section-koch_banner {padding:0;}
  .section-koch_banner>.container {max-width:1440px;padding:0;border:0;}
  .koch-photo-banner {position:relative;overflow:hidden;}
  .koch-photo-banner>img {width:100%;max-height:none;object-fit:cover;display:block;}
- .koch-banner-copy {position:absolute;inset:0 50% 0 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:4rem max(2rem,calc((100vw - 1050px)/2));padding-right:2rem;background:#ffffffce;border-radius:0 100% 100% 0;backdrop-filter:blur(4px);border:1px solid white;}
+ .koch-banner-copy {position:absolute;inset:0 50% 0 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:4rem max(2rem,calc((100vw - 1050px)/2));padding-right:2rem;background:transparent;isolation:isolate;}
+ .koch-banner-copy:before {content:'';position:absolute;inset:0;background:url('../images/figma/koch-banner-curve.svg') no-repeat left center / 100% 100%;pointer-events:none;z-index:-1;}
  .koch-banner-copy h2 {max-width:350px;}
  .section-koch_locaties {background:#f3f3f3;}
  .koch-location {background:#fff;}
@@ -97,7 +103,10 @@
   .section-koch_banner>.container,.section-koch_formulier>.container {padding:0;}
   .koch-form-copy {padding:3rem 2rem;}
   .koch-form-image {max-height:300px;}
-  .koch-circle-copy:before {width:400px;height:400px;}
+  .koch-quote-shape {display:none;}
+  .section-koch_quote {min-height:0;}
+  .koch-circle-copy {padding-block:0;}
+  .koch-circle-copy,.koch-quote-text {padding-inline-start:calc(var(--bs-gutter-x)*.5);}
   .koch-page-hero.has-image {padding-top:220px;}
   .koch-page-hero.has-image .koch-page-hero-copy {padding:2rem;}
   .koch-banner-copy {padding:2rem;}
@@ -111,7 +120,8 @@
   .section-koch_banner>.container,.section-koch_formulier>.container {padding:0;}
   .koch-banner-copy {position:relative;inset:auto;background:#f3f3f3;backdrop-filter:none;border-radius:0;padding:2rem;}
   .koch-photo-banner>img {aspect-ratio:3/2;}
-  .koch-circle-copy:before {display:none;}
+  .koch-quote-shape,.koch-banner-copy:before {display:none;}
+  .section-koch_quote {min-height:0;}
   .koch-circle-copy {padding-block:0;}
   .section-koch_quote blockquote {font-size:1.35rem;}
   .koch-page-hero {padding-block:3rem;}

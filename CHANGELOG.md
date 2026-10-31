@@ -2,6 +2,10 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.14.2 — 2026-10-31
+
+- Lijn de ronde Koch-strookvormen uit op het Figma-raster en voorkom overlap met aangrenzende stroken
+
 ## 1.14.1 — 2026-10-31
 
 - Koch-rechtsgebieden openen het schermvullende Figma-menu met vier kleurthema's, onderwerpkeuze en toetsenbordbediening
