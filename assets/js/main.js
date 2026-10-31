@@ -1,3 +1,4 @@
+import { kochMotion } from './scripts/kochMotion.js';
 import { kochAreaTabs } from './scripts/kochAreaTabs.js';
 import { kochMenu } from './scripts/kochMenu.js';
 import { adminBar } from './scripts/adminBar.js';
@@ -15,6 +16,7 @@ header();
 kochMenu();
 kochAreaTabs();
 mobileMenu();
+kochMotion();
 
 if(document.querySelector('[data-inpage-nav-section]'))inpageNav();
 if(document.querySelector('[data-bar-slider]'))bars();

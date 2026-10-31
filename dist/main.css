@@ -14789,3 +14789,33 @@ body.admin-bar .header-takeover-menu {
     background: var(--koch-accent);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .koch-takeover {
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+  .koch-takeover:before, .koch-takeover .koch-menu-details {
+    transition: background-color 0.46s ease;
+  }
+  .koch-takeover .koch-menu-area {
+    transition: background-color 0.34s ease, color 0.24s ease;
+  }
+  .koch .koch-area-nav a {
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+  .koch .btn {
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .koch .koch-location, .koch .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .koch .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.0509803922);
+  }
+  .koch .koch-location:hover, .koch .card:hover {
+    transform: translateY(-3px);
+  }
+}

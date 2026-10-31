@@ -6,6 +6,7 @@ export function kochMenu() {
     const preview = menu.querySelector('[data-koch-menu-preview]');
     const select = (slug = '') => {
         if (slug && !choices.some(button => button.dataset.kochArea === slug)) return;
+        const changed = menu.dataset.activeArea !== slug;
         menu.dataset.activeArea = slug;
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.kochArea === slug)));
         panels.forEach(panel => {
@@ -14,6 +15,7 @@ export function kochMenu() {
             panel.inert = !active;
         });
         if (preview) preview.hidden = Boolean(slug);
+        if (changed) menu.dispatchEvent(new CustomEvent('koch:area-changed', { detail: { slug } }));
     };
     menu.querySelector('[data-koch-menu-reset]')?.addEventListener('click', event => { event.preventDefault(); select(); });
     choices.forEach((button, index) => {
