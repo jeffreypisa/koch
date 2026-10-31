@@ -2,6 +2,10 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.15.2 — 2026-10-31
+
+- Laat volledige strookinhoud consequent en eenmalig infaden bij scrollen, met behoud van reduced motion en bereikbaarheid
+
 ## 1.15.1 — 2026-10-31
 
 - Voeg subtiele menu-, kleur-, tab- en strookanimaties toe met directe reduced-motion- en focusondersteuning

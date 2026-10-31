@@ -68,19 +68,29 @@ export function kochMotion() {
             enter(panel.querySelectorAll('.koch-area-feature-copy > div, .koch-area-feature-copy li'), 10);
         });
     });
-    const selector = '.koch-hero-copy > *, .section-intro, .koch-circle-copy, .koch-quote-text, .koch-location, .koch-area-card, .koch-banner-copy > *, .koch-form-copy > h2, .koch-form-copy > p, .koch-portrait, .section .rich-text, .section .card, .koch-footer .row > div';
+    // Fade the complete content groups of each strip; never the decorative/background layers.
+    const sectionSelector = '.section:not(.section-koch_uitgelicht):not(.section-koch_banner):not(.section-koch_formulier) > .container > :not(.koch-quote-shape), .koch-banner-copy > *, .koch-form-copy > *, .tab-pane.active .koch-area-feature-copy > *';
+    const entranceSelector = '.koch-hero-copy > *, .koch-footer .row > div';
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
         const visible = entries.filter(entry => entry.isIntersecting);
-        visible.forEach(entry => observer.unobserve(entry.target));
-        enter(visible.map(entry => entry.target));
-    }, { threshold: .08 }) : null;
-    const observe = (scope = document) => {
-        scope.querySelectorAll(selector).forEach(element => {
-            if (seen.has(element)) return;
-            seen.add(element);
-            observer?.observe(element);
+        visible.forEach(entry => {
+            observer.unobserve(entry.target);
+            if (entry.target.hasAttribute('data-koch-section-fade')) {
+                animate(entry.target, [{ opacity: .2 }, { opacity: 1 }], { duration: 640 });
+            } else enter([entry.target]);
         });
+    }, { threshold: 0, rootMargin: '0px 0px -64px 0px' }) : null;
+    const observe = (element, section = false) => {
+        if (seen.has(element)) return;
+        seen.add(element);
+        if (section) element.setAttribute('data-koch-section-fade', '');
+        observer?.observe(element);
     };
-    observe();
-    document.addEventListener('blanco:results-updated', event => observe(event.detail?.root || document));
+    document.querySelectorAll(sectionSelector).forEach(element => observe(element, true));
+    document.querySelectorAll(entranceSelector).forEach(element => observe(element));
+    // Existing cards are covered by their strip's content fade; only new AJAX cards enter separately.
+    document.querySelectorAll('.card').forEach(element => seen.add(element));
+    document.addEventListener('blanco:results-updated', event => {
+        (event.detail?.root || document).querySelectorAll('.card').forEach(element => observe(element, true));
+    });
 }
