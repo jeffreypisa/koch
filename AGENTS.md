@@ -10,6 +10,8 @@ Lees README.md, docs/ARCHITECTUUR.md, docs/SKELETOR-HERGEBRUIK.md, docs/BUILD.md
 
 ## Bouwafspraken
 
+- Houd veldhulp kort: hoogstens één korte zin en alleen als die iets toevoegt. Laat uitleg weg wanneer label, veldtype of placeholder al duidelijk zijn. Geen herhaling van zichtbare keuzes of lange voorbeelden; validatieregels horen in foutmeldingen.
+
 - Ontwerp vanuit het aangeleverde Figma-ontwerp. Voeg geen Thema-tabblad of algemene ontwerpbouwer toe.
 - WordPress/ACF beheert inhoud; SCSS, Twig en codeconfiguratie beheren ontwerp en gedrag.
 - Behoud bewezen Skeletor-functionaliteit met bijbehorende markup, styling, gedrag en regressietests. Verwijder alleen de afhankelijkheid van het algemene ontwerppaneel. Vereenvoudig een megamenu, header of AJAX-filter niet tot een nieuwe minimale implementatie. Herkomst: gebruikersfeedback 30 oktober 2026.

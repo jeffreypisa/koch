@@ -1,0 +1,239 @@
+// Measured from the desktop, mobile and portrait-tablet Figma frames.
+.koch {
+ h1,h2,h3,h4 {letter-spacing:0;}
+ .koch-label {font-size:1rem;line-height:1.625;letter-spacing:0;margin-bottom:.5rem;}
+ .koch-home-hero .koch-label,
+ &.home .section-koch_quote .koch-circle-copy .koch-label {color:var(--koch-accent);}
+ .lead {font-size:1rem;line-height:1.625;}
+ .koch-home-hero .lead {font-size:1.25rem;line-height:1.5;max-width:432px;}
+ .koch-hero-image img {height:100%;object-fit:cover;}
+ .koch-page-hero.has-image {padding-top:145px;min-height:373px;background:#fff;}
+ .koch-page-hero.has-image .koch-page-hero-copy {max-width:614px;min-height:228px;padding:3rem 4.75rem 2rem;border-top:0;}
+ .koch-page-hero.has-image .koch-page-hero-copy h1 {font-size:var(--bs-h1-font-size);}
+ .section>.container {padding-inline:$koch-section-inline-padding;}
+ .section-koch_review>.container {padding-block:0;}
+ .section-koch_cta {padding:0;}
+ .section-koch_cta>.container {max-width:none;padding:0;border:0;}
+ .koch-cta-image img {display:block;width:100%;height:100%;object-fit:cover;}
+ .koch-cta-copy {background:#f5cd31;padding:3.5rem max(2rem,calc((100vw - 1050px)/2)) 3.5rem 6rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+ .koch-cta-copy h2 {margin-bottom:1.5rem;}
+ .koch-cta-copy .koch-text-link {color:#505456;}
+ .section-koch_locaties {--koch-location-split:60%;background:linear-gradient(to bottom,#fff var(--koch-location-split),#f3f3f3 var(--koch-location-split));}
+ .section-koch_locaties h2 {font-size:var(--bs-h1-font-size);}
+ .section-koch_locaties .section-intro {max-width:650px;}
+ .koch-location-grid {max-width:$koch-location-grid-width;margin-inline:auto;}
+ .koch-location .p-4 {padding:1.5rem!important;}
+ .koch-location h3 {font-size:var(--bs-h3-font-size);}
+ .koch-location .koch-address {font-size:1.25rem;line-height:1.5;}
+ .koch-location .koch-text-link {font-size:1rem;}
+ .koch-form-copy {padding:6rem max(2rem,calc((100vw - 1050px)/2)) 6rem 6rem;}
+ .koch-form-copy .koch-label {color:#505456;}
+ .koch-form-copy h2 {font-size:var(--koch-display-font-size);line-height:var(--koch-display-line-height);}
+ .koch-form-copy .ff-el-group {margin-bottom:.75rem;}
+ .koch-form-copy .ff-el-group:has(input[name='telefoon']),.koch-form-copy .ff-el-group:has(input[name='onderwerp']) {display:inline-block;width:calc(50% - .3125rem);vertical-align:top;}
+ .koch-form-copy .ff-el-group:has(input[name='telefoon']) {margin-right:.625rem;}
+ .koch-form-copy .ff-btn-submit {font-size:1rem;}
+ .koch-illustration-row {min-height:375px;}
+ .koch-illustration {min-height:260px;}
+ .koch-illustration img {max-width:390px;max-height:300px;}
+ &:not(.area-algemeen) .section-tekst_beeld .section-intro {border-inline-start:0;padding-inline-start:calc(var(--bs-gutter-x)*.5);}
+ .koch-facts-values>div {display:flex;flex-direction:column-reverse;padding:1.5rem;border-bottom:1px solid #ddd;}
+ .koch-facts-values dd {font-size:5rem;line-height:1.2;font-weight:300;margin-bottom:.75rem;}
+ .koch-facts-values dt {color:#12806b;font-size:1rem;text-transform:uppercase;font-weight:600;}
+ .koch-footer {padding:80px 0 30px;font-size:1rem;}
+ .koch-footer .container {max-width:1280px;}
+ .koch-footer-brand img {width:152px;}
+ .koch-footer li {margin-bottom:.45rem;}
+ .koch-subfooter {margin-top:3rem;font-size:.875rem;justify-content:center!important;}
+ .koch-footer p {font-size:.875rem;line-height:1.75;}
+ .koch-footer-contact a:not(.koch-text-link) {font-size:1rem;font-weight:300;}
+}
+[data-area-mobile] {display:none;}
+.koch-header-search {display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;text-decoration:none;font-size:1.65rem;color:#505456;}
+.koch-header-search:is(:hover,:focus-visible) {background:#5054561a;color:#12806b;}
+@include media-breakpoint-up(lg) {
+ // Give the space above and below the copy the same 70/30 split at any hero height.
+ .koch .koch-hero-copy {
+  --koch-hero-inset: max(calc((100vw - var(--koch-container-width)) / 2 + 1.5rem), calc((100vw - 1050px) / 2));
+  --koch-hero-edge: clamp(1.25rem, calc((100vw - 1200px) / 3.75), 4rem);
+  display:flex;
+  flex-direction:column;
+  padding-block:0;
+  padding-inline-start:var(--koch-hero-inset);
+  padding-inline-end:var(--koch-hero-edge);
+ }
+ .koch .koch-hero-copy h1 {white-space:normal;overflow-wrap:anywhere;}
+ .koch .koch-hero-copy .lead {margin-bottom:0;}
+ .koch .koch-hero-copy::before {content:'';flex:7 0 0px;min-height:1.5rem;}
+ .koch .koch-hero-copy::after {
+  position:static;
+  height:auto;
+  background:none;
+  flex:3 0 0px;
+  min-height:1rem;
+ }
+ // The grey surface belongs to the actions, even when the image makes the hero taller.
+ .koch .koch-hero-actions {position:relative;isolation:isolate;order:1;flex-shrink:0;min-height:150px;margin-top:0;padding-block:2rem;}
+ .koch .koch-hero-actions > .koch-text-link {color:#5e6264;}
+ .koch .koch-hero-actions:before {content:'';position:absolute;inset-block:0;inset-inline:calc(-1 * var(--koch-hero-inset)) calc(-1 * var(--koch-hero-edge));background:#f3f3f3;z-index:-1;pointer-events:none;}
+}
+@include media-breakpoint-between(md,lg) {
+ .koch .koch-hero-copy {display:flex;flex-direction:column;padding:90px 1rem 0 max(40px,calc((100vw - #{$koch-home-tablet-width})/2 + 42px));}
+ .koch .koch-hero-copy h1 {font-size:28px;line-height:34px;white-space:normal;}
+ .koch .koch-hero-copy .koch-label {display:none;}
+ .koch .koch-home-hero .lead {font-size:16px;line-height:24px;}
+ .koch .koch-hero-actions {flex-shrink:0;margin:auto -1rem 0 -42px;padding:1.75rem 2.5rem;background:#f3f3f3;}
+ .koch .koch-hero-image img {height:100%;max-height:none;}
+ .koch .koch-area-nav a {font-size:.9375rem;padding:1rem .375rem;gap:.375rem;}
+ .koch-area-tabs .koch-area-feature-image {display:none;}
+ .koch-area-tabs .koch-area-feature {min-height:0;}
+ .koch-area-tabs .koch-area-feature-copy {width:100%;padding:4rem max(3rem,calc((100vw - #{$koch-home-tablet-width})/2 + 42px));grid-template-columns:1fr 1fr;background:var(--koch-accent);gap:3rem;}
+ .koch-area-tabs .koch-area-feature-copy>div>img {display:none;}
+}
+@include media-breakpoint-down(lg) {
+ .koch .koch-topbar {display:none;}
+ .koch .main-nav {min-height:116px;}
+ .koch .header .header-brand .header-brand-logo-image {max-width:none;width:167px;height:auto;}
+ .koch .header .main-nav>.container-fluid {padding-inline:64px;}
+ .koch .header .row {margin-inline:0;}
+ .koch .header-inline-nav {gap:.25rem;}
+ .koch .section>.container {padding-inline:2.5rem;}
+ .koch .section-koch_cta>.container,.koch .section-koch_banner>.container,.koch .section-koch_formulier>.container,.koch .section-koch_uitgelicht>.container {padding:0;}
+ .koch .koch-cta-copy {padding:2.5rem;}
+ .koch .koch-form-copy {padding:3rem 2.5rem;}
+ .koch .koch-page-hero.has-image {padding-top:140px;min-height:340px;}
+ .koch .koch-page-hero.has-image .koch-page-hero-copy {padding:2rem;min-height:200px;}
+}
+@include media-breakpoint-down(md) {
+ .koch {--koch-mobile-content-gutter:36px;line-height:1.5;}
+ .koch .main-nav {min-height:77px;border-bottom:0;box-shadow:0 3px 8px #0000000d;}
+ .koch .header .main-nav>.container-fluid {padding-inline:34px;}
+ .koch .header .header-brand .header-brand-logo-image {width:120px;height:auto;}
+ .koch-has-takeover .koch-menu-toggle {width:32px;}
+ .koch .header-inline-nav {gap:0;}
+ .koch-header-search {min-width:36px;font-size:1.35rem;}
+ .koch .koch-hero-copy {padding:1.75rem var(--koch-mobile-content-gutter) 1.5rem;}
+ .koch .koch-home-hero .koch-label {display:none;}
+ .koch .koch-home-hero h1 {font-size:28px;line-height:34px;}
+ .koch .koch-home-hero .lead {font-size:16px;line-height:24px;margin-top:.375rem;}
+ .koch .koch-hero-actions {margin:1rem 0 0;padding:0;background:transparent;}
+ .koch .koch-hero-image img {height:auto;aspect-ratio:375/212!important;max-height:none;object-fit:cover;object-position:center 58%;}
+ .koch .koch-label {font-size:14px;line-height:22px;}
+ .koch .section>.container {max-width:none;border-inline:0;padding-inline:var(--koch-mobile-content-gutter);}
+ .koch .section-koch_cta>.container,.koch .section-koch_banner>.container,.koch .section-koch_formulier>.container,.koch .section-koch_uitgelicht>.container {padding:0;}
+ .koch .section {padding-block:44px;}
+ .koch .section-koch_uitgelicht,.koch .section-koch_cta,.koch .section-koch_banner,.koch .section-koch_formulier {padding:0;}
+ .koch :is(.koch-cta-copy,.koch-banner-copy) {padding:1.5rem var(--koch-mobile-content-gutter) 2rem;}
+ .koch .koch-photo-banner>img {aspect-ratio:375/177!important;}
+ .koch .koch-cta-image img {height:auto;aspect-ratio:375/177!important;}
+ .koch .section-koch_locaties {background:linear-gradient(to bottom,#fafafa 80%,#f3f3f3 80%);}
+ .koch .section-koch_locaties .section-intro {margin-inline:0;text-align:left!important;}
+ .koch .section-koch_locaties h2 {font-size:28px;line-height:34px;max-width:280px;}
+ .koch .koch-location-grid {--bs-gutter-x:0;--bs-gutter-y:24px;}
+ .koch .koch-location h3 {font-size:28px;line-height:34px;}
+ .koch .koch-location .p-4 {padding:1rem!important;}
+ .koch .koch-location .koch-address {font-size:18px;line-height:28px;}
+ .koch .koch-form-image {height:auto;min-height:223px;max-height:none;}
+ .koch .koch-form-image img {aspect-ratio:375/223!important;}
+ .koch .koch-form-copy {padding:2rem var(--koch-mobile-content-gutter) 3rem;}
+ .koch .koch-form-copy .ff-el-group:has(input[name='telefoon']),.koch .koch-form-copy .ff-el-group:has(input[name='onderwerp']) {width:100%;margin-right:0;}
+ .koch .koch-illustration img {max-width:100%;height:auto;}
+ .koch .koch-page-hero.has-image {padding-top:145px;min-height:0;}
+ .koch .koch-page-hero>.container {max-width:none;}
+ .koch .koch-page-hero:not(.has-image)>.container {padding-inline:var(--koch-mobile-content-gutter);}
+ .koch .koch-page-hero.has-image .koch-page-hero-copy {padding:1.5rem;min-height:0;max-width:100%;border-radius:0 64px 0 0;}
+ .koch .koch-facts-copy {order:2;}
+ .koch .koch-facts-values {order:1;margin-inline:0;padding-inline:0;}
+ .koch .koch-facts-values>div {width:100%;padding:1rem 0;}
+ .koch .koch-facts-values dd {font-size:44px;margin-bottom:.25rem;}
+ .koch .koch-facts-values dt {font-size:14px;}
+ .koch .koch-footer {
+  padding:1.5rem 0;font-size:16px;
+  >.container {max-width:none;padding-inline:var(--koch-mobile-content-gutter)!important;}
+  .row {--bs-gutter-x:1rem;--bs-gutter-y:.75rem;}
+  h2 {@include visually-hidden();}
+  ul {margin-bottom:0;}
+  li {margin-bottom:.25rem;}
+  .koch-footer-contact {
+   display:grid;grid-template-columns:minmax(125px,.85fr) minmax(0,1fr);gap:.25rem .75rem;
+   p {margin:0;}
+   a {font-size:.875rem;line-height:1.35;}
+   img {width:16px;height:16px;}
+   .koch-link-label {overflow-wrap:anywhere;}
+  }
+  .koch-subfooter {margin-top:1rem;padding-top:.75rem;gap:.5rem!important;font-size:12px;}
+ }
+ .has-mobile-areas>.koch-area-nav,.has-mobile-areas>[data-area-panels] {display:none;}
+
+}
+.koch .koch-portrait img {aspect-ratio:589/504!important;object-fit:cover;}
+.koch .koch-portrait {isolation:isolate;}
+.koch .koch-portrait:after {right:-10vw;top:-6rem;bottom:-6rem;width:65%;}
+.koch .section-koch_portret {overflow:hidden;}
+.koch .section-koch_portret h2 {font-size:var(--bs-h1-font-size);}
+@include media-breakpoint-down(lg) {
+ .koch .koch-portrait:after {top:0;bottom:0;}
+}
+
+.koch .section-koch_banner:has(.koch-cta-copy) {min-height:0;}
+.koch .section:is(.section-koch_banner,.section-koch_uitgelicht,.section-koch_formulier,.section-koch_cta)>.container {padding:0;border:0;max-width:none;}
+.koch .main-nav {background:#fff;}
+@media(max-width:767.98px) {
+ .koch .header {min-height:77px;}
+ .koch .koch-footer li a {font-size:clamp(.9375rem,4.25vw,1rem);font-weight:300;line-height:1.5;}
+}
+.koch-footer-action {background:#5e6264;color:#fff;padding:1.75rem 0;}
+.koch-footer-action>.container {max-width:1280px;display:flex;justify-content:space-between;align-items:center;gap:2rem;padding-inline:36px;}
+.koch-footer-action p {font-family:$headings-font-family;font-size:var(--bs-h2-font-size);font-weight:400;line-height:var(--bs-h2-line-height);}
+.koch-footer-action .btn {flex-shrink:0;background-color:#fff;color:#000;}
+.koch-footer-action .btn:is(:hover,:focus-visible) {background-color:#f3f3f3;}
+@include media-breakpoint-only(md) {
+ .koch .koch-footer {
+  padding-block:3rem 1.5rem;
+  .row {--bs-gutter-y:1.5rem;}
+  .koch-subfooter {margin-top:1.5rem;}
+ }
+}
+@include media-breakpoint-up(lg) {
+ .koch-footer-action {min-height:9.5rem;display:flex;align-items:center;}
+ .koch-footer-action>.container {max-width:1268px;padding-inline:24px;}
+ .koch .koch-footer {
+  padding-bottom:3.125rem;
+  > .container {max-width:1268px;}
+  .row > div:nth-child(2) h2 {font-size:1.125rem;line-height:1.25rem;}
+  h2 {font-size:1.25rem;font-weight:700;line-height:1.375rem;margin-bottom:2.5rem;}
+  li {margin-bottom:1.125rem;line-height:1.25rem;}
+  li:last-child {margin-bottom:0;}
+  li a {font:400 1.125rem/1.25rem $font-family-sans-serif;}
+  p {font-size:1rem;line-height:1.625rem;}
+  .koch-footer-brand + p {margin-top:3rem!important;}
+  .koch-footer-brand img {width:150px;}
+  .koch-footer-contact p {margin-bottom:.75rem;line-height:1.25rem;}
+  .koch-footer-contact a:not(.koch-text-link) {font-size:1.125rem;font-weight:400;line-height:1.25rem;}
+  .koch-footer-contact .koch-link-label {overflow-wrap:anywhere;}
+  .koch-subfooter {font-size:1rem;line-height:1.75rem;}
+ }
+}
+@include media-breakpoint-up(xl) {
+ .koch .koch-footer .row {
+  --bs-gutter-x:1.5rem;
+  > :nth-child(1) {width:36%;}
+  > :nth-child(2) {width:22%;}
+  > :nth-child(3) {width:17%;}
+  > :nth-child(4) {width:25%;}
+ }
+}
+.koch-footer-action img {filter:brightness(0) invert(1);}
+@media(max-width:767.98px) {.koch-footer-action>.container {max-width:none;padding-inline:var(--koch-mobile-content-gutter);gap:1rem;flex-wrap:wrap;}.koch-footer-action .btn {font-size:14px;padding:.65rem .9rem;}}
+.koch-footer-action a:not(.btn):is(:hover,:focus-visible) {opacity:.7;}
+
+.koch .koch-footer .koch-subfooter {
+ text-align:center;
+ ul {gap:.45rem 1rem;}
+ li {margin:0;line-height:inherit;}
+ li a {font:inherit;}
+ @include media-breakpoint-up(md) {
+  li + li {border-inline-start:1px solid #ffffff40;padding-inline-start:1rem;}
+ }
+}
+.koch .koch-hero-image picture {display:block;height:100%;}

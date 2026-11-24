@@ -1458,14 +1458,42 @@ span.flatpickr-weekday {
 
 #filter-results {
   position: relative;
+  transition: opacity 0.2s ease;
+}
+
+#filter-results.loading {
+  transition: opacity 0.2s ease 0.18s;
 }
 
 [data-filter-loader] {
   position: absolute;
   z-index: 1;
   inset: 1rem auto auto 50%;
+  transform: translateX(-50%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s ease 0.18s, visibility 0s linear 0.18s;
+  pointer-events: none;
 }
 
+[data-filter-loader].d-none {
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #filter-results, #filter-results.loading {
+    transition: none;
+  }
+  [data-filter-loader] {
+    transition: visibility 0s linear 0.18s;
+  }
+  [data-filter-loader].d-none {
+    transition: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .fade-in-item {
     opacity: 1;

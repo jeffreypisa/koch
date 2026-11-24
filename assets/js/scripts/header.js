@@ -380,11 +380,11 @@ export function header() {
         syncTakeoverToggleVariant();
 
         if (returnFocus) {
-            (takeoverOpener?.isConnected ? takeoverOpener : takeoverToggle).focus();
+            (takeoverOpener?.isConnected ? takeoverOpener : takeoverToggle).focus({ preventScroll: true });
         }
     };
 
-    const openTakeover = ({ opener = takeoverToggle } = {}) => {
+    const openTakeover = ({ opener = takeoverToggle, keyboard = false } = {}) => {
         if (!takeoverMenu || !takeoverToggle) return;
 
         closeOpenDropdowns();
@@ -400,7 +400,7 @@ export function header() {
         takeoverMenu.setAttribute('aria-hidden', 'false');
         takeoverToggle.textContent = toggleLabelClose;
         syncTakeoverToggleVariant();
-        takeoverMenu.dispatchEvent(new CustomEvent('takeover:opened', { detail: { opener } }));
+        takeoverMenu.dispatchEvent(new CustomEvent('takeover:opened', { detail: { opener, keyboard } }));
     };
 
     const transitionExistingPanel = (panel) => {
@@ -646,7 +646,7 @@ export function header() {
 
         syncTakeoverToggleVariant();
 
-        if (mobileMenuOpen) {
+        if (mobileMenuOpen || body.classList.contains('takeovermenu-open')) {
             header.classList.remove('hidden');
             header.classList.add('visible');
             root.style.setProperty('--header-sticky-offset', 'var(--header-height)');
@@ -672,7 +672,7 @@ export function header() {
             return;
         }
 
-        if (mobileViewport) {
+        if (mobileViewport && header.dataset?.mobileReveal !== 'header') {
             setStickyState(false);
             lastScrollTop = scrollTop;
             syncHeaderVisibleOffset();
@@ -747,12 +747,24 @@ export function header() {
         syncTakeoverToggleVariant();
     });
 
+    const takeoverHover = matchMedia('(min-width: 992px) and (hover: hover) and (pointer: fine)');
+    let takeoverHoverTimer;
+    const cancelTakeoverHover = () => clearTimeout(takeoverHoverTimer);
     takeoverOpeners.forEach(opener => {
         opener.setAttribute('role','button');
+        const scheduleTakeover = event => {
+            cancelTakeoverHover();
+            if (!takeoverHover.matches || event.pointerType !== 'mouse' || !isTakeoverVariant() || opener.getAttribute('aria-expanded') === 'true') return;
+            takeoverHoverTimer = setTimeout(() => openTakeover({ opener }), 250);
+        };
+        opener.addEventListener('pointerenter', scheduleTakeover);
+        opener.addEventListener('pointermove', scheduleTakeover);
+        opener.addEventListener('pointerleave', cancelTakeoverHover);
         opener.addEventListener('click', event => {
+            cancelTakeoverHover();
             if (!isTakeoverVariant()) return;
             event.preventDefault();
-            openTakeover({ opener });
+            openTakeover({ opener, keyboard: event.detail === 0 });
         });
         opener.addEventListener('keydown', event => {
             if (event.key !== ' ') return;
@@ -760,8 +772,10 @@ export function header() {
             opener.click();
         });
     });
+    takeoverHover.addEventListener('change', cancelTakeoverHover);
 
-    takeoverToggle?.addEventListener('click', () => {
+    takeoverToggle?.addEventListener('click', event => {
+        cancelTakeoverHover();
         if (!isTakeoverVariant()) return;
 
         if (document.body.classList.contains('takeovermenu-open')) {
@@ -769,10 +783,11 @@ export function header() {
             return;
         }
 
-        openTakeover();
+        openTakeover({ keyboard: event.detail === 0 });
     });
 
     document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') cancelTakeoverHover();
         if (
             event.key === 'Tab' &&
             isTakeoverVariant() &&
@@ -819,6 +834,9 @@ export function header() {
     if (header) {
         new ResizeObserver(() => { updateHeaderOffset(); syncHeaderVisibleOffset(); }).observe(header);
     }
+    header?.addEventListener('focusin', () => {
+        if (scrollMode === 'reveal' && stickyActive) setStickyState(true);
+    });
     header?.classList.add('visible');
     updateHeaderOffset();
     syncHeaderVisibleOffset();

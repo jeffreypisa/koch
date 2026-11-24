@@ -2,6 +2,10 @@
 
 Website-inhoud behoudt de beheerervaring uit Skeletor. Dit is de standaard voor iedere nieuwe maatwerksite: rechtstreeks één verzorgde beheerpagina, tabbladen met herkenbare pictogrammen, rustige veldgroepen, praktische invulhulp en één vaste knop **Alles opslaan**. Gebruik geen tussenpagina met een knop naar de algemene berichteditor. Gebruikersfeedback 30 oktober 2026.
 
+## Veldhulp
+
+Houd veldhulp kort: hoogstens één korte zin en alleen als die iets toevoegt. Laat uitleg weg wanneer label, veldtype of placeholder al duidelijk zijn. Geen herhaling van zichtbare keuzes of lange voorbeelden; validatieregels horen in foutmeldingen. Dit geldt voor alle ACF-velden.
+
 ## Wat de klant ziet
 
 Contact & sociale media, Algemene teksten en 404-pagina zijn standaard aanwezig. Bovenaan de website verschijnt wanneer de berichtenbalkmodule actief is. Toon alleen onderdelen waarvoor werkelijk gebruikte inhoudsvelden bestaan. Lege tabs voor bijvoorbeeld een afsluitende uitnodiging of footer horen niet in een nieuwe site. Voeg die pas toe wanneer het Figma-ontwerp daar eigen bewerkbare inhoud gebruikt.
@@ -12,8 +16,8 @@ Meerdere groepen binnen een tabblad zijn inklapbaar; één groep staat direct op
 
 1. Inventariseer vanuit het ontwerp welke algemene inhoud de klant moet kunnen wijzigen: contactgegevens, sociale profielen, balkberichten, footer-/uitnodigingsteksten, overzichtsintroducties en systeemteksten.
 2. Gebruik de bestaande ACF-groep group_blanco_website. Behoud bestaande veldkeys bij uitbreidingen; vervang ze niet om alleen labels of hulpteksten te veranderen. Neem geen klantwaarden mee in de starterkopie.
-3. Sluit nieuwe velden bewust aan in WebsiteContent::FIELDS met een onderdeel, groep, duidelijk label en concrete invulhulp. Voeg alleen bij een echt nieuw onderdeel een titel, pictogram en uitleg toe. Onbekende velden verschijnen niet automatisch en mogen niet worden opgeslagen via dit formulier.
-4. Laat de frontend dezelfde opgeslagen velden gebruiken via website_content. Vermeld bij ieder optioneel veld wat leeg laten doet; controleer die uitleg tegen de betreffende Twig-template. Voeg geen kleur-, font-, ruimte- of andere ontwerpinstellingen toe.
+3. Sluit nieuwe velden bewust aan in WebsiteContent::FIELDS met een onderdeel, groep en duidelijk label; voeg alleen noodzakelijke, korte invulhulp toe. Voeg alleen bij een echt nieuw onderdeel een titel, pictogram en uitleg toe. Onbekende velden verschijnen niet automatisch en mogen niet worden opgeslagen via dit formulier.
+4. Laat de frontend dezelfde opgeslagen velden gebruiken via website_content. Leg leeg laten alleen kort uit als het gedrag niet vanzelf spreekt; controleer die uitleg tegen de betreffende Twig-template. Voeg geen kleur-, font-, ruimte- of andere ontwerpinstellingen toe.
 5. Beperk modulevelden in active_areas() op basis van de codeconfiguratie. Uitschakelen verbergt de velden en blokkeert inzending daarvan, maar verwijdert hun bestaande inhoud niet. Gebruik voor berichttypekeuzes de werkelijk geregistreerde typen.
 6. Controleer beheerders- en redacteursrechten, alle onderdelen samen opslaan, heropenen, repeaterregels, links, rijke tekst, foutmeldingen, toetsenbordbediening en mobiel. Controleer ook dat de inhoud op de bedoelde plek aan de voorkant verschijnt.
 

@@ -1,4 +1,16 @@
 // Figma refinement: use Bootstrap button variables so every outline variant keeps its contrast pair.
+.koch :is(.btn,.ff-btn):not(.koch-menu-toggle,.header-takeover-toggle,.stretched-link,:where(.koch-history .slider-controls > button)) {
+ @media (prefers-reduced-motion:no-preference) {
+  transition:color .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .28s ease,translate .28s ease;
+ }
+ @media (hover:hover) and (pointer:fine) {
+  &:hover:not(:disabled,.disabled,[aria-disabled='true']) {
+   box-shadow:0 9px 20px rgb(0 0 0 / 22%),0 3px 7px rgb(0 0 0 / 14%);
+   @media (prefers-reduced-motion:no-preference) {translate:0 -4px;}
+  }
+ }
+}
+
 .koch .btn[class*='btn-outline-']:not(.header-takeover-toggle) {
  background-color:transparent;
  background-image:linear-gradient(var(--bs-btn-hover-bg),var(--bs-btn-hover-bg));
@@ -6,13 +18,53 @@
  &:is(:hover,:focus-visible,:active):not(:disabled):not(.disabled):not([aria-disabled='true']) {background-size:100% 100%;color:var(--bs-btn-hover-color);border-color:var(--bs-btn-hover-border-color);}
 }
 .koch {
+ .koch-footer-contact a:not(.koch-text-link) {display:inline-flex;align-items:center;gap:.5rem;}
+ .koch-footer-contact a img {flex-shrink:0;}
+ .koch-footer-contact a:is(:hover,:focus-visible) {text-decoration:none;color:#69d1bf;}
  .koch-form-image {position:relative;}
  .koch-form-image img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;}
  .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-group .ff-el-form-control {min-height:48px;background:#f3f3f3;border-color:#e2e2e2;font-size:1rem;box-shadow:none;}
  .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-group textarea.ff-el-form-control {min-height:150px;}
- .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-group .ff-el-form-control:focus {background:#f3f3f3;border-color:#12806b;box-shadow:0 0 0 .2rem #12806b1f;}
- .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-is-error .ff-el-form-control {border-color:#c83a3a;}
- .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-is-error .ff-el-form-control:focus {box-shadow:0 0 0 .2rem #c83a3a1f;}
+ .fluentform:is(.ff-default,.ff-inherit-theme-style) {
+  --koch-field-focus-color:var(--koch-link-highlight,#{$link-hover-color});
+  .ff-el-group .ff-el-form-control:focus {
+   background:#f3f3f3;
+   border-color:var(--koch-field-focus-color);
+   box-shadow:0 0 0 .2rem color-mix(in srgb,var(--koch-field-focus-color) 12%,transparent);
+  }
+  :is(.ff-el-is-error,.ff-el-is-invalid) .ff-el-form-control,
+  .ff-el-group .ff-el-form-control[aria-invalid='true'] {
+   --koch-field-focus-color:#c83a3a;
+   border-color:var(--koch-field-focus-color);
+  }
+ }
+ .koch-form-copy .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-group {
+  .ff-el-form-control {
+   min-height:42px;
+   padding:.6rem 1.5rem;
+   border-radius:.25rem;
+   background-color:#f2f2f2;
+   line-height:1.275;
+   &::placeholder {color:#292b2c;}
+  }
+  &:not(.ff-el-is-error,.ff-el-is-invalid) .ff-el-form-control:not(:focus,[aria-invalid='true']) {border-color:transparent;}
+  textarea.ff-el-form-control {min-height:115px;resize:vertical;}
+  @include media-breakpoint-down(md) {
+   .ff-el-form-control {min-height:48px;}
+  }
+ }
+ .koch-form-copy .fluentform .ff-btn.ff-btn-submit {
+  --bs-btn-bg:#5e6264;
+  --bs-btn-border-color:transparent;
+  --bs-btn-hover-bg:#3b3f40;
+  --bs-btn-hover-border-color:transparent;
+  min-height:54px;
+  padding:.875rem 1.5rem;
+  background:#5e6264;
+  border-color:transparent;
+  font-weight:700;
+  &:hover:not(:disabled) {background:#3b3f40;}
+ }
  .header-inline-nav-link,.koch-footer li a {background:linear-gradient(currentColor,currentColor) no-repeat left bottom / 0 1px;}
  .header-inline-nav-link:is(:hover,:focus-visible),.koch-footer li a:is(:hover,:focus-visible) {background-size:100% 1px;text-decoration:none;}
  @include media-breakpoint-down(lg) {
@@ -32,18 +84,120 @@
  @include media-breakpoint-down(sm) {.koch-menu-area {font-size:.875rem;hyphens:auto;overflow-wrap:anywhere;min-width:0;padding:1.15rem;}}
 }
 @media(prefers-reduced-motion:no-preference) {
- .koch .btn[class*='btn-outline-']:not(.header-takeover-toggle) {transition:background-size .38s cubic-bezier(.22,1,.36,1),color .28s ease,border-color .28s ease,transform .25s ease,box-shadow .25s ease;}
+ .koch .btn[class*='btn-outline-']:not(.header-takeover-toggle) {transition:background-size .38s cubic-bezier(.22,1,.36,1),color .28s ease,border-color .28s ease,translate .28s ease,box-shadow .28s ease;}
  .koch-has-takeover .koch-menu-toggle:before,.koch-has-takeover .koch-menu-toggle:after {transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .26s ease;}
  .koch .header-inline-nav-link,.koch .koch-footer li a,.koch-takeover .koch-menu-primary a {transition:background-size .3s ease,color .25s ease;}
- .koch-takeover .koch-menu-panel a,.koch .koch-area-nav a span {transition:transform .28s cubic-bezier(.22,1,.36,1);}
- .koch .koch-photo-banner>img {transition:transform .9s cubic-bezier(.22,1,.36,1);}
+ .koch .koch-photo-banner > img,.koch .koch-banner-reflection > img {transition:transform .9s cubic-bezier(.22,1,.36,1);}
  .koch .fluentform .ff-el-form-control {transition:border-color .2s ease,box-shadow .2s ease;}
- .koch .fluentform .ff-btn-submit {transition:background-color .25s ease,transform .25s ease,box-shadow .25s ease;}
  @media(hover:hover) and (pointer:fine) {
-  .koch-has-takeover .koch-menu-toggle:hover {transform:scale(1.04);}
-  .koch-takeover .koch-menu-panel a:hover {transform:translateX(3px);}
-  .koch .koch-area-nav a:hover span {transform:translate(2px,-2px);}
-  .koch .koch-photo-banner:hover>img {transform:scale(1.015);}
-  .koch .fluentform .ff-btn-submit:hover {background:#3b3f40;transform:translateY(-2px);box-shadow:0 5px 12px #0000000d;}
+  .koch .koch-photo-banner:has(.koch-banner-copy a:hover) {
+   > img,.koch-banner-reflection > img {transform:scale(1.075);}
+  }
  }
+}
+
+// A single native primary link covers each tease; independent links stay above it.
+.koch [data-tease] {
+ .stretched-link {position:static;transform:none!important;}
+ a:not(.stretched-link) {position:relative;z-index:2;}
+ .stretched-link:focus-visible {outline:0;}
+ &:has(.stretched-link:focus-visible) {outline:3px solid #12806b;outline-offset:5px;}
+ &:has(.stretched-link):is(:hover,:focus-within) {
+  h2,h3 {color:var(--koch-link-highlight,#{$link-hover-color});}
+  .stretched-link.btn {background-size:100% 100%;color:var(--bs-btn-hover-color);border-color:var(--bs-btn-hover-border-color);}
+  .koch-text-link>span[aria-hidden] {transform:translateX(4px);}
+ }
+ h2 a,h3 a {color:inherit;text-decoration:none;}
+}
+.koch .koch-text-link:is(:hover,:focus-visible),
+.koch .koch-footer .koch-text-link:is(:hover,:focus-visible),
+.koch .koch-area-feature-copy .koch-text-link:is(:hover,:focus-visible) {text-decoration:none;}
+.koch .koch-text-link:focus-visible>span[aria-hidden] {transform:translateX(4px);}
+.koch main {
+ // These components already provide their own link colors on image and accent surfaces.
+ :is(.koch-text-link,.rich-text a:not(.btn,.stretched-link,.text-white)):not(:where(
+  .koch-hero-actions *, .koch-cta-copy *, .koch-text-photo-copy *, .koch-banner-copy *,
+  .koch-area-feature-copy *, .koch-area-card *,
+  [data-section-surface]:not([data-section-surface='body'],[data-section-surface='white'],[data-section-surface='tertiary']) *
+ )):is(:hover,:focus-visible),
+ [data-tease]:not(.koch-area-card):is(:hover,:focus-within) .koch-text-link.stretched-link {
+  color:var(--koch-link-highlight,#{$link-hover-color});
+ }
+}
+.koch .koch-topbar a:is(:hover,:focus-visible) {color:#12806b;}
+.koch .header-brand:is(:hover,:focus-visible),.koch .koch-footer-brand:is(:hover,:focus-visible) {opacity:.7;}
+.koch .accordion-button:hover {background-color:#f3f3f3;color:#12806b;}
+.koch .koch-footer-contact .koch-text-link:is(:hover,:focus-visible) > .koch-link-arrow {transform:none;}
+.koch-takeover .koch-menu-credit a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.25em;}
+// Draw the underline on the label so arrows and row rules keep their own styling.
+.koch .koch-link-label,
+.koch .rich-text a:not(.btn,.koch-text-link,.stretched-link),
+.koch-takeover :is(.koch-menu-about,.koch-menu-panel) a:not(:has(.koch-link-label)) {
+ background:linear-gradient(currentColor,currentColor) no-repeat left bottom / 0 1px;
+}
+.koch a:has(> .koch-link-label):is(:hover,:focus-visible),
+.koch .rich-text a:not(.btn,.koch-text-link,.stretched-link):is(:hover,:focus-visible),
+.koch-takeover :is(.koch-menu-about,.koch-menu-panel) a:is(:hover,:focus-visible) {
+ text-decoration:none;
+}
+.koch a:is(:hover,:focus-visible) .koch-link-label,
+.koch [data-tease]:is(:hover,:focus-within) .koch-text-link .koch-link-label,
+.koch .rich-text a:not(.btn,.koch-text-link,.stretched-link):is(:hover,:focus-visible),
+.koch-takeover :is(.koch-menu-about,.koch-menu-panel) a:not(:has(.koch-link-label)):is(:hover,:focus-visible) {
+ background-size:100% 1px;
+}
+.koch-takeover .koch-menu-overview {display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+
+@mixin koch-link-on-divider {
+ background:linear-gradient(currentColor,currentColor) no-repeat left bottom / 0 2px border-box;
+
+ > .koch-link-label {background-image:none;}
+ &:is(:hover,:focus-visible) {background-size:100% 2px;text-decoration:none;}
+
+ @media(prefers-reduced-motion:no-preference) {
+  transition:background-size .3s cubic-bezier(.22,1,.36,1);
+ }
+}
+
+.koch :is(.koch-area-feature-copy,.koch-area-card,[data-area-mobile]) li > a,
+.koch-takeover .koch-menu-about li > a,
+.koch-takeover .koch-menu-panel :is(.koch-menu-overview,li > a) {
+ @include koch-link-on-divider;
+}
+
+@include media-breakpoint-down(lg) {
+ .koch-takeover .koch-menu-primary a {@include koch-link-on-divider;}
+}
+
+@include media-breakpoint-down(md) {
+ .koch-takeover[data-mobile-view] :is(.koch-menu-back,.koch-mobile-menu-back) {@include koch-link-on-divider;}
+}
+
+.koch {
+ .koch-category-filter label:is(:hover,:has(input:focus-visible)) {background:#15af970d;border-color:#12806b;}
+ .koch-category-filter label:has(input:checked) {border-color:#12806b;}
+ .koch-select-filters select:hover,.koch-faq-filters :is(input,select):hover {background-color:#ebeeee;}
+ .koch-search-hero button:is(:hover,:focus-visible) {background:#15af971a;}
+ .koch-search-hero button:focus-visible {outline:2px solid #12806b;outline-offset:-4px;}
+ .koch-search-result a:is(:hover,:focus-visible) .koch-search-result-symbol {background:#15af9733;}
+ .koch-search-result a:focus-visible {outline:2px solid #12806b;outline-offset:4px;}
+}
+.koch-takeover .koch-menu-area:hover {background:color-mix(in srgb,var(--koch-accent),#3b3f40 35%);}
+.koch-takeover .koch-menu-area[aria-pressed='true'] {background:var(--koch-accent);}
+@media(prefers-reduced-motion:no-preference) {
+ .koch .koch-link-label,.koch .rich-text a:not(.btn,.koch-text-link,.stretched-link) {transition:background-size .3s ease,color .25s ease;}
+ .koch-takeover .koch-menu-area-icon {transition:transform .4s cubic-bezier(.22,1,.36,1);}
+ .koch .koch-category-filter label,.koch .koch-select-filters select,.koch .koch-faq-filters :is(input,select) {transition:color .2s ease,border-color .2s ease,background-color .2s ease;}
+ .koch .koch-faq-item summary,.koch .koch-faq-item summary:after {transition:color .25s ease,background-color .25s ease,transform .35s cubic-bezier(.22,1,.36,1);}
+ .koch .koch-history-timeline button {transition:opacity .25s ease;}
+ .koch .koch-history-timeline button span {transition:transform .35s cubic-bezier(.22,1,.36,1);}
+ .koch .koch-search-result-symbol,.koch .koch-search-hero button {transition:background-color .25s ease,transform .35s cubic-bezier(.22,1,.36,1);}
+ @media(hover:hover) and (pointer:fine) {
+  .koch-takeover .koch-menu-area:hover .koch-menu-area-icon {transform:translateY(-4px);}
+  .koch .koch-faq-item summary:hover:after {transform:rotate(90deg);}
+  .koch .koch-history-timeline button:hover span {transform:scale(1.2);}
+  .koch .koch-search-result a:hover .koch-search-result-symbol {transform:translateY(-3px);}
+ }
+ .koch .header-brand,.koch .koch-footer-brand {transition:opacity .25s ease;}
+ .koch [data-tease] h2,.koch [data-tease] h3 {transition:color .25s ease;}
 }

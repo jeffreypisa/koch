@@ -1,0 +1,39 @@
+{% set has_tabs = koch_reviews|length > 1 %}
+<div class="koch-review"{% if has_tabs %} data-koch-review{% endif %}>
+    {% if section.label %}<p class="koch-label">{{ section.label }}</p>{% endif %}
+    {% if section.titel %}<h2>{{ section.titel }}</h2>{% endif %}
+    {% if has_tabs %}
+        <div class="koch-review-tabs" data-review-tabs>
+            <div class="nav koch-review-tablist" role="tablist" aria-label="Reviews">
+                <div class="koch-review-indicator" aria-hidden="true"></div>
+                {% for review in koch_reviews %}
+                    {% set panel_id = koch_review_id ~ '-panel-' ~ loop.index %}
+                    <button type="button" class="nav-link{{ loop.first ? ' active' }}" id="{{ panel_id }}-tab"
+                        role="tab" data-bs-target="#{{ panel_id }}" aria-controls="{{ panel_id }}"
+                        aria-selected="{{ loop.first ? 'true' : 'false' }}">
+                        <span class="d-block fw-semibold">{{ review.naam|default('Review ' ~ loop.index) }}</span>
+                        {% if review.bron %}<span>{{ review.bron }}</span>{% endif %}
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+    {% if koch_reviews %}
+        <div class="koch-review-quotes">
+            {% for review in koch_reviews %}
+                {% set panel_id = koch_review_id ~ '-panel-' ~ loop.index %}
+                <figure class="koch-review-quote mb-0{{ loop.first ? ' active' }}"
+                    {% if has_tabs %}id="{{ panel_id }}"{% endif %}>
+                    <blockquote{% if not (review.tekst starts with '“' or review.tekst starts with '"') %} class="quoted"{% endif %}>{{ review.tekst }}</blockquote>
+                    {% if review.naam or review.bron %}
+                        <figcaption>
+                            {% if review.naam %}<span class="d-block fw-semibold">{{ review.naam }}</span>{% endif %}
+                            {% if review.bron %}<span>{{ review.bron }}</span>{% endif %}
+                        </figcaption>
+                    {% endif %}
+                </figure>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% if section.link %}<div class="mt-4 koch-review-link">{{ button(section.link, 'text')|raw }}</div>{% endif %}
+</div>

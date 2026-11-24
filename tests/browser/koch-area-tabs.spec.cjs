@@ -6,10 +6,69 @@ const home=()=>new URL('/',JSON.parse(fs.readFileSync(statePath)).pages.long).hr
 test('Koch area tabs switch all content, stay full width and never clip links',async({page},testInfo)=>{
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto(home());
+    if(testInfo.project.name==='mobile') {
+        const menu=page.locator('[data-area-mobile]');
+        await expect(menu).toBeVisible();
+        await expect(menu.locator('[data-area-mobile-open]')).toHaveCount(4);
+        for (const width of [320, 375, 600, 767]) {
+            await page.setViewportSize({width,height:844});
+            const selectors=['.koch-hero-copy h1','.koch-circle-copy h2','.koch-banner-copy h2','.section-koch_locaties .section-intro','.koch-location','.koch-form-content'];
+            const heroX=await page.locator(selectors[0]).first().evaluate(el=>el.getBoundingClientRect().left);
+            for (const selector of selectors.slice(1)) {
+                const x=await page.locator(selector).first().evaluate(el=>el.getBoundingClientRect().left);
+                expect(x,`${selector} at ${width}px`).toBeCloseTo(heroX,0);
+            }
+            expect((await menu.boundingBox()).x).toBeLessThan(heroX);
+            const firstIcon=menu.locator('.koch-mobile-area-icon').first();
+            expect((await firstIcon.boundingBox()).x).toBeCloseTo(heroX,0);
+            expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+        }
+        await page.setViewportSize({width:390,height:844});
+        for(const slug of ['onroerend-goed','familierecht','ondernemingsrecht','erfrecht']) {
+            const opener=menu.locator(`[data-area-mobile-open="${slug}"]`);
+            await opener.click();
+            const panel=menu.locator(`[data-area-mobile-panel="${slug}"]`);
+            await expect(panel).toBeVisible();
+            const heading=panel.locator('.koch-mobile-area-heading');
+            const headingColor=await heading.evaluate(el=>getComputedStyle(el).color);
+            await expect(heading.locator('.koch-mobile-area-icon')).toHaveCSS('background-color',headingColor);
+            await expect(heading.locator('.koch-mobile-area-chevron')).toHaveCSS('background-color',headingColor);
+            await expect(panel.locator('li a .koch-mobile-area-chevron').first()).toHaveCSS('mask-image',/koch-mobile-subject-chevron\.svg/);
+            await expect(menu.locator('[data-area-mobile-list]')).toBeHidden();
+            for(const href of await panel.locator('a').evaluateAll(es=>es.map(e=>e.href))) expect(href).toContain(`/${slug}/`);
+            await panel.getByRole('button',{name:'Terug'}).click();
+            await expect(opener).toBeFocused();await expect(menu.locator('[data-area-mobile-list]')).toBeVisible();
+        }
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+        expect(errors).toEqual([]);return;
+    }
     const url=page.url();
     const group=page.locator('[data-area-tabs]').first();
     await expect(group.getByRole('tab')).toHaveCount(4);
     await expect(group.getByRole('tab',{selected:true})).toHaveText(/Onroerend goed/);
+    const tablist=group.getByRole('tablist');
+    const selected=group.getByRole('tab',{selected:true});
+    const selectedLabel=selected.locator('.koch-area-tab-label');
+    await selected.hover();
+    await expect(selectedLabel).toHaveCSS('background-image','none');
+    await page.mouse.move(0,0);
+    await page.keyboard.press('Tab');
+    await selected.focus();
+    await expect(selected).toHaveCSS('outline-style','solid');
+    await expect(selectedLabel).toHaveCSS('background-image','none');
+    for (const width of [768, 779, 991, 992, 1440]) {
+        await page.setViewportSize({width,height:1000});
+        const misaligned=await group.getByRole('tab').evaluateAll(tabs=>tabs.filter(tab=>{
+            const box=tab.getBoundingClientRect();
+            const label=tab.querySelector('.koch-area-tab-label').getBoundingClientRect();
+            return tab.querySelector('[aria-hidden="true"]') || label.left<box.left || label.right>box.right
+                || Math.abs((label.left+label.right)-(box.left+box.right))>1;
+        }).map(tab=>tab.getAttribute('data-area-tab')));
+        expect(misaligned,`Tabs at ${width}px`).toEqual([]);
+    }
+    await tablist.evaluate(el=>window.scrollBy({top:el.getBoundingClientRect().top-150,behavior:'instant'}));
+    await group.getByRole('tab',{selected:true}).click();
+    await expect.poll(()=>tablist.evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThanOrEqual(1);
     const colors={'familierecht':'#fd897f','onroerend-goed':'#15af97','erfrecht':'#12806b','ondernemingsrecht':'#f5cd31'};
     const photos=new Set();
     for(const width of testInfo.project.name==='desktop'?[1920,1440,992,768]:[390]){
@@ -20,12 +79,13 @@ test('Koch area tabs switch all content, stay full width and never clip links',a
             await expect(panel).toHaveCount(1);
             await expect(panel).toHaveAttribute('data-area-panel',slug);
             const image=panel.locator('.koch-area-feature-image img');
-            await image.scrollIntoViewIfNeeded();
+            if(width>=992)await image.scrollIntoViewIfNeeded();
+            else await expect(image).toBeHidden();
             await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
             photos.add(await image.getAttribute('src'));
             const geometry=await panel.evaluate(el=>{
                 const r=el.getBoundingClientRect(),copy=el.querySelector('.koch-area-feature-copy'),c=copy.getBoundingClientRect();
-                const inside=[...copy.querySelectorAll('h2,p,a,img')].every(child=>{const b=child.getBoundingClientRect();return b.top>=c.top-1&&b.bottom<=c.bottom+1&&b.left>=c.left-1&&b.right<=c.right+1;});
+                const inside=[...copy.querySelectorAll('h2,p,a,img')].filter(child=>child.getClientRects().length).every(child=>{const b=child.getBoundingClientRect();return b.top>=c.top-1&&b.bottom<=c.bottom+1&&b.left>=c.left-1&&b.right<=c.right+1;});
                 return {left:r.left,right:r.right,width:innerWidth,inside,color:getComputedStyle(copy).getPropertyValue('--koch-accent').trim(),overflow:document.documentElement.scrollWidth>innerWidth};
             });
             expect(geometry.left).toBe(0);expect(geometry.right).toBe(geometry.width);

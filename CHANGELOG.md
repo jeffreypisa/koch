@@ -2,6 +2,238 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.24.9 — 2026-11-24
+
+- Herstel de scheidslijnen op Contact en trek de lijnen per Figma-paginatype gelijk.
+
+## 1.24.8 — 2026-11-24
+
+- Lijn de mobiele stroken uit en herstel de Figma-pijlen en icoonkleuren in het rechtsgebiedenmenu.
+
+## 1.24.7 — 2026-11-24
+
+- Trek mobiele menurijen gelijk en verfijn Terug, de iconen en Mijn dossier.
+
+## 1.24.6 — 2026-11-24
+
+- Laat kaarten als geheel verschijnen en verfijn geschiedenispijlen, rasterlijnen en portretuitlijning op Over ons.
+
+## 1.24.5 — 2026-11-24
+
+- Verfijn hoverknoppen, samenhangende fades, menufoto’s en de uitlijning binnen de lijnen op tablet.
+
+## 1.24.4 — 2026-11-24
+
+- Verfijn de menu-hover, Over ons-preview, geschiedeniscarrousel, archiefranden, FAQ-laadfeedback en pijllinks vanuit Figma.
+
+## 1.24.3 — 2026-11-24
+
+- Herstel FAQ-zoeken en rechtsgebiedfilter met AJAX, en volg Figma voor hero, zoekvelden en accordeon.
+
+## 1.24.2 — 2026-11-24
+
+- Lijnt de underline van Kennisoverzicht op dezelfde hoogte uit als die van Over ons
+
+## 1.24.1 — 2026-11-24
+
+- Gebruikt de rechtsgebiedkleur voor de focusrand van formuliervelden
+
+## 1.24.0 — 2026-11-24
+
+- Voegt bovenregels en Figma-rechtsgebiedkleuren toe, deelt de navigatie-underline en herstelt de trapsgewijze menu-animatie
+
+## 1.23.0 — 2026-11-24
+
+- Centreert homepage-tabs, gebruikt Figma-pijlen, laadt menufoto’s op aanvraag en toont de Google-review in de ronde strook
+
+## 1.22.17 — 2026-11-24
+
+- Laat de homepagehero en ronde introductie het turquoise Figma-label gebruiken en stem de hero-link af op het origineel
+
+## 1.22.16 — 2026-11-24
+
+- Figma-afwerking van strooklijnen, specialistfoto’s, mobiele reviews, tijdlijn en kenniskaarten; Over ons opent vanuit de header
+
+## 1.22.15 — 2026-11-24
+
+- Vijf Figma-verbeteringen voor mobiel menu, zoeken, kantoorhero, footer en artikelopmaak
+
+## 1.22.14 — 2026-11-24
+
+- Toont de rechtsgebiedtegels bij hover op tablet en houdt de linktekst op haar plek bij hover
+
+## 1.22.13 — 2026-11-24
+
+- Geeft alle links in het submenu Over ons dezelfde basiskleur
+
+## 1.22.12 — 2026-11-24
+
+- Laat de rechtsgebiedtegels zonder kier aansluiten op elkaar en op de menufoto
+
+## 1.22.11 — 2026-11-24
+
+- Sluit takeover-submenu’s bij hover of focus op een gewone menulink
+
+## 1.22.10 — 2026-11-24
+
+- Voegt Mijn dossier toe aan het mobiele menu en lijnt de K in het headerlogo uit met de verticale rasterlijn
+
+## 1.22.9 — 2026-11-24
+
+- Laat het grijze actievlak van de homepagehero ook op tablet aansluiten op de onderkant van de foto
+
+## 1.22.8 — 2026-11-24
+
+- Voegt Mijn dossier toe aan de topbar met branding.nl als voorlopig extern adres
+
+## 1.22.7 — 2026-11-24
+
+- Toont ook onder de laatste link in het takeover-rechtsgebiedpaneel een scheidslijn
+
+## 1.22.6 — 2026-11-24
+
+- Maakt de strookintro duidelijker bij scrollen en laat Enter op Onze rechtsgebieden in het menu direct naar de tegels gaan
+
+## 1.22.5 — 2026-11-24
+
+- Houdt takeover-links tikbaar tijdens animatie en brengt toetsenbordfocus na Enter naar het gekozen rechtsgebiedpaneel
+
+## 1.22.4 — 2026-11-24
+
+- Houdt het actieve takeover-rechtsgebied open bij doorbewegen naar de links
+
+## 1.22.3 — 2026-11-24
+
+- Animeert de onderste scheidslijn van takeover-links en laat onderwerprijen opeenvolgend opkomen
+
+## 1.22.2 — 2026-11-24
+
+- Activeert de zoom van de glazen fotostrook alleen bij hover op de link
+
+## 1.22.1 — 2026-11-24
+
+- Verwijdert de tekstonderstreping bij rechtsgebiedtabs met behoud van selectie en toetsenbordfocus
+
+## 1.22.0 — 2026-11-24
+
+- Voeg een bewerkbare subfooternavigatie toe en maak de entree van strookinhoud duidelijker zichtbaar.
+
+## 1.21.4 — 2026-11-24
+
+- Gebruik Source Sans Pro voor de footerlinks zonder apart desktopfont.
+
+## 1.21.3 — 2026-11-24
+
+- Animeer links met een scheidslijn op die lijn en verwijder de dubbele onderstreping en het hovervlak.
+
+## 1.21.2 — 2026-11-24
+
+- Herstel Figma-scheidingslijnen en verfijn de foto-, specialist- en FAQ-opmaak op verdiepingspagina’s.
+
+## 1.21.1 — 2026-11-24
+
+- Verfijn tekstlinkanimaties, fotostrookzoom, formulier en footertypografie en behoud bovenruimte en vaste vlakken tussen stroken.
+
+## 1.21.0 — 2026-11-24
+
+- Laat het reviewcitaat zacht inschuiven en scherp worden bij het eerste zichtmoment en bij tabwissels.
+
+## 1.20.3 — 2026-11-24
+
+- Plaats de dikke actieve reviewmarkering boven de dunne basislijn.
+
+## 1.20.2 — 2026-11-24
+
+- Gebruik Figma-turquoise voor het reviewlabel en beide lijnen.
+
+## 1.20.1 — 2026-11-24
+
+- Houd alle rechtsgebiedtabs binnen het tabletgrid en laat de glasrand de vervaging volgen.
+
+## 1.20.0 — 2026-11-24
+
+- Stem homepagecitaat en fotostrook af op Figma, voeg bewerkbare reviewtabs met schuivende markering toe en lijn de hero uit op het containerraster.
+
+## 1.19.2 — 2026-11-24
+
+- Verdeel de vrije hoogte rond de tekst in de witte homepagehero verhoudingsgewijs.
+
+## 1.19.1 — 2026-11-24
+
+- Verfijn de topbar en header, laat de decoratieve hero automatisch afspelen en voorkom verschuiven bij het takeover-menu.
+
+## 1.19.0 — 2026-11-24
+
+- Voeg een bewerkbare homepagecarrousel toe met de zes Figma-foto’s, overvloeiers en toegankelijke bediening.
+
+## 1.18.5 — 2026-11-24
+
+- Trek de verticale containerlijnen over de volledige strook door en stem de linker- en rechterlijnen af op Figma.
+
+## 1.18.4 — 2026-11-24
+
+- Scroll bij een klik op een rechtsgebied de tabrij naar de bovenkant van het scherm.
+
+## 1.18.3 — 2026-11-20
+
+- Laat het kleurvlak van het desktopmegamenu op alle breedtes exact aansluiten op het rechtsgebiedenraster.
+
+## 1.18.2 — 2026-11-20
+
+- Laat rechtsgebiediconen en mobiele menupijlen in het Koch-megamenu de kleur van hun bijbehorende tekst volgen.
+
+## 1.18.1 — 2026-11-20
+
+- Houd de kaders van het Koch-megamenu op hun plaats, laat iconen en labels per tegel infaden en bouw onderwerpregels op met hun scheidingslijnen.
+
+## 1.18.0 — 2026-11-02
+
+- Figma-hercontrole: mobiel takeovermenu per niveau, artikeltypografie, kantoorlinks, kaartmarkeringen en origineel 404-beeldmerk
+
+## 1.17.6 — 2026-11-02
+
+- Takeover Rechtsgebieden opent ook bij hover en toetsenbordfocus, gelijk aan Over ons
+
+## 1.17.5 — 2026-11-02
+
+- FAQ-strook behoudt bovenruimte bij grijs vlak en specialistknop krijgt tekstafstand
+
+## 1.17.4 — 2026-11-02
+
+- Grafieken schalen in hun oorspronkelijke verhouding zonder conflicterende breedte- en hoogtebegrenzing
+
+## 1.17.3 — 2026-11-02
+
+- Homepageknoppen blijven gecentreerd in hun grijze actievlak op brede schermen
+
+## 1.17.2 — 2026-11-02
+
+- Figma-hercontrole: tabletmenu, juiste logo- en kleurvlakken en verzorgde hoveracties
+
+## 1.17.1 — 2026-11-02
+
+- Laat cijfers eenmalig oplopen zodra ze in beeld komen, met Nederlandse notatie, vaste toegankelijke eindwaarden en reduced motion.
+
+## 1.17.0 — 2026-11-02
+
+- Werk de Figma-pagina’s uit met bewerkbare cijfers-, SVG-grafiek-, geschiedenis- en fotostroken, passende archieffilters en uitgewerkte kennis-, zoek- en foutpagina’s.
+
+## 1.16.1 — 2026-11-01
+
+- Toon het Over ons-submenu in het Koch-takeovermenu met Figma-linkpaneel, animatie en behouden toetsenbordbediening.
+
+## 1.16.0 — 2026-11-01
+
+- Stem Kochs desktop-, tablet- en mobiele composities af op de afzonderlijke Figma-frames met mobiele rechtsgebiedpanelen, scherpere typografie en gecorrigeerde gedeelde stroken.
+
+## 1.15.6 — 2026-11-01
+
+- Laat rechtsgebiedtabs gefaseerd omhoog infaden: losse intro-onderdelen, opeenvolgende links en een afgestemde foto- en kleurovergang.
+
+## 1.15.5 — 2026-11-01
+
+- Maak Koch-teases volledig klikbaar met gedeelde hover, activeer reveal op desktop en mobiel en verzorg hamburger-, iconlink- en takeover-sluitstates.
+
 ## 1.15.4 — 2026-10-31
 
 - Verfijn Figma-responsive gedrag, animeer hamburger en outlineknoppen en verbeter formulier- en linkinteracties

@@ -2,15 +2,26 @@
 {% set tabs_id = function('wp_unique_id','koch-gebieden-') %}
 <div class="koch-area-tabs" data-area-tabs data-default-area="{{ featured_area.slug }}">
 <nav class="koch-area-nav container" aria-label="Rechtsgebieden"><div class="row g-0" data-area-tablist>
-{% for area in koch_areas %}<div class="col-6 col-lg-3"><a class="area-{{ area.slug }}" id="{{ tabs_id }}tab-{{ area.slug }}" href="#{{ tabs_id }}panel-{{ area.slug }}" data-area-tab="{{ area.slug }}">{{ area.title }}<span aria-hidden="true">↗</span></a></div>{% endfor %}
+{% for area in koch_areas %}<div class="col-6 col-md-3"><a class="area-{{ area.slug }}" id="{{ tabs_id }}tab-{{ area.slug }}" href="#{{ tabs_id }}panel-{{ area.slug }}" data-area-tab="{{ area.slug }}"><span class="koch-area-tab-label">{{ area.title }}</span></a></div>{% endfor %}
 </div></nav>
+<div data-area-mobile hidden>
+<div data-area-mobile-list>
+{% for area in koch_mobile_areas %}
+<button class="area-{{ area.slug }}" type="button" data-area-mobile-open="{{ area.slug }}" aria-expanded="false" aria-controls="{{ tabs_id }}mobile-{{ area.slug }}"><span class="koch-mobile-area-icon" aria-hidden="true"></span><span>{{ area.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></button>
+{% endfor %}
+</div>
+{% for area in koch_areas %}<div class="area-{{ area.slug }}" id="{{ tabs_id }}mobile-{{ area.slug }}" data-area-mobile-panel="{{ area.slug }}" hidden inert>
+<a class="koch-mobile-area-heading" href="{{ area.url|wp_url }}"><span class="koch-mobile-area-icon" aria-hidden="true"></span><span class="koch-link-label">{{ area.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a>
+<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"><span class="koch-link-label">{{ child.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a></li>{% endfor %}</ul>
+<button type="button" data-area-mobile-back><span class="koch-mobile-area-chevron" aria-hidden="true"></span>Terug</button></div>{% endfor %}
+</div>
 <div data-area-panels>
 {% for area in koch_areas %}
 <div class="koch-area-feature area-{{ area.slug }}" id="{{ tabs_id }}panel-{{ area.slug }}" data-area-panel="{{ area.slug }}">
 <div class="koch-area-feature-image">{{ image(area.image,{size:'koch-area-feature',sizes:'100vw'})|raw }}</div>
 <div class="koch-area-feature-copy">
-<div><img src="{{ function('get_template_directory_uri') }}/{{ area.icon }}" width="{{ area.icon_width }}" height="{{ area.icon_height }}" alt="" class="mb-3"><h2>{{ area.title }}</h2><p>{{ area.intro }}</p><a href="{{ area.url|wp_url }}" class="koch-text-link">Meer over dit rechtsgebied <span aria-hidden="true">→</span></a></div>
-<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}">{{ child.title }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+<div><img src="{{ function('get_template_directory_uri') }}/{{ area.icon }}" width="{{ area.icon_width }}" height="{{ area.icon_height }}" alt="" class="mb-3"><h2>{{ area.title }}</h2><p>{{ area.intro }}</p><a href="{{ area.url|wp_url }}" class="koch-text-link">{% include 'partials/koch-arrow-label.twig' with {label:'Meer over dit rechtsgebied'} only %}</a></div>
+<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"><span class="koch-link-label">{{ child.title }}</span><span class="koch-area-subject-arrow" aria-hidden="true"></span></a></li>{% endfor %}</ul>
 </div></div>
 {% endfor %}
 </div></div>

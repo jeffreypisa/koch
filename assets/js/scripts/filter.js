@@ -20,7 +20,7 @@ export function filter() {
         }
 
         const wcOrderSelect = filterForm.querySelector('select[name="orderby"]');
-        const searchInput = filterForm.querySelector('input[name="s"]');
+        const searchInput = filterForm.querySelector('input[name="s"]') || filterForm.querySelector('[data-filter-search]');
         const requireSearch = filterForm.hasAttribute('data-require-search');
         const i18n = window.blancoAjax?.i18n || {};
         const formatTranslation = (template, value) => String(template).replace(/%[ds]/, String(value));
@@ -77,7 +77,7 @@ data.append(key, value);
 }
 }
 
-data.append('action', 'blanco_filter');
+data.append('action', filterForm.dataset.filterAction || 'blanco_filter');
 if (window.blancoAjax && window.blancoAjax.nonce) {
 data.append('nonce', window.blancoAjax.nonce);
 }
@@ -948,7 +948,7 @@ return data;
                 }, 400));
 
                 searchInput.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter') e.preventDefault();
+                        if (e.key === 'Enter' && !searchInput.hasAttribute('data-filter-search')) e.preventDefault();
                 });
         }
 

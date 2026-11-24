@@ -1,1 +1,16 @@
-<div class="koch-photo-banner">{{ image(section.afbeelding,{size:'koch-banner',sizes:'100vw'})|raw }}<div class="koch-banner-copy"><h2>{{ section.titel }}</h2>{{ button(section.link,'light')|raw }}</div></div>
+{% if koch_short_cta %}
+    {% include 'sections/koch_cta.twig' %}
+{% else %}
+    {% set photo = image(section.afbeelding, {size:'koch-banner', sizes:'100vw'}) %}
+    <div class="koch-photo-banner{{ photo ? ' has-image' }}">
+        {{ photo|raw }}
+        {% if photo %}
+            <div class="koch-banner-reflection d-none d-md-block" aria-hidden="true">{{ photo|raw }}</div>
+        {% endif %}
+        <div class="koch-banner-copy">
+            {% if section.label %}<p class="koch-label">{{ section.label }}</p>{% endif %}
+            {% if section.titel %}<h2>{{ section.titel }}</h2>{% endif %}
+            {{ button(section.link, 'text')|raw }}
+        </div>
+    </div>
+{% endif %}

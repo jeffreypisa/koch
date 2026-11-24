@@ -523,7 +523,7 @@ progress {
 }
 
 :root {
-  --bs-h1-font-size:clamp(2.125rem,calc(1.8303571429rem + 1.3095238095vw),2.8125rem);
+  --bs-h1-font-size:clamp(1.75rem,calc(1.2946428571rem + 2.0238095238vw),2.8125rem);
 }
 
 :root {
@@ -540,11 +540,11 @@ h1, .h1 {
 }
 
 :root {
-  --bs-h2-font-size:clamp(1.875rem,calc(1.4732142857rem + 1.7857142857vw),2.8125rem);
+  --bs-h2-font-size:clamp(1.75rem,calc(1.7232142857rem + 0.119047619vw),1.8125rem);
 }
 
 :root {
-  --bs-h2-line-height:1.25;
+  --bs-h2-line-height:1.2;
 }
 
 h2, .h2 {
@@ -557,7 +557,7 @@ h2, .h2 {
 }
 
 :root {
-  --bs-h3-font-size:clamp(1.5rem,calc(1.3660714286rem + 0.5952380952vw),1.8125rem);
+  --bs-h3-font-size:clamp(1.5rem,calc(1.4464285714rem + 0.2380952381vw),1.625rem);
 }
 
 :root {
@@ -627,6 +627,13 @@ h6, .h6 {
 .lead {
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
   line-height: var(--bs-body-line-height);
+}
+
+.koch {
+  --koch-display-font-size: var(--bs-h1-font-size);
+  --koch-display-line-height: var(--bs-h1-line-height);
+  --koch-quote-font-size: clamp(1.25rem, calc(1rem + .92vw), 1.6875rem);
+  --koch-quote-line-height: 1.5;
 }
 
 .text-sm {

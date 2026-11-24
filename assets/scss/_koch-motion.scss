@@ -12,11 +12,9 @@
  .koch-takeover:before,.koch-takeover .koch-menu-details {transition:background-color .46s ease;}
  .koch-takeover .koch-menu-area {transition:background-color .34s ease,color .24s ease;}
  .koch .koch-area-nav a {transition:background-color .28s ease,color .28s ease;}
- .koch .btn {transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease;}
  .koch .koch-location,.koch .card,.koch .koch-area-card {transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease;}
  .koch .card>.overflow-hidden img,.koch .koch-location>.overflow-hidden img {transition:transform .6s cubic-bezier(.22,1,.36,1);}
  @media (hover:hover) and (pointer:fine) {
-  .koch .btn:hover {transform:translateY(-2px);box-shadow:0 5px 12px #0000000d;}
   .koch .koch-location:hover,.koch .card:hover,.koch .koch-area-card:hover {transform:translateY(-6px);}
   .koch .card:hover>.overflow-hidden img,.koch .koch-location:hover>.overflow-hidden img {transform:scale(1.035);}
  }

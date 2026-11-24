@@ -1,0 +1,9 @@
+<article class="koch-history-card h-100">
+    {% set photo = image(item.afbeelding,{size:'koch-history',sizes:'(min-width: 992px) 30vw,80vw'}) %}
+    {% if photo %}<div class="koch-history-photo">{{ photo|raw }}</div>{% endif %}
+    <div class="koch-history-copy">
+        <p class="koch-label">{{ item.jaar }}</p>
+        <h3>{{ item.titel }}</h3>
+        {% if item.tekst %}<div class="rich-text">{{ item.tekst|raw }}</div>{% endif %}
+    </div>
+</article>

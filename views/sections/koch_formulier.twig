@@ -1,1 +1,8 @@
-<div class="row g-0 align-items-stretch"><div class="col-lg-6 koch-form-image">{{ image(section.afbeelding,{size:'koch-map',object_fit:'cover',sizes:'(min-width: 992px) 50vw, 100vw'})|raw }}</div><div class="col-lg-6 koch-form-copy"><p class="koch-label">{{ section.label }}</p><h2>{{ section.titel }}</h2><p>{{ section.tekst }}</p>{% if form_html %}{{ form_html|raw }}{% else %}<a class="btn btn-primary" href="{{ function('home_url','/contact/') }}">Neem contact op</a>{% endif %}</div></div>
+<div class="row g-0 align-items-stretch"><div class="col-lg-6 koch-form-image">{{ image(section.afbeelding,{size:'koch-map',object_fit:'cover',sizes:'(min-width: 992px) 50vw, 100vw'})|raw }}<span class="koch-map-markers" aria-hidden="true"></span></div><div class="col-lg-6 koch-form-copy">
+    <div class="koch-form-content">
+        <p class="koch-label">{{ section.label }}</p>
+        <h2>{{ section.titel }}</h2>
+        <p>{{ section.tekst }}</p>
+        {% if form_html %}{{ form_html|raw }}{% else %}<a class="btn btn-primary" href="{{ function('home_url','/contact/') }}">Neem contact op</a>{% endif %}
+    </div>
+</div></div>

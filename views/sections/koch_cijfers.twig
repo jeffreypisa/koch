@@ -1,0 +1,4 @@
+<div class="row g-5 align-items-center koch-facts">
+<div class="col-lg-6 koch-facts-copy">{% if section.label %}<p class="koch-label">{{ section.label }}</p>{% endif %}{{ heading(section.titel)|raw }}<div class="rich-text">{{ section.tekst|raw }}</div></div>
+<dl class="col-lg-6 row g-0 mb-0 koch-facts-values">{% for item in section.items %}<div class="col-6"><dt>{{ item.label }}</dt><dd><span class="visually-hidden">{{ item.waarde }}</span><span aria-hidden="true" data-koch-count>{{ item.waarde }}</span></dd></div>{% endfor %}</dl>
+</div>

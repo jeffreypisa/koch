@@ -35,6 +35,10 @@ final class Archive {
     public static function base(string $key): string {
         if ($key==='site') return home_url('/');
         $config=self::config($key); $type=(array)$config['post_type'];
+        if(!empty($config['page_path'])){
+            $page=get_page_by_path($config['page_path']);
+            if($page&&$page->post_status==='publish'&&$page->post_password==='')return get_permalink($page);
+        }
         if ($type[0]==='post') { $page=(int)get_option('page_for_posts'); return $page ? get_permalink($page) : home_url('/'); }
         return get_post_type_archive_link($type[0]) ?: home_url('/');
     }

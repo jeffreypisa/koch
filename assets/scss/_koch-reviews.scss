@@ -1,0 +1,93 @@
+.koch {
+ $review-rule-width:1px;
+ $review-indicator-height:3px;
+
+ .section-koch_review {
+  padding-block:clamp(3rem, 8.05vw, 7.25rem);
+ }
+
+ .koch-review {
+  --review-accent: #{map-get($koch-areas, onroerend-goed)};
+  max-width:50rem;
+  margin-inline:auto;
+
+  .koch-label {color:var(--review-accent);}
+
+  h2 {
+   color:$black;
+   margin-bottom:clamp(1.5rem, 3.75vw, 3.375rem);
+  }
+
+  figcaption {
+   border-top:1px solid var(--review-accent);
+   margin-top:1.5rem;
+   padding-top:1.25rem;
+  }
+
+  .quoted::before {content:'“';}
+  .quoted::after {content:'”';}
+
+  .koch-review-quote + .koch-review-quote {margin-top:2rem;}
+
+  @include media-breakpoint-down(md) {
+   h2 {color:var(--koch-ink);margin-bottom:1.25rem;}
+   .koch-review-quotes {border-block-start:1px solid var(--review-accent);padding-block-start:1rem;}
+   blockquote {font-size:1.25rem;line-height:1.4;}
+  }
+ }
+
+ .koch-review-tabs {display:none;}
+
+ .reviews-ready {
+  display:flex;
+  flex-direction:column;
+
+  .koch-review-quotes {display:grid;}
+  .koch-review-quote {
+   grid-area:1 / 1;
+   visibility:hidden;
+
+   &.active {visibility:visible;}
+   + .koch-review-quote {margin-top:0;}
+  }
+  figcaption {@include visually-hidden;}
+
+  .koch-review-tabs {
+   display:block;
+   overflow-x:auto;
+   order:1;
+   margin-top:clamp(1.5rem, 5.1vw, 4.625rem);
+   padding-top:$review-indicator-height - $review-rule-width;
+  }
+  .koch-review-link {order:2;}
+ }
+
+ .koch-review-tablist {
+  position:relative;
+  flex-wrap:nowrap;
+  .nav-link {
+   flex:1 0 min(9rem, 46%);
+   color:inherit;
+   text-align:center;
+   line-height:1.5;
+   overflow-wrap:anywhere;
+   border-top:$review-rule-width solid var(--review-accent);
+   padding-top:clamp(1rem, 2vw, 1.875rem);
+
+   &:focus-visible {outline-offset:-4px;}
+   @include media-breakpoint-down(md) {text-align:start;padding-inline:.5rem;}
+  }
+ }
+
+ .koch-review-indicator {
+  position:absolute;
+  left:0;
+  top:$review-rule-width - $review-indicator-height;
+  height:$review-indicator-height;
+  width:var(--review-indicator-width, 0);
+  background:var(--review-accent);
+  transform:translateX(var(--review-indicator-x, 0));
+  transition:transform 360ms ease, width 360ms ease;
+  pointer-events:none;
+ }
+}

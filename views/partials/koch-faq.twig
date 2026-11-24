@@ -1,0 +1,26 @@
+<div class="koch-faq" data-koch-faq>
+{% if koch_faq is defined %}
+<form class="koch-faq-filters" method="get" action="{{ koch_faq.url }}"{% if koch_faq.ajax %} data-filter-form data-filter-action="koch_faq_filter" data-filter-url-base="{{ koch_faq.url }}"{% endif %}>
+    <div class="koch-faq-search">
+        <label class="visually-hidden" for="faq-vraag">Zoeken in veelgestelde vragen</label>
+        <input class="form-control" type="search" id="faq-vraag" name="faq_vraag" placeholder="Zoeken" value="{{ koch_faq.query }}" maxlength="200" data-filter-search data-filter-name="faq_vraag" data-filter-url-sync-input="true">
+        <button type="submit" aria-label="Zoeken"><img src="{{ koch_faq.search_icon }}" alt=""></button>
+    </div>
+    <div class="koch-faq-area">
+        <label class="visually-hidden" for="faq-rechtsgebied">Rechtsgebied</label>
+        <select class="form-select" id="faq-rechtsgebied" name="faq_rechtsgebied">
+            <option value="">Rechtsgebied</option>
+            {% for slug, title in koch_faq.areas %}<option value="{{ slug }}"{{ koch_faq.area == slug ? ' selected' : '' }}>{{ title }}</option>{% endfor %}
+        </select>
+    </div>
+</form>
+<p class="visually-hidden" role="status" data-result-count>{{ koch_faq.count }} {{ koch_faq.count == 1 ? 'vraag' : 'vragen' }} gevonden</p>
+<div class="position-relative">
+    <div data-filter-loader class="d-none" aria-hidden="true"><span class="spinner-border"></span></div>
+    <div id="filter-results">{% include 'partials/koch-faq-results.twig' with {faq:koch_faq} only %}</div>
+</div>
+{% else %}
+<div class="text-center mb-5"><p class="koch-label">FAQ</p>{{ heading(section.titel)|raw }}</div>
+{% include 'partials/koch-faq-items.twig' with {items:section.items} only %}
+{% endif %}
+</div>

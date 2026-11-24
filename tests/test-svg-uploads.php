@@ -13,6 +13,12 @@ $as_role = static function ($role) {
 };
 $valid = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M0 0h20v20H0z" fill="#000"/></svg>';
 try {
+    file_put_contents($temp,'<svg xmlns="http://www.w3.org/2000/svg" width="528.05" height="502.73" viewBox="0 0 528.05 502.73"/>');
+    $expect(BlancoSvgUploads::dimensions($temp)===['width'=>529,'height'=>503],'Fractional SVG dimensions reserve intrinsic image geometry.');
+    file_put_contents($temp,$valid);
+    $expect(BlancoSvgUploads::dimensions($temp)===['width'=>20,'height'=>20],'ViewBox-only SVG supplies responsive dimensions.');
+    file_put_contents($temp,'<html/>');
+    $expect(BlancoSvgUploads::dimensions($temp)===[],'Non-SVG geometry is rejected.');
     foreach (['administrator', 'editor', 'author'] as $role) {
         $as_role($role);
         $expect((get_allowed_mime_types()['svg'] ?? '') === 'image/svg+xml', 'SVG MIME missing for ' . $role);

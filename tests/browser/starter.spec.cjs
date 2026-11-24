@@ -8,7 +8,7 @@ for(const mode of ['mega_dropdown','normal','takeover']) {
             await toggle.click();await expect(toggle).toHaveAttribute('aria-expanded','true');
             await expect(page.locator('[data-takeover-menu]')).toHaveAttribute('aria-hidden','false');
             await expect.poll(()=>page.locator('[data-takeover-menu]').evaluate(e=>getComputedStyle(e).opacity)).toBe('1');
-            await page.locator('header.header a').first().focus();
+            await page.locator('header.header a:visible').first().focus();
             await page.keyboard.press('Shift+Tab');
             await expect(page.locator('[data-takeover-menu] a').last()).toBeFocused();
             await page.keyboard.press('Escape');await expect(toggle).toHaveAttribute('aria-expanded','false');await expect(toggle).toBeFocused();

@@ -1,3 +1,6 @@
+import { kochForms } from './scripts/kochForms.js';
+import { kochReviews } from './scripts/kochReviews.js';
+import { kochCounters } from './scripts/kochCounters.js';
 import { kochMotion } from './scripts/kochMotion.js';
 import { kochAreaTabs } from './scripts/kochAreaTabs.js';
 import { kochMenu } from './scripts/kochMenu.js';
@@ -17,6 +20,9 @@ kochMenu();
 kochAreaTabs();
 mobileMenu();
 kochMotion();
+kochForms();
+kochReviews();
+kochCounters();
 
 if(document.querySelector('[data-inpage-nav-section]'))inpageNav();
 if(document.querySelector('[data-bar-slider]'))bars();

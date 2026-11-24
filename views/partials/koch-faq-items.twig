@@ -1,0 +1,6 @@
+{% for item in items %}
+<details class="koch-faq-item" data-faq-area="{{ item.rechtsgebied|default('') }}"{% if loop.first %} open{% endif %}>
+    <summary>{{ item.titel }}</summary>
+    <div class="rich-text">{{ item.tekst|raw }}</div>
+</details>
+{% endfor %}

@@ -38,3 +38,5 @@ new Koch\Site();
 
 require_once __DIR__.'/src/KochNavigation.php';
 new Koch\Navigation();
+require_once __DIR__.'/src/KochPages.php';
+new Koch\Pages();

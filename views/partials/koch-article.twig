@@ -1,0 +1,15 @@
+<article class="koch-article">
+{% if post.thumbnail %}<div class="koch-article-hero">{{ image(post.thumbnail,{size:'koch-page-banner',eager:true,sizes:'100vw'})|raw }}</div>{% endif %}
+{% set intro = post.post_excerpt|striptags|trim %}
+<section class="section"><div class="container"><div class="koch-article-body">
+    <header>
+        <p class="koch-article-meta"><span>{{ post.meta('publicatiesoort')|default(post.type.labels.singular_name) }}</span> | <time datetime="{{ post.date('c')|e('html_attr') }}">{{ post.date('j F Y') }}</time></p>
+        <h1>{{ post.title }}</h1>
+        {% if intro %}<p class="lead">{{ intro }}</p>{% endif %}
+    </header>
+    <div class="rich-text{{ intro ? '' : ' koch-article-body-intro' }}">{{ post.content|raw }}</div>
+</div></div></section>
+{% set download=function('get_field','download',post.id) %}{% if download.url %}<div class="koch-article-download"><div class="container"><div class="koch-article-body pb-5">{{ button({url:download.url,title:'Download de whitepaper'})|raw }}</div></div></div>{% endif %}
+{% include 'sections.twig' %}
+{% if related_items %}<section class="section koch-related"><div class="container"><div class="koch-archive-inner"><p class="koch-label">Meer informatie</p><h2 class="mb-4">Lees meer</h2><div class="row g-4">{% for item in related_items %}<div class="col-md-4">{% include 'card.twig' with {koch_card_text:true} %}</div>{% endfor %}</div></div></div></section>{% endif %}
+</article>

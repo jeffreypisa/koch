@@ -1,14 +1,34 @@
 <div class="header-takeover koch-takeover" id="header-takeover-menu" data-takeover-menu data-koch-menu aria-hidden="true" inert>
 <div class="container koch-takeover-content">
 <nav class="koch-menu-primary" aria-label="{{ 'Take-over primair menu'|pll }}">
-{% for item in header_items %}{% set style=item.link_stijl|default(item.meta('link_stijl')|default('link')) %}{% if style == 'link' %}<a href="{{ item.link|wp_url }}"{% if item.object_id == koch_menu_root_id %} class="is-active" aria-current="true" data-koch-menu-reset{% endif %}>{{ item.title }}</a>{% endif %}{% endfor %}
+{% for item in header_items %}{% set style=item.link_stijl|default(item.meta('link_stijl')|default('link')) %}{% if style == 'link' %}<a href="{{ item.link|wp_url }}"{% if item.object_id == koch_menu_root_id %} class="is-active" aria-current="true" data-koch-menu-reset{% elseif koch_menu_about and item.object_id == koch_menu_about.id %} id="koch-menu-about-trigger" data-koch-menu-about aria-expanded="false" aria-controls="koch-menu-about-panel"{% endif %}>{{ item.title }}</a>{% endif %}{% endfor %}
+{% if header_dossier_url %}<a class="d-none d-md-block d-lg-none" href="{{ header_dossier_url|wp_url }}">{{ 'Mijn dossier'|pll }}</a>{% endif %}
+{% if koch_contact %}<a class="d-lg-none" href="{{ koch_contact|wp_url }}">{{ 'Contact'|pll }}</a>{% endif %}
 </nav>
-<div class="koch-menu-areas" role="group" aria-label="{{ 'Kies een rechtsgebied'|pll }}">
-{% for area in koch_menu_areas %}<button type="button" class="koch-menu-area area-{{ area.slug }}" id="koch-menu-button-{{ area.slug }}" data-koch-area="{{ area.slug }}" aria-controls="koch-menu-panel-{{ area.slug }}" aria-pressed="false"><img src="{{ function('get_template_directory_uri') }}/images/menu/{{ area.slug }}.svg" width="{{ area.icon_width }}" height="{{ area.icon_height }}" alt=""><span>{{ area.title }}</span></button>{% endfor %}
+<div class="koch-menu-areas" id="koch-menu-areas" role="group" aria-label="{{ 'Kies een rechtsgebied'|pll }}">
+<button type="button" class="koch-menu-back" data-koch-menu-back><span aria-hidden="true">←</span> <span class="d-none d-md-inline">{{ 'Hoofdmenu'|pll }}</span><span class="d-md-none">{{ 'Terug'|pll }}</span></button>
+{% for area in koch_menu_areas %}<button type="button" class="koch-menu-area area-{{ area.slug }}" id="koch-menu-button-{{ area.slug }}" data-koch-area="{{ area.slug }}" aria-controls="koch-menu-panel-{{ area.slug }}" aria-pressed="false"><span class="koch-menu-area-icon" aria-hidden="true"><img src="{{ function('get_template_directory_uri') }}/images/menu/{{ area.slug }}.svg" width="{{ area.icon_width }}" height="{{ area.icon_height }}" alt=""></span><span>{{ area.title }}</span></button>{% endfor %}
 </div>
+{% if koch_menu_about %}<nav class="koch-menu-about" id="koch-menu-about-panel" data-koch-about-panel aria-labelledby="koch-menu-about-trigger" hidden inert><ul class="list-unstyled mb-0"><li><a href="{{ koch_menu_about.url|wp_url }}" data-koch-about-image="{{ koch_menu_about.image }}"><span class="koch-link-label">{{ 'Over Koch'|pll }}</span></a></li>{% for child in koch_menu_about.children %}<li><a href="{{ child.url|wp_url }}" data-koch-about-image="{{ child.image }}"{% if child.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="koch-link-label">{{ child.title }}</span></a></li>{% endfor %}</ul><button type="button" class="koch-mobile-menu-back" data-koch-about-back><span aria-hidden="true">←</span> {{ 'Terug'|pll }}</button></nav>{% endif %}
 <div class="koch-menu-details">
-<div class="koch-menu-preview" data-koch-menu-preview>{{ image(koch_menu_preview,{size:'koch-menu-preview',eager:true,sizes:'(min-width: 992px) 30vw, 100vw'})|raw }}</div>
-{% for area in koch_menu_areas %}<nav class="koch-menu-panel area-{{ area.slug }}" id="koch-menu-panel-{{ area.slug }}" data-koch-panel="{{ area.slug }}" aria-labelledby="koch-menu-button-{{ area.slug }}" hidden inert><a class="koch-menu-overview" href="{{ area.url|wp_url }}">{{ 'Alles over'|pll }} {{ area.title|lower }} <span aria-hidden="true">→</span></a><ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"{% if child.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.title }}</a></li>{% endfor %}</ul></nav>{% endfor %}
+<div class="koch-menu-preview" data-koch-menu-preview aria-hidden="true">
+<div data-koch-preview-default>{{ image(koch_menu_preview,{size:'koch-menu-preview',eager:true,sizes:'(min-width: 992px) 35vw, 50vw'})|raw }}</div>
+{% if koch_menu_about %}
+<div data-koch-preview-current hidden></div>
+{% for id in koch_menu_about.images %}
+<template data-koch-preview-image="{{ id }}">{{ image(id,{size:'koch-menu-preview',sizes:'35vw'})|raw }}</template>
+{% endfor %}
+{% endif %}
+</div>
+{% for area in koch_menu_areas %}<nav class="koch-menu-panel area-{{ area.slug }}" id="koch-menu-panel-{{ area.slug }}" data-koch-panel="{{ area.slug }}" aria-labelledby="koch-menu-button-{{ area.slug }}" hidden inert><a class="koch-menu-overview" href="{{ area.url|wp_url }}"><span class="koch-link-label">{{ 'Alles over'|pll }} {{ area.title|lower }}</span><span aria-hidden="true">→</span></a><ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"{% if child.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="koch-link-label">{{ child.title }}</span></a></li>{% endfor %}</ul><button type="button" class="koch-mobile-menu-back" data-koch-subject-back><span aria-hidden="true">←</span> {{ 'Terug'|pll }}</button></nav>{% endfor %}
 </div>
 <div class="koch-menu-credit"><span>© {{ year }} {{ site.name }}</span>{% if website_content.footer_link.url %}<a href="{{ website_content.footer_link.url|wp_url }}">{{ website_content.footer_link.title }}</a>{% endif %}</div>
+</div>
+<div class="koch-menu-actions">
+    {% if header_dossier_url %}<a class="koch-menu-dossier" href="{{ header_dossier_url|wp_url }}"><span class="koch-link-label">{{ 'Mijn dossier'|pll }}</span></a>{% endif %}
+    {% for item in header_items %}
+        {% if item.link_stijl|default(item.meta('link_stijl')|default('link')) == 'btn-primary' %}
+            <a class="btn btn-light" href="{{ item.link|wp_url }}"{% if item.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>
+        {% endif %}
+    {% endfor %}
 </div></div>

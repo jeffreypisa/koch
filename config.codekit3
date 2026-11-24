@@ -7,7 +7,7 @@
       "uuidString" : "97760FDF-A72F-4DA7-8772-A48F929B8B08"
     }
   ],
-  "creatorBuild" : "36780",
+  "creatorBuild" : "36870",
   "files" : {
     "\/.gitattributes" : {
       "cB" : 0,
@@ -33,6 +33,270 @@
       "oAP" : "\/.gitignore",
       "oF" : 0
     },
+    "\/.playwright-cli\/console-2026-10-31T17-13-59-105Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-10-31T17-13-59-105Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-10-31T17-52-41-539Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-10-31T17-52-41-539Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-10-31T17-55-51-004Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-10-31T17-55-51-004Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-10-31T18-32-23-198Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-10-31T18-32-23-198Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-10-31T19-04-16-316Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-10-31T19-04-16-316Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-10-31T19-31-17-361Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-10-31T19-31-17-361Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-11-02T10-42-38-480Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-11-02T10-42-38-480Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-11-02T10-49-27-215Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-11-02T10-49-27-215Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-11-02T11-03-19-603Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-11-02T11-03-19-603Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-11-02T11-12-53-699Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-11-02T11-12-53-699Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-11-02T11-19-10-650Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-11-02T11-19-10-650Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-11-02T11-40-07-777Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-11-02T11-40-07-777Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/console-2026-11-02T11-52-51-362Z.log" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/console-2026-11-02T11-52-51-362Z.log",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T17-11-55-396Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T17-11-55-396Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T17-14-01-488Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T17-14-01-488Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T17-14-59-837Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T17-14-59-837Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T17-16-06-659Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T17-16-06-659Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T17-19-31-080Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T17-19-31-080Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T17-20-57-285Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T17-20-57-285Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T17-52-42-462Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T17-52-42-462Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T17-55-53-174Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T17-55-53-174Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T18-32-25-267Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T18-32-25-267Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T19-04-21-082Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T19-04-21-082Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-10-31T19-31-19-237Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-10-31T19-31-19-237Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T10-42-40-626Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T10-42-40-626Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T10-44-06-848Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T10-44-06-848Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T10-44-32-492Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T10-44-32-492Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T10-49-36-045Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T10-49-36-045Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T11-03-20-917Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T11-03-20-917Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T11-12-55-821Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T11-12-55-821Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T11-19-13-114Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T11-19-13-114Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T11-40-10-152Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T11-40-10-152Z.yml",
+      "oF" : 0
+    },
+    "\/.playwright-cli\/page-2026-11-02T11-52-52-922Z.yml" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/.playwright-cli\/page-2026-11-02T11-52-52-922Z.yml",
+      "oF" : 0
+    },
     "\/acf-json\/group_blanco_menu.json" : {
       "ft" : 524288,
       "oA" : 0,
@@ -53,6 +317,38 @@
       "ft" : 524288,
       "oA" : 0,
       "oAP" : "\/acf-json\/group_blanco_website.json",
+      "oF" : 0,
+      "oO" : 1,
+      "oS" : 1
+    },
+    "\/acf-json\/group_koch_home_hero.json" : {
+      "ft" : 524288,
+      "oA" : 0,
+      "oAP" : "\/acf-json\/group_koch_home_hero.json",
+      "oF" : 0,
+      "oO" : 1,
+      "oS" : 1
+    },
+    "\/acf-json\/group_koch_kennis.json" : {
+      "ft" : 524288,
+      "oA" : 0,
+      "oAP" : "\/acf-json\/group_koch_kennis.json",
+      "oF" : 0,
+      "oO" : 1,
+      "oS" : 1
+    },
+    "\/acf-json\/group_koch_page.json" : {
+      "ft" : 524288,
+      "oA" : 0,
+      "oAP" : "\/acf-json\/group_koch_page.json",
+      "oF" : 0,
+      "oO" : 1,
+      "oS" : 1
+    },
+    "\/acf-json\/group_koch_team.json" : {
+      "ft" : 524288,
+      "oA" : 0,
+      "oAP" : "\/acf-json\/group_koch_team.json",
       "oF" : 0,
       "oO" : 1,
       "oS" : 1
@@ -393,6 +689,105 @@
       "sC" : 3,
       "tS" : 0
     },
+    "\/assets\/js\/scripts\/kochAreaTabs.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochAreaTabs-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochCounters.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochCounters-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochForms.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochForms-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochHeroCarousel.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochHeroCarousel-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochHistory.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochHistory-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochMenu.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochMenu-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochMotion.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochMotion-min.js",
+      "oF" : 1,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochPhotoTransition.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochPhotoTransition-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochReviews.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochReviews-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
     "\/assets\/js\/scripts\/mobileMenu.js" : {
       "bF" : 0,
       "ft" : 64,
@@ -470,6 +865,126 @@
       "ma" : 0,
       "oA" : 1,
       "oAP" : "\/assets\/scss\/_image-motion.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-area-tabs.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-area-tabs.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-container-lines.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-container-lines.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-hero-carousel.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-hero-carousel.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-menu.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-menu.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-motion.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-motion.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-pages.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-pages.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-parity.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-parity.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-refinement.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-refinement.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch-reviews.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch-reviews.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/assets\/scss\/_koch.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 0,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/assets\/scss\/_koch.css",
       "oF" : 0,
       "oS" : 0,
       "pg" : 0
@@ -678,6 +1193,38 @@
       "oS" : 1,
       "pg" : 0
     },
+    "\/build\/acf-json\/group_blanco_sections.json" : {
+      "ft" : 524288,
+      "oA" : 0,
+      "oAP" : "\/build\/acf-json\/group_blanco_sections.json",
+      "oF" : 0,
+      "oO" : 1,
+      "oS" : 1
+    },
+    "\/build\/docs\/BUILD.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/docs\/BUILD.html",
+      "oF" : 0
+    },
+    "\/build\/README.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/README.html",
+      "oF" : 0
+    },
+    "\/CHANGELOG.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/CHANGELOG.html",
+      "oF" : 0
+    },
     "\/CHANGELOG.md" : {
       "cB" : 0,
       "cS" : 0,
@@ -877,6 +1424,39 @@
       "oAP" : "\/config\/theme.php",
       "oF" : 0
     },
+    "\/dist\/archive.css" : {
+      "aP" : 1,
+      "ci" : 0,
+      "co" : 0,
+      "ft" : 16,
+      "ma" : 0,
+      "oA" : 0,
+      "oAP" : "\/dist\/archive-min.css",
+      "oF" : 0,
+      "pg" : 0
+    },
+    "\/dist\/archive.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/dist\/archive-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/dist\/editor.css" : {
+      "aP" : 1,
+      "ci" : 0,
+      "co" : 0,
+      "ft" : 16,
+      "ma" : 0,
+      "oA" : 0,
+      "oAP" : "\/dist\/editor-min.css",
+      "oF" : 0,
+      "pg" : 0
+    },
     "\/dist\/forms.css" : {
       "aP" : 1,
       "ci" : 0,
@@ -899,6 +1479,17 @@
       "oF" : 0,
       "pg" : 0
     },
+    "\/dist\/gallery.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/dist\/gallery-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
     "\/dist\/main.css" : {
       "aP" : 1,
       "ci" : 0,
@@ -910,6 +1501,39 @@
       "oF" : 0,
       "pg" : 0
     },
+    "\/dist\/main.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/dist\/main-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/dist\/motion.css" : {
+      "aP" : 1,
+      "ci" : 0,
+      "co" : 0,
+      "ft" : 16,
+      "ma" : 0,
+      "oA" : 0,
+      "oAP" : "\/dist\/motion-min.css",
+      "oF" : 0,
+      "pg" : 0
+    },
+    "\/dist\/motion.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/dist\/motion-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
     "\/dist\/slider.css" : {
       "aP" : 1,
       "ci" : 0,
@@ -920,6 +1544,17 @@
       "oAP" : "\/dist\/slider-min.css",
       "oF" : 0,
       "pg" : 0
+    },
+    "\/dist\/slider.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/dist\/slider-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
     },
     "\/docs\/AFBEELDINGEN-EN-CROPS.md" : {
       "cB" : 0,
@@ -1027,6 +1662,25 @@
       "hM" : 0,
       "oA" : 0,
       "oAP" : "\/build\/docs\/BUILD.html",
+      "oF" : 0,
+      "oFM" : 0,
+      "oS" : 0,
+      "pHT" : 0,
+      "pME" : 1,
+      "rFN" : 0,
+      "uCM" : 0
+    },
+    "\/docs\/FIGMA-PAGINAS.md" : {
+      "cB" : 0,
+      "cS" : 0,
+      "eF" : 1,
+      "eL" : 1,
+      "ema" : 1,
+      "eSQ" : 1,
+      "ft" : 4096,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/docs\/FIGMA-PAGINAS.html",
       "oF" : 0,
       "oFM" : 0,
       "oS" : 0,
@@ -1373,6 +2027,46 @@
       "oAP" : "\/fonts\/lg.woff2",
       "oF" : 0
     },
+    "\/fonts\/scope-one-400.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/fonts\/scope-one-400.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/source-sans-pro-300.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/fonts\/source-sans-pro-300.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/source-sans-pro-400.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/fonts\/source-sans-pro-400.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/source-sans-pro-600.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/fonts\/source-sans-pro-600.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/source-sans-pro-700.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/fonts\/source-sans-pro-700.woff2",
+      "oF" : 0
+    },
     "\/functions.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -1380,6 +2074,136 @@
       "oA" : 1,
       "oAP" : "\/functions.php",
       "oF" : 0
+    },
+    "\/images\/figma\/1-2856-imgPhHouseThin.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/1-2856-imgPhHouseThin.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-area-subject-arrow.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-area-subject-arrow.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-banner-curve.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-banner-curve.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-faq-closed.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-faq-closed.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-faq-open.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-faq-open.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-faq-search.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-faq-search.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-faq-select.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-faq-select.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-hero-link-arrow.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-hero-link-arrow.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-history-next.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-history-next.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-history-prev.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-history-prev.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-mobile-area-chevron.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-mobile-area-chevron.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-mobile-subject-chevron.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-mobile-subject-chevron.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-quote-curve.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-quote-curve.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
     },
     "\/images\/loading.gif" : {
       "ft" : 4194304,
@@ -1390,6 +2214,136 @@
       "opt" : 0,
       "ou" : "lpckwebp-none",
       "rq" : 75
+    },
+    "\/images\/menu\/chevron.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/chevron.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/close.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/close.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/email.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/email.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/erfrecht.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/erfrecht.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/familierecht.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/familierecht.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/map-marker.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/map-marker.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/menu.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/menu.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/och.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/och.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/office.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/office.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/ondernemingsrecht.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/ondernemingsrecht.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/onroerend-goed.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/onroerend-goed.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/phone.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/phone.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/search.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/search.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
     },
     "\/index.php" : {
       "cB" : 0,
@@ -1423,10 +2377,34 @@
       "oAP" : "\/licenses\/photoswipe.txt",
       "oF" : 0
     },
+    "\/licenses\/scope-one-OFL.txt" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/licenses\/scope-one-OFL.txt",
+      "oF" : 0
+    },
+    "\/licenses\/source-sans-OFL.txt" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/licenses\/source-sans-OFL.txt",
+      "oF" : 0
+    },
     "\/node_modules" : {
       "ft" : 65536,
       "oA" : 2,
       "oAP" : "\/node_modules",
+      "oF" : 0
+    },
+    "\/ONTWERP.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/ONTWERP.html",
       "oF" : 0
     },
     "\/ONTWERP.md" : {
@@ -1447,6 +2425,12 @@
       "pME" : 1,
       "rFN" : 0,
       "uCM" : 0
+    },
+    "\/output" : {
+      "ft" : 65536,
+      "oA" : 1,
+      "oAP" : "\/output",
+      "oF" : 0
     },
     "\/package-lock.json" : {
       "ft" : 524288,
@@ -1480,6 +2464,14 @@
       "oO" : 1,
       "oS" : 1
     },
+    "\/PROJECT.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/PROJECT.html",
+      "oF" : 0
+    },
     "\/PROJECT.md" : {
       "cB" : 0,
       "cS" : 0,
@@ -1491,6 +2483,33 @@
       "hM" : 0,
       "oA" : 0,
       "oAP" : "\/PROJECT.html",
+      "oF" : 0,
+      "oFM" : 0,
+      "oS" : 0,
+      "pHT" : 0,
+      "pME" : 1,
+      "rFN" : 0,
+      "uCM" : 0
+    },
+    "\/QA-RESULTATEN.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/QA-RESULTATEN.html",
+      "oF" : 0
+    },
+    "\/QA-RESULTATEN.md" : {
+      "cB" : 0,
+      "cS" : 0,
+      "eF" : 1,
+      "eL" : 1,
+      "ema" : 1,
+      "eSQ" : 1,
+      "ft" : 4096,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/QA-RESULTATEN.html",
       "oF" : 0,
       "oFM" : 0,
       "oS" : 0,
@@ -1525,6 +2544,14 @@
       "oF" : 0,
       "oO" : 1,
       "oS" : 1
+    },
+    "\/scripts\/__pycache__\/start-site.cpython-314.pyc" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/scripts\/__pycache__\/start-site.cpython-314.pyc",
+      "oF" : 0
     },
     "\/scripts\/audit-site.cjs" : {
       "cB" : 0,
@@ -1662,6 +2689,30 @@
       "oAP" : "\/src\/Integrations.php",
       "oF" : 0
     },
+    "\/src\/Koch.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/src\/Koch.php",
+      "oF" : 0
+    },
+    "\/src\/KochNavigation.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/src\/KochNavigation.php",
+      "oF" : 0
+    },
+    "\/src\/KochPages.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/src\/KochPages.php",
+      "oF" : 0
+    },
     "\/src\/Modules.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -1783,6 +2834,86 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/tests\/browser\/fixtures\/manage.php",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-area-tabs.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-area-tabs.spec.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-card-hover.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-card-hover.spec.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-counters.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-counters.spec.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-hero-carousel.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-hero-carousel.spec.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-interaction-baseline.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-interaction-baseline.spec.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-menu-helpers.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-menu-helpers.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-menu.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-menu.spec.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-motion.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-motion.spec.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-pages.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-pages.spec.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/koch-refinement.spec.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/koch-refinement.spec.cjs",
       "oF" : 0
     },
     "\/tests\/browser\/paths.cjs" : {
@@ -2095,6 +3226,14 @@
       "oAP" : "\/views\/header.twig",
       "oF" : 0
     },
+    "\/views\/koch-history-card.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/koch-history-card.twig",
+      "oF" : 0
+    },
     "\/views\/page.twig" : {
       "cB" : 0,
       "ft" : 8192,
@@ -2133,6 +3272,110 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/views\/partials\/contact-details.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-archive-card.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-archive-card.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-archive.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-archive.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-arrow-label.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-arrow-label.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-article.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-article.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-faq-items.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-faq-items.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-faq-results.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-faq-results.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-faq.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-faq.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-graph.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-graph.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-hero-images.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-hero-images.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-hero.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-hero.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-inline-menu.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-inline-menu.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-search.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-search.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-takeover.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-takeover.twig",
       "oF" : 0
     },
     "\/views\/partials\/menu-dropdown.twig" : {
@@ -2245,6 +3488,118 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/views\/sections\/kaarten.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_banner.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_banner.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_cijfers.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_cijfers.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_cta.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_cta.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_formulier.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_formulier.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_geschiedenis.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_geschiedenis.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_grafiek_ring.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_grafiek_ring.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_grafiek_staaf.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_grafiek_staaf.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_locaties.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_locaties.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_portret.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_portret.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_quote.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_quote.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_rechtsgebieden.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_rechtsgebieden.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_review.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_review.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_tekst_foto.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_tekst_foto.twig",
+      "oF" : 0
+    },
+    "\/views\/sections\/koch_uitgelicht.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/sections\/koch_uitgelicht.twig",
       "oF" : 0
     },
     "\/views\/sections\/tekst_beeld.twig" : {
@@ -3293,7 +4648,7 @@
       }
     },
     "esLintSourceType" : 0,
-    "externalServerAddress" : "http:\/\/localhost:8893\/",
+    "externalServerAddress" : "https:\/\/koch.tst:8890\/",
     "gitIgnoreBuildFolder" : 1,
     "hideConfigFile" : 0,
     "jsCheckerReservedNamesString" : "",
@@ -3519,7 +4874,9 @@
       "autoOutputPathReplace1" : "",
       "autoOutputPathReplace2" : "",
       "autoOutputPathStyle" : 0,
-      "pluginMask" : 52780316221407
+      "pluginMask" : 52780316221407,
+      "prettyPrinted" : 0,
+      "useMultipass" : 0
     },
     "languageDefaultsTS" : {
       "autoOutputAction" : 0,
@@ -3542,6 +4899,16 @@
     "languageDefaultsUserDefined" : [
 
     ],
+    "languageDefaultsWEBP" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.webp",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "optimizationPresetUUID" : "lpckwebp-default",
+      "rgbQuality" : 75
+    },
     "npmAbbreviatedPath" : "",
     "npmCreatePackageLock" : 1,
     "npmInstallOptionalDependencies" : 0,

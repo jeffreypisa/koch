@@ -45,7 +45,7 @@ final class BlancoImageCrops {
         $file=get_attached_file($id);
         if (!$ratio||!is_array($meta)||empty($meta['width'])||empty($meta['height'])||!$file||!is_file($file)||get_post_mime_type($id)==='image/svg+xml') return [];
         $crops=get_post_meta($id,self::META,true)?:[];
-        $choice=$crops['ratios'][$key]??$crops['focus']??[];
+        $choice=$crops['ratios'][$key]??$crops['focus']??apply_filters('blanco_default_image_crop',[],$id,$key);
         $hash=substr(hash('sha256',wp_json_encode([$ratio['w'],$ratio['h'],$choice,$meta['width'],$meta['height'],filemtime($file)])),0,12);
         $prefix='blanco-'.$key.'-'.$hash.'-';
         $existing=[];

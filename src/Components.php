@@ -24,8 +24,8 @@ final class Components {
         $link['url'] = esc_url_raw($link['url']);
         if (!$link['url']) return '';
         if (is_string($options)) $options = ['style' => $options];
-        $style = in_array($options['style'] ?? '', ['primary','outline-primary','dark','outline-dark','light','outline-light','secondary','outline-secondary'], true) ? $options['style'] : 'primary';
-        return Timber::compile('button.twig', ['link' => $link, 'style' => $style]);
+        $style = in_array($options['style'] ?? '', ['text','primary','outline-primary','dark','outline-dark','light','outline-light','secondary','outline-secondary'], true) ? $options['style'] : 'primary';
+        return Timber::compile('button.twig', ['link' => $link, 'style' => $style, 'stretched' => !empty($options['stretched'])]);
     }
     public static function image($image, array $options = []): string {
         $id = is_array($image) ? ($image['ID'] ?? $image['id'] ?? 0) : (is_object($image) ? ($image->ID ?? 0) : $image);
@@ -51,8 +51,19 @@ final class Components {
             $ratio=(\BlancoImageRatios::definitions()[$options['ratio']??'natural']??null);
             if($ratio)$attrs['style']='aspect-ratio:'.$ratio['w'].'/'.$ratio['h'].';object-fit:contain;';
         }
+        if(get_post_mime_type((int)$id)==='image/svg+xml')$attrs=array_merge($attrs,\BlancoSvgUploads::dimensions(get_attached_file((int)$id)));
         $html=wp_get_attachment_image((int)$id, $options['size'] ?? 'blanco-card', false, $attrs) ?: '';
         if(!$html)return '';
+        // A real art-directed mobile crop uses the same focus/crop chain as the fallback image.
+        $mobile_size=(string)($options['mobile_size']??'');
+        $mobile_ratio=Theme::config()['image_size_ratios'][$mobile_size]??null;
+        if($mobile_ratio){
+            $mobile=Theme::config()['modules']['image_crops'] ? \BlancoImageCrops::presentation((int)$id,$mobile_ratio,'full') : null;
+            $fallback=wp_get_attachment_image_src((int)$id,$mobile_size);
+            $srcset=$mobile['srcset']??wp_get_attachment_image_srcset((int)$id,$mobile_size);
+            $url=$mobile['url']??($fallback[0]??'');
+            if($url)$html='<picture><source media="(max-width: 767.98px)" srcset="'.esc_attr($srcset?:$url).'" sizes="100vw" width="'.(int)($mobile['width']??$fallback[1]??0).'" height="'.(int)($mobile['height']??$fallback[2]??0).'">'.$html.'</picture>';
+        }
         if(!empty($options['popup'])){
             $title=trim((string)get_post_meta((int)$id,'_wp_attachment_image_alt',true)) ?: get_the_title((int)$id);
             $full=wp_get_attachment_image_src((int)$id,'full');

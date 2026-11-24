@@ -7,6 +7,26 @@ class BlancoSvgUploads {
         add_filter('wp_handle_upload_prefilter', [$this, 'prepare_upload']);
         add_filter('wp_handle_sideload_prefilter', [$this, 'prepare_upload']);
         add_filter('wp_check_filetype_and_ext', [$this, 'file_type'], 10, 5);
+        add_filter('wp_generate_attachment_metadata',static function($metadata,$id){
+            if(get_post_mime_type($id)!=='image/svg+xml')return $metadata;
+            return array_merge(is_array($metadata)?$metadata:[],self::dimensions(get_attached_file($id)));
+        },10,2);
+    }
+
+    /** Read intrinsic SVG geometry without expanding entities or external resources. */
+    public static function dimensions(string $path): array {
+        if(!$path||!is_file($path))return [];
+        $previous=libxml_use_internal_errors(true);
+        try{
+            $doc=new DOMDocument();
+            if(!$doc->load($path,LIBXML_NONET))return [];
+            $root=$doc->documentElement;
+            if(!$root||$root->localName!=='svg'||$root->namespaceURI!=='http://www.w3.org/2000/svg')return [];
+            $number=static fn($v)=>preg_match('/^([0-9]+(?:\.[0-9]+)?)(?:px)?$/D',trim($v),$m)?(float)$m[1]:0;
+            $width=$number($root->getAttribute('width'));$height=$number($root->getAttribute('height'));
+            if(!$width||!$height){$box=preg_split('/[\s,]+/',trim($root->getAttribute('viewBox')));if(count($box)===4&&is_numeric($box[2])&&is_numeric($box[3])){ $width=(float)$box[2];$height=(float)$box[3]; }}
+            return $width>0&&$height>0?['width'=>(int)ceil($width),'height'=>(int)ceil($height)]:[];
+        }finally{libxml_clear_errors();libxml_use_internal_errors($previous);}
     }
 
     private static function allowed(): bool {

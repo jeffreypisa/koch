@@ -1,10 +1,12 @@
 {% if hero_design.hidden %}<h1 class="visually-hidden">{{ post.title }}</h1>{% else %}{% if koch_home %}
 <section class="koch-home-hero" aria-labelledby="page-title">
-<div class="container"><div class="row g-0 align-items-stretch"><div class="col-lg-6 koch-hero-copy"><p class="koch-label">{{ koch_hero.label }}</p><h1 id="page-title">{{ post.title }}</h1><p class="lead">{{ koch_hero.intro }}</p><div class="d-flex flex-wrap align-items-center gap-4 koch-hero-actions">{{ button(koch_hero.link)|raw }}<a class="koch-text-link" href="{{ koch_about }}">Leer ons kennen <span aria-hidden="true">→</span></a></div></div><div class="col-lg-6 koch-hero-image">{{ image(koch_hero.image,{size:'koch-hero',eager:true,sizes:'(min-width: 992px) 50vw, 100vw'})|raw }}</div></div></div>
+<div class="container"><div class="row g-0 align-items-stretch"><div class="col-md-6 koch-hero-copy"><p class="koch-label">{{ koch_hero.label }}</p><h1 id="page-title"><span class="d-lg-none">{{ koch_hero.label }}<br></span>{{ post.title }}</h1><p class="lead">{{ koch_hero.intro }}</p><div class="d-flex flex-wrap align-items-center gap-4 koch-hero-actions"><div class="d-none d-lg-block">{{ button(koch_hero.link)|raw }}</div><div class="d-lg-none">{{ button(koch_hero.link,'text')|raw }}</div><a class="koch-text-link d-none d-lg-inline-flex" href="{{ koch_about }}">{% include 'partials/koch-arrow-label.twig' with {label:'Leer ons kennen'} only %}</a></div></div><div class="col-md-6 order-first order-md-last koch-hero-image" aria-hidden="true">
+{% include 'partials/koch-hero-images.twig' %}
+</div></div></div>
 </section>
 {% else %}
 <section class="koch-page-hero{{ koch_hero.image ? ' has-image' : '' }}" aria-labelledby="page-title">
-{% if koch_hero.image %}<div class="koch-page-hero-image">{{ image(koch_hero.image,{size:'koch-banner',eager:true,sizes:'100vw'})|raw }}</div>{% endif %}
-<div class="container"><div class="koch-page-hero-copy"><p class="koch-label">{{ koch_hero.label|default('Koch notarissen') }}</p><h1 id="page-title">{{ post.title }}</h1>{% if koch_hero.intro %}<p class="lead">{{ koch_hero.intro }}</p>{% endif %}{{ button(koch_hero.link)|raw }}</div></div></section>
+{% if koch_hero.image %}<div class="koch-page-hero-image">{{ image(koch_hero.image,{size:'koch-page-banner',eager:true,sizes:'100vw'})|raw }}</div>{% endif %}
+<div class="container"><div class="koch-page-hero-copy"><p class="koch-label">{{ koch_hero.label|default('Koch notarissen') }}</p><h1 id="page-title">{{ koch_hero.title|default(post.title) }}</h1>{% if koch_hero.intro %}<p class="lead">{{ koch_hero.intro }}</p>{% endif %}{{ button(koch_hero.link)|raw }}</div></div></section>
 {% endif %}
 {% endif %}

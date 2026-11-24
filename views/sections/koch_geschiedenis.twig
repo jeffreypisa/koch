@@ -1,0 +1,5 @@
+<div class="koch-history" data-koch-history>
+<div class="text-center section-intro mb-5"><p class="koch-label">{{ section.label }}</p>{{ heading(section.titel)|raw }}</div>
+{{ swiper(section.items,{slidesPerView:1,slidesPerGroup:1,centeredSlides:true,initialSlide:section.items|length > 2 ? 2 : 0,spaceBetween:24,arrows:'desktop',dots:false,breakpoints:{768:{slidesPerView:2.2,slidesPerGroup:1},1200:{slidesPerView:3,slidesPerGroup:1}}},'koch-history-card.twig')|raw }}
+<div class="koch-history-timeline" aria-label="Kies een moment uit de geschiedenis" hidden>{% for item in section.items %}<button type="button" data-history-index="{{ loop.index0 }}" aria-label="{{ item.jaar }}: {{ item.titel }}">{{ item.jaar }}<span aria-hidden="true"></span></button>{% endfor %}</div>
+</div>

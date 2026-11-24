@@ -1,0 +1,196 @@
+// Draw on the strip so its padding, full-bleed media and content share one edge.
+@mixin koch-container-lines {
+ position: relative;
+
+ &::after {
+  content: '';
+  position: absolute;
+  inset-block: var(--koch-lines-top, 0) var(--koch-lines-bottom, 0);
+  inset-inline: max(var(--koch-line-edge, 0px), calc((100% - var(--koch-container-width)) / 2));
+  border-inline: 1px solid var(--koch-ink);
+  border-inline-start-color: var(--koch-line-start, var(--koch-ink));
+  border-inline-end-color: var(--koch-line-end, var(--koch-ink));
+  pointer-events: none;
+  z-index: 2;
+ }
+}
+
+.koch :is(.koch-page-hero, .section-collectie, .koch-archive) {
+ border-block-end:1px solid var(--koch-ink);
+}
+
+.koch.koch-contact-page .section-koch_formulier:has(+ .section-koch_locaties) {
+ border-block-end:1px solid var(--koch-ink);
+}
+
+@each $breakpoint, $width in $container-max-widths {
+ @if breakpoint-min($breakpoint) >= breakpoint-min(md) {
+  @include media-breakpoint-up($breakpoint) {
+   .koch { --koch-container-width: #{$width}; }
+  }
+ }
+}
+
+@include media-breakpoint-up(md) {
+ .koch {
+  --koch-content-padding:#{$koch-section-inline-padding};
+  --koch-content-inset: max(var(--koch-content-padding),calc((100vw - var(--koch-container-width)) / 2 + var(--koch-content-padding)));
+
+  .koch-banner-copy {padding-inline:var(--koch-content-inset);}
+  .koch-photo-banner.has-image .koch-banner-copy {padding-inline-start:max(2.5rem,var(--koch-content-inset));}
+  .koch-cta-copy {padding-inline-end:var(--koch-content-inset);}
+  .koch-form-copy {padding-inline-end:var(--koch-content-inset);}
+  .koch-cta-copy h2 {overflow-wrap:anywhere;}
+  .header .main-nav > .container-fluid {
+   // The K stem is 57.2px into the 167px logo. Match the center of the 1px rule.
+   --koch-header-inner-width: min(100%, #{$koch-header-width});
+   --koch-header-outer-margin: calc((100% - var(--koch-header-inner-width)) / 2);
+   padding-inline-start: calc(max(12px - var(--koch-header-outer-margin), (var(--koch-header-inner-width) - var(--koch-container-width)) / 2 - 56.7px) - var(--koch-header-column-offset, 0px));
+  }
+
+  :is(.section:not(.section-koch_uitgelicht), .koch-home-hero, .koch-area-nav,
+      .koch-area-feature, .koch-search-hero, .koch-article-download,
+      .koch-page-hero:has(+ .koch-archive)) {
+   @include koch-container-lines;
+  }
+
+  .koch-home-hero { --koch-line-end: transparent; }
+  .koch-area-feature { --koch-line-start: rgb(255 255 255 / 80%); }
+
+  .koch-search-hero {
+   --koch-line-start: #{$white};
+   --koch-line-end: #{$white};
+  }
+
+  .section-koch_formulier { --koch-line-start: transparent; }
+  .section-koch_locaties + .section-koch_formulier {
+   border-block-start:1px solid var(--koch-ink);
+  }
+
+  // Continue through the ring chart's one-pixel horizontal divider.
+  .section-koch_grafiek_ring { --koch-lines-top: -1px; }
+
+  // The timeline sits in front of the lines at the bottom of the history strip.
+  .koch-history {
+   position: relative;
+   z-index: 3;
+  }
+ }
+
+ .koch .koch-page-hero.has-image:where(:not(:has(+ .koch-archive))),
+ .koch:is(.koch-area-page,.koch-topic-page) .koch-page-hero {
+  @include koch-container-lines;
+  --koch-line-end: transparent;
+ }
+
+ .koch.koch-about-page {
+  .koch-page-hero {
+   --koch-lines-top: max(0px, calc(100% - 7.25rem));
+   --koch-line-end: #5a5b62;
+  }
+  .section-koch_portret:has(+ .section-koch_locaties) {
+   border-block-end:1px solid var(--koch-ink);
+  }
+ }
+
+ .koch.koch-faq-page .koch-page-hero::after {content:none;}
+ .koch.koch-contact-page .section-koch_formulier { --koch-line-start: var(--koch-ink); }
+
+ .koch.koch-area-page {
+  .section-tekst_beeld:has(+ :is(.section-tekst_beeld,.section-koch_cta,.section-koch_portret)),
+  .section-accordion:has(+ .section-koch_formulier) {
+   border-block-end:1px solid var(--koch-ink);
+  }
+ }
+
+ .koch:is(.koch-about-page, .koch-contact-page) .section-koch_locaties {
+  --koch-lines-bottom: calc(100% - var(--koch-location-split));
+ }
+
+ .koch.koch-topic-page {
+  .section-koch_quote:has(.koch-quote-row)::before,
+  .section-koch_formulier::before {
+   content:'';
+   position:absolute;
+   inset:0;
+   pointer-events:none;
+   z-index:2;
+  }
+  .section-koch_grafiek_ring {border-block-start-color:var(--koch-ink);}
+  .section-koch_quote:has(.koch-quote-row)::before {border-block:1px solid #5a5b62;}
+  .section-koch_quote .koch-quote-shape::after {content:none;}
+  .section-koch_formulier::before {border-block-start:1px solid #5e6264;}
+ }
+}
+
+@include media-breakpoint-between(md, lg) {
+ .koch {--koch-content-padding:2.5rem;}
+ .koch .main-nav { --koch-header-column-offset: 4px; }
+ .koch .section-koch_formulier {--koch-line-start:var(--koch-ink);}
+ .koch .koch-form-copy {padding-inline:var(--koch-content-inset);}
+
+ .koch.home {
+  --koch-container-width: #{$koch-home-tablet-width};
+
+  .koch-area-nav,
+  .section:not(:where(.section-koch_banner, .section-koch_cta, .section-koch_formulier,
+                      .section-koch_tekst_foto, .section-koch_uitgelicht)) > .container {
+   max-width: var(--koch-container-width);
+  }
+
+  .koch-area-feature {
+   --koch-line-start: #{$white};
+   --koch-line-end: #{$white};
+  }
+ }
+}
+
+@include media-breakpoint-up(lg) {
+ .koch {
+  .koch-error {
+   @include koch-container-lines;
+   --koch-line-start: #{$white};
+  }
+
+  // The inner lines run from the top of the location strip to the grey surface.
+  .section-koch_locaties::before {
+   $gutter: map-get($spacers, 4);
+   $grid: min(#{$koch-location-grid-width}, calc(var(--koch-container-width) - 2 * #{$koch-section-inline-padding}));
+   content: '';
+   position: absolute;
+   inset-block: 0 calc(100% - var(--koch-location-split));
+   inset-inline: calc((100% - #{$grid} + #{$gutter}) / 2);
+   border-inline: 1px solid var(--koch-ink);
+   pointer-events: none;
+   z-index: 2;
+  }
+
+  &.area-onroerend-goed .section-koch_cta { --koch-line-end: #{$white}; }
+ }
+ .koch:is(.koch-area-page,.koch-about-page) .koch-portrait:has(> img)::before {
+  content:'';
+  position:absolute;
+  inset-block:0;
+  inset-inline-start:calc(-.455 * var(--koch-container-width));
+  inset-inline-end:min(0px, calc((var(--koch-container-width) - 100vw) / 2));
+  border-block:1px solid var(--koch-ink);
+  pointer-events:none;
+  z-index:1;
+ }
+ .koch.koch-topic-page {
+  .koch-portrait:has(> img)::before {
+   content:'';
+   position:absolute;
+   inset-block:0;
+   inset-inline-start:calc(-.5 * var(--koch-container-width));
+   inset-inline-end:min(0px, calc((var(--koch-container-width) - 100vw) / 2));
+   border-block:1px solid var(--koch-ink);
+   pointer-events:none;
+   z-index:1;
+  }
+  .section-koch_formulier::before {
+   background:linear-gradient(var(--koch-ink),var(--koch-ink))
+    no-repeat left max(0px, calc((100% - var(--koch-container-width)) / 2)) top / 1px 5.75rem;
+  }
+ }
+}

@@ -32,3 +32,7 @@ Fluent Forms is ingericht met één eigen aanvraagformulier; de plugin heeft daa
 ACF Pro 6.8.1, Websitebeheer 1.1.2 en Fluent Forms 6.2.16. Eigen ACF-/Font Awesome-gebruiksrechten blijven een productiecontrole. Fontlicenties staan bij licenses/. Gegenereerde rapporten en schermopnames staan uitsluitend onder output/ en horen niet op productie.
 
 De uitgevoerde controles en resterende grenzen staan in QA-RESULTATEN.md. Basis: 75 geslaagd. Browser: 23 geslaagd / 1 niet van toepassing. Technische scan: 37 URL’s, 0 fouten, 0 aandachtspunten.
+
+## Pagina-uitwerking 1.17.0 — 2 november 2026
+
+De ontbrekende Figma-stroken en opgeslagen paginaopbouwen zijn na expliciete gebruikersbevestiging aangevuld; zie docs/FIGMA-PAGINAS.md. Over ons en Contact gebruiken nu de originele Figma-foto’s. Cijfers, geschiedenis/tijdlijn, grote tekst/foto en SVG-grafieken zijn bewerkbare ACF-stroken. Kennis, team, FAQ, zoeken en 404 hebben hun ontworpen presentatie en bediening. De vacature blijft op verzoek buiten scope. Definitieve voorbeeldteksten, historische gegevens, grafiekduiding en aanvullende echte teamgegevens blijven redactioneel werk.

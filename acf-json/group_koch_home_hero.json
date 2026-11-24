@@ -1,0 +1,22 @@
+{
+    "key": "group_koch_home_hero",
+    "title": "Hero op de homepage",
+    "fields": [
+        {
+            "key": "field_koch_home_hero_fotos",
+            "label": "Heroafbeeldingen",
+            "name": "koch_hero_fotos",
+            "type": "gallery",
+            "instructions": "Sleep de foto's in de gewenste volgorde.",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif"
+        }
+    ],
+    "location": [[{"param": "page_type", "operator": "==", "value": "front_page"}]],
+    "position": "normal",
+    "menu_order": -9,
+    "active": true,
+    "show_in_rest": 0
+}

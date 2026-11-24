@@ -30,9 +30,19 @@
 			: takeover_button_class_on_light_header)) %}
 {% set mobile_items = mobile_menu and mobile_menu.items|length > 0 ? mobile_menu.items : header_items %}
 
-<header class="header {{ is_takeover_menu ? 'header-takeover-mode' : '' }}" role="banner" data-scroll-mode="{{ header_scroll_mode }}" data-menu-breakpoint="{{ menu_breakpoint }}" data-menu-variant="{{ menu_mode }}" data-menu-interaction="{{ mega_dropdown_interaction|default('hover') }}" data-header-contrast="{{ transparent_header_contrast }}">
+<header class="header {{ is_takeover_menu ? 'header-takeover-mode' : '' }}" role="banner" data-scroll-mode="{{ header_scroll_mode }}"{{ koch_takeover ? ' data-mobile-reveal="header"' : '' }} data-menu-breakpoint="{{ menu_breakpoint }}" data-menu-variant="{{ menu_mode }}" data-menu-interaction="{{ mega_dropdown_interaction|default('hover') }}" data-header-contrast="{{ transparent_header_contrast }}">
 	{% include 'partials/noticebar.twig' %}
-<div class="koch-topbar topbar"><div class="container d-flex justify-content-end gap-4"><a href="{{ koch_contact }}">Contact</a><a href="{{ site.url }}/?s=" aria-label="Zoeken op de website">Zoeken <span aria-hidden="true">⌕</span></a></div></div>
+<div class="koch-topbar topbar">
+	<div class="container-fluid container-{{ menu_breakpoint }}">
+		<div class="row w-100 g-2">
+			<div class="col d-flex align-items-center justify-content-end koch-topbar-links">
+				{% if header_dossier_url %}<a href="{{ header_dossier_url|wp_url }}">{{ 'Mijn dossier'|pll }}</a>{% endif %}
+				<a href="{{ koch_contact }}">Contact</a>
+				<a class="koch-topbar-search" href="{{ site.url }}/?s=" aria-label="Zoeken op de website"><img src="{{ function('get_template_directory_uri') }}/images/menu/search.svg" width="12" height="12" alt=""></a>
+			</div>
+		</div>
+	</div>
+</div>
 	{% if header_topbar and not (modules.bars and website_content.meldingen) %}<div class="topbar py-2"><div class="container">{{ header_topbar }}</div></div>{% endif %}
 
 	<div class="main-nav d-flex align-items-center">
@@ -69,6 +79,8 @@
 							{% if koch_takeover %}{% include 'partials/koch-inline-menu.twig' %}{% else %}{{ takeover.inline(header_items, use_contrast_header_buttons) }}{% endif %}
 						</nav>
 
+						{% if koch_takeover %}{% for item in header_items %}{% if item.link_stijl|default(item.meta('link_stijl')|default('link')) == 'btn-primary' %}<a class="btn btn-primary btn-sm d-none d-md-inline-flex d-lg-none" href="{{ item.link|wp_url }}"{% if item.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>{% endif %}{% endfor %}{% endif %}
+						<a class="koch-header-search d-lg-none" href="{{ site.url }}/?s=" aria-label="Zoeken op de website"><img src="{{ function('get_template_directory_uri') }}/images/menu/search.svg" width="15" height="15" alt=""></a>
 						<button class="btn btn-sm {{ takeover_button_class }} header-takeover-toggle{{ koch_takeover ? ' koch-menu-toggle' : '' }}" type="button" data-takeover-toggle data-takeover-button-variant="{{ takeover_button_variant }}" data-takeover-button-class-light="{{ takeover_button_class_on_light_header }}" data-takeover-button-class-dark="{{ takeover_button_class_on_dark_header }}" data-takeover-button-active-class-light="{{ takeover_button_active_class_on_light_header }}" data-takeover-button-active-class-dark="{{ takeover_button_active_class_on_dark_header }}" data-label-open="{{ 'Menu'|pll|e('html_attr') }}" data-label-close="{{ 'Sluiten'|pll|e('html_attr') }}" aria-expanded="false" aria-controls="header-takeover-menu">
 							{{ 'Menu'|pll }}
 						</button>

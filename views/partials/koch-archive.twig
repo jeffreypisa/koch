@@ -1,0 +1,16 @@
+{% set koch_hero=koch_archive_hero|default({title:archive_title}) %}
+{% include 'partials/koch-hero.twig' with {post:{title:koch_hero.title},koch_home:false} %}
+<section class="section koch-archive" data-koch-archive="{{ archive_key }}"><div class="container"><div class="koch-archive-inner">
+<form method="get" action="{{ archive_base }}"{% if ajax_enabled %} data-filter-form{% endif %} data-post-type="{{ archive_key }}" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="{{ load_mode }}">
+<input type="hidden" name="archive_key" value="{{ archive_key }}"><input type="hidden" name="configured_archive" value="1">
+{% if archive_key == 'koch_kennis' %}
+<fieldset class="koch-category-filter" data-filter-name="rechtsgebied" data-filter-url-sync-enabled="true" data-filter-url-sync-mode="query" data-filter-url-base="{{ archive_base }}"><legend>Filter door een categorie te selecteren</legend><div class="d-flex flex-wrap justify-content-end gap-4">
+{% for value in ['onroerend-goed','familierecht','erfrecht','ondernemingsrecht'] %}{% if value in filters.rechtsgebied.options %}<label><input type="radio" name="rechtsgebied" value="{{ value }}"{{ filters.rechtsgebied.value == value ? ' checked' : '' }}>{{ function('get_term_by','slug',value,'rechtsgebied').name }}</label>{% endif %}{% endfor %}
+<label><input type="radio" name="rechtsgebied" value=""{{ not filters.rechtsgebied.value ? ' checked' : '' }}>Alle categorieën</label></div></fieldset>
+{% else %}<div class="koch-select-filters d-flex flex-wrap justify-content-end gap-4">{% for key,definition in filters %}{{ filter(definition,{values_resolved:true,show_field_label:false,placeholder:definition.label,show_option_counts:false}) }}{% endfor %}</div>{% endif %}
+<noscript><button class="btn btn-primary" type="submit">Toon resultaten</button></noscript>
+</form>
+<p class="visually-hidden" role="status" aria-live="polite" data-result-count>{{ total }} resultaten gevonden</p><div class="position-relative"><div data-filter-loader class="d-none" aria-hidden="true"><span class="spinner-border"></span></div><div id="filter-results">{% include 'partials/archive-results.twig' %}</div></div>
+<div class="text-center mt-5"><button type="button" class="btn btn-primary{{ next_link ? '' : ' d-none' }}" data-load-more>Laad meer</button><noscript>{% if next_link %}<a href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</noscript></div>
+</div></div></section>
+{% include 'sections.twig' with {sections:koch_archive_bottom|default([])} %}

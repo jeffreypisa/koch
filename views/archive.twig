@@ -1,5 +1,5 @@
 {% extends 'base.twig' %}
-{% block content %}<section class="section" {{ section_attributes(section_design('archive'))|raw }}><div class="container"><h1>{{ archive_title }}</h1>{% for intro in website_content.archiefteksten %}{% if intro.berichttype == archive_key %}{{ text(intro.tekst,{class:'rich-text'})|raw }}{% endif %}{% endfor %}
+{% block content %}{% if archive_key in ['koch_kennis','koch_team'] %}{% include 'partials/koch-archive.twig' %}{% elseif archive_key == 'site' %}{% include 'partials/koch-search.twig' %}{% else %}<section class="section" {{ section_attributes(section_design('archive'))|raw }}><div class="container"><h1>{{ archive_title }}</h1>{% for intro in website_content.archiefteksten %}{% if intro.berichttype == archive_key %}{{ text(intro.tekst,{class:'rich-text'})|raw }}{% endif %}{% endfor %}
 <form method="get" action="{{ archive_base }}" {% if ajax_enabled %}data-filter-form{% endif %} data-post-type="{{ archive_key }}" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="{{ load_mode }}" class="my-4">
 <input type="hidden" name="archive_key" value="{{ archive_key }}"><input type="hidden" name="configured_archive" value="1">
 <div class="filter-controls"><div class="row g-4">
@@ -19,4 +19,4 @@
 <noscript>{% if next_link %}<a class="btn btn-primary" href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</noscript>
 {% else %}<button type="button" class="btn btn-primary{{ next_link ? '' : ' d-none' }}" data-load-more>Laad meer</button><noscript>{% if next_link %}<a class="btn btn-primary" href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</noscript>{% endif %}
 </div>{% endif %}
-</div></section>{% endblock %}
+</div></section>{% endif %}{% endblock %}

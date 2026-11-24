@@ -49,10 +49,20 @@ final class Sections {
     public static function meaningful(string $html): bool {
         return trim(html_entity_decode(wp_strip_all_tags($html),ENT_QUOTES|ENT_HTML5,'UTF-8')," \t\n\r\0\x0B\xc2\xa0")!=='' || preg_match('/<(?:img|iframe|video|audio|table)\b/i',$html)===1;
     }
+    public static function visible_items(array $row): array {
+        return array_values(array_filter((array)($row['items'] ?? []), static fn($item) =>
+            is_array($item) && self::meaningful(
+                Components::image($item['afbeelding'] ?? null).
+                Components::button($item['link'] ?? null).
+                (string)($item['titel'] ?? '').
+                (string)($item['tekst'] ?? '')
+            )
+        ));
+    }
     public static function prepare($rows): array {
         if(!is_array($rows))return [];
         $out=[];$website=WebsiteContent::data();
-        foreach($rows as $row){
+        foreach($rows as $index=>$row){
             if(!is_array($row))continue;
             $type=$row['acf_fc_layout']??'';
             if(!is_string($type)||!preg_match('/^[a-z0-9_]+$/D',$type)||!is_file(get_template_directory().'/views/sections/'.$type.'.twig'))continue;
@@ -63,7 +73,7 @@ final class Sections {
                 if(!$row['items']&&($row['leeg']??'hide')!=='message')continue;
             }
             if(in_array($type,['kaarten','accordion'],true)){
-                $row['items']=array_values(array_filter((array)($row['items']??[]),static fn($item)=>is_array($item)&&self::meaningful(Components::image($item['afbeelding']??null).Components::button($item['link']??null).(string)($item['titel']??'').(string)($item['tekst']??''))));
+                $row['items']=self::visible_items($row);
                 if(!$row['items'])continue;
             }
             if($type==='galerij'){
@@ -72,7 +82,7 @@ final class Sections {
             }
             if($type==='video'&&(!Theme::config()['modules']['video']||!Modules::embed_url((string)($row['url']??''))))continue;
             $context=['section'=>$row,'website_content'=>$website,'modules'=>Theme::config()['modules'],'card_surface'=>$design['card_surface']];
-            $html=Timber::compile('sections/'.$type.'.twig',apply_filters('blanco_section_context',$context,$row));
+            $html=Timber::compile('sections/'.$type.'.twig',apply_filters('blanco_section_context',$context,$row,$index));
             if(!self::meaningful($html))continue;
             $out[]=['acf_fc_layout'=>$type,'anker'=>sanitize_title($row['anker']??''),'design'=>$design,'html'=>$html];
         }

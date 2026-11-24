@@ -44,7 +44,7 @@ final class Theme {
             wp_enqueue_style('blanco-icons-'.$style, $base.'/assets/fontawesome/css/'.$style.'.min.css', ['blanco-icons'], $v);
         }
         wp_enqueue_style('blanco-icons', $base.'/assets/fontawesome/css/fontawesome.min.css', [], self::asset_version('assets/fontawesome/css/fontawesome.min.css'));
-        if ((is_home() || is_archive() || is_search()) && self::config()['modules']['archive_filters']) {
+        if ((is_home() || is_archive() || is_search() || is_page(['ons-team', 'veelgestelde-vragen'])) && self::config()['modules']['archive_filters']) {
             wp_enqueue_style('blanco-archive', $base.'/dist/archive.css', ['blanco'], self::asset_version('dist/archive.css'));
             wp_enqueue_script('blanco-archive', $base.'/dist/archive.js', ['blanco'], self::asset_version('dist/archive.js'), true);
             wp_localize_script('blanco-archive','blancoAjax', ['url'=>admin_url('admin-ajax.php'), 'nonce'=>wp_create_nonce('blanco_filter'), 'i18n'=>['showMore'=>'Toon meer','showLess'=>'Toon minder','removeFilter'=>'Verwijder filter %s','searchPrompt'=>'Voer een zoekterm in.']]);
@@ -72,6 +72,7 @@ final class Theme {
     }
     public function context(array $context): array {
         $context['footer_menu'] = has_nav_menu('footer') ? Timber::get_menu('footer') : null;
+        $context['subfooter_menu'] = has_nav_menu('subfooter') ? Timber::get_menu('subfooter') : null;
         $context['custom_logo'] = get_custom_logo();
         $context['year'] = wp_date('Y');
         $context['page_surface']=Sections::design('page',['background'=>'transparent'])['surface'];

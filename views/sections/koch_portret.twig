@@ -1,1 +1,9 @@
-<div class="row g-5 align-items-center"><div class="col-lg-5 offset-lg-1"><p class="koch-label">{{ section.label }}</p><h2>{{ section.titel }}</h2><div class="rich-text">{{ section.tekst|raw }}</div>{{ button(section.link)|raw }}</div><div class="col-lg-5 koch-portrait">{{ image(section.afbeelding,{size:'koch-portret',sizes:'(min-width: 992px) 40vw,100vw'})|raw }}</div></div>
+<div class="row g-5 align-items-center">
+    <div class="col-lg-5 offset-lg-1 koch-portrait-copy">
+        <p class="koch-label">{{ section.label }}</p>
+        <h2>{{ section.titel }}</h2>
+        <div class="rich-text mb-4">{{ section.tekst|raw }}</div>
+        {{ (koch_topic_page ? button(section.link, 'text') : button(section.link))|raw }}
+    </div>
+    <div class="col-lg-5 koch-portrait">{{ image(section.afbeelding,{size:'koch-specialist',sizes:'(min-width: 992px) 40vw,100vw'})|raw }}</div>
+</div>
