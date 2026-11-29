@@ -80,9 +80,14 @@ test('Koch tease photo and padding share the primary link and button hover',asyn
     await page.keyboard.press('Tab');await link.focus();
     await expect(card).toHaveCSS('outline-style','solid');
     await page.goto(new URL('/rechtsgebieden/',home()).href);
-    const area=page.locator('.koch-area-card').first();
-    const primary=area.locator('.stretched-link');
-    await expect(primary).toHaveCount(1);
+    const areas=page.locator('.section-koch_uitgelicht [data-area-tabs]');
+    await expect(areas).toHaveAttribute('data-default-area','onroerend-goed');
+    let area=areas.getByRole('tabpanel');
+    if (info.project.name==='mobile') {
+        await areas.getByRole('button',{name:'Onroerend goed'}).click();
+        area=areas.locator('[data-area-mobile-panel="onroerend-goed"]');
+    }
+    await expect(area).toBeVisible();
     const child=area.locator('li a').first();await child.scrollIntoViewIfNeeded();
     const childHref=await child.getAttribute('href');
     await child.click();await expect(page).toHaveURL(new URL(childHref,home()).href);
@@ -111,7 +116,8 @@ test('Koch menu keeps its painted panel on close and icon links stay undecorated
     const toggle=page.locator('[data-takeover-toggle]');
     if(info.project.name==='desktop'){
         await toggle.hover();
-        await expect(toggle).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+        await expect(toggle).toHaveCSS('background-color','rgba(80, 84, 86, 0.1)');
+        await expect(toggle).toHaveCSS('border-radius','50%');
         await expect(toggle).toHaveCSS('box-shadow','none');
         await expect(toggle).toHaveCSS('border-top-width','0px');
     }
@@ -137,20 +143,31 @@ test('Koch menu keeps its painted panel on close and icon links stay undecorated
     await toggle.click();await expect(menu).toHaveAttribute('data-active-area','');await page.keyboard.press('Escape');
     if(info.project.name==='mobile')await page.locator('[data-area-mobile-open="onroerend-goed"]').click();
     const link=info.project.name==='mobile'?page.locator('[data-area-mobile-panel="onroerend-goed"] .koch-mobile-area-heading'):page.locator('.tab-pane.active .koch-area-feature-copy .koch-text-link').first();await link.scrollIntoViewIfNeeded();
-    if(info.project.name==='desktop')await link.hover();else await link.focus();
+    if(info.project.name==='desktop') {
+        await link.hover();
+        await expect(link.locator('.koch-link-label')).toHaveCSS('background-size','100% 1px');
+    } else {
+        await page.keyboard.press('Tab');await link.focus();
+        await expect(link).toHaveCSS('background-color','rgb(243, 243, 243)');
+        await expect(link.locator('span:not([aria-hidden])')).toHaveCSS('background-image','none');
+    }
     await expect(link).toHaveCSS('text-decoration-line','none');
-    await expect(link.locator('.koch-link-label')).toHaveCSS('background-size','100% 1px');
     const subjectSelector=info.project.name==='mobile'
         ? '[data-area-mobile-panel="onroerend-goed"] li a'
         : '.tab-pane.active .koch-area-feature-copy li a';
     const subject=page.locator(subjectSelector).first();
     await subject.scrollIntoViewIfNeeded();
-    if(info.project.name==='desktop')await subject.hover();
-    else {await page.keyboard.press('Tab');await subject.focus();}
-    await expect(subject).toHaveCSS('background-size','100% 2px');
-    await expect(subject).toHaveCSS('background-position','0% 100%');
-    await expect(subject).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
-    await expect(subject.locator('.koch-link-label')).toHaveCSS('background-image','none');
+    if(info.project.name==='desktop') {
+        await subject.hover();
+        await expect(subject).toHaveCSS('background-size','100% 2px');
+        await expect(subject).toHaveCSS('background-position','0% 100%');
+        await expect(subject).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    } else {
+        await subject.focus();
+        await expect(subject).toHaveCSS('background-color','rgb(243, 243, 243)');
+        await expect(subject).toHaveCSS('background-image','none');
+    }
+    await expect(subject.locator('span:not([aria-hidden])')).toHaveCSS('background-image','none');
     const footerLink=page.locator('.koch-footer .koch-text-link').first();await footerLink.scrollIntoViewIfNeeded();
     if(info.project.name==='desktop')await footerLink.hover();
     else {await page.keyboard.press('Tab');await footerLink.focus();}

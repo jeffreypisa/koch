@@ -25,7 +25,6 @@
  .koch-text-link {font-size:1rem;font-weight:600;line-height:1.3125;text-decoration:none;display:inline-flex;gap:.375rem;align-items:center;}
  .koch-link-arrow {flex:none;inline-size:1.25rem;block-size:1.25rem;background:currentColor;mask:url('../images/figma/koch-hero-link-arrow.svg') -.1875rem center no-repeat;}
  .card[data-tease] {--bs-card-border-color:#d5d5d5;}
- .koch-text-link > [aria-hidden='true'] {transition:transform .2s;}
  .koch-text-link:hover > [aria-hidden='true'] {transform:translateX(4px);}
  .section {padding-block:100px;}
  .section>.container {padding-inline:4rem;}
@@ -155,10 +154,7 @@
    padding-inline-start:clamp(3.5rem, 7vw, 6.25rem);
   }
   .koch-circle-copy {padding-inline-end:clamp(1.5rem, 5vw, 4.5rem);}
-  .koch-quote-text {
-   padding-inline-start:clamp(2.5rem, 6.5vw, 6.25rem);
-   padding-block-start:clamp(1rem, 6vw, 5.5rem);
-  }
+  .koch-quote-text {padding-inline-start:clamp(2.5rem, 6.5vw, 6.25rem);}
   .koch-quote-shape {
    display:block;
    position:absolute;

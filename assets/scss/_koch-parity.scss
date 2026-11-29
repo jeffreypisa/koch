@@ -15,9 +15,67 @@
  .section-koch_cta {padding:0;}
  .section-koch_cta>.container {max-width:none;padding:0;border:0;}
  .koch-cta-image img {display:block;width:100%;height:100%;object-fit:cover;}
- .koch-cta-copy {background:#f5cd31;padding:3.5rem max(2rem,calc((100vw - 1050px)/2)) 3.5rem 6rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
- .koch-cta-copy h2 {margin-bottom:1.5rem;}
- .koch-cta-copy .koch-text-link {color:#505456;}
+ .koch-cta-copy {
+  background:var(--koch-cta-surface,#f7ce33);
+  color:var(--koch-cta-ink,#5a5b62);
+  --bs-heading-color:currentColor;
+  padding:3.125rem 3rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:1.5rem;
+ }
+ .koch-cta-copy h2 {margin:0;}
+ .koch-cta-copy .koch-text-link {color:inherit;}
+ &.area-familierecht {--koch-cta-surface:#fd9289;--koch-cta-ink:#3b3f40;}
+ &.area-onroerend-goed {--koch-cta-surface:#31b49f;--koch-cta-ink:#{$white};}
+ &.area-erfrecht {--koch-cta-surface:#258a77;--koch-cta-ink:#{$white};}
+
+ .section-cta[data-section-background='primary'] {
+  background-color:#5e6264;
+  color:$white;
+  --bs-heading-color:currentColor;
+  padding-block:0;
+ }
+ .section-cta > .container {position:relative;padding-block:2.5rem;}
+ .section-cta .section-intro {
+  max-width:none;
+  font:400 var(--bs-h2-font-size)/var(--bs-h2-line-height) $headings-font-family;
+ }
+ .section-cta .btn-light {background-color:$white;color:var(--koch-ink);}
+ .section-cta .btn-light:is(:hover,:focus-visible) {background-color:#f3f3f3;}
+ .koch-cta-curve {display:none;}
+
+ @include media-breakpoint-up(md) {
+  .koch-cta-image {width:50.8%;aspect-ratio:732 / 229;position:relative;}
+  .koch-cta-image img {position:absolute;inset:0;}
+  .koch-cta-copy.col-md-6 {width:49.2%;}
+ }
+ @include media-breakpoint-up(lg) {
+  .koch-cta-copy {padding-inline-start:clamp(3rem,7vw,6.25rem);gap:1.8125rem;}
+  .section-cta > .container {min-height:230px;display:grid;align-items:center;padding-inline:clamp(3rem,7vw,6.375rem);}
+  .section-cta > .container > .row {position:relative;}
+  .section-cta .btn-light {padding:.75rem 1.5rem;line-height:1.25;}
+  .koch-cta-curve {
+   display:block;
+   position:absolute;
+   inset-block:0;
+   inset-inline-end:0;
+   aspect-ratio:253.056 / 230.891;
+   pointer-events:none;
+   &::before {
+    content:'';
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:91.24%;
+    aspect-ratio:230.891 / 253.056;
+    background:url('../images/figma/koch-cta-curve.svg') center / contain no-repeat;
+    transform:translate(-50%,-50%) rotate(-90deg);
+   }
+  }
+ }
  .section-koch_locaties {--koch-location-split:60%;background:linear-gradient(to bottom,#fff var(--koch-location-split),#f3f3f3 var(--koch-location-split));}
  .section-koch_locaties h2 {font-size:var(--bs-h1-font-size);}
  .section-koch_locaties .section-intro {max-width:650px;}
@@ -49,8 +107,7 @@
  .koch-footer-contact a:not(.koch-text-link) {font-size:1rem;font-weight:300;}
 }
 [data-area-mobile] {display:none;}
-.koch-header-search {display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;text-decoration:none;font-size:1.65rem;color:#505456;}
-.koch-header-search:is(:hover,:focus-visible) {background:#5054561a;color:#12806b;}
+.koch-header-search {display:inline-flex;align-items:center;justify-content:center;}
 @include media-breakpoint-up(lg) {
  // Give the space above and below the copy the same 70/30 split at any hero height.
  .koch .koch-hero-copy {
@@ -107,11 +164,13 @@
 @include media-breakpoint-down(md) {
  .koch {--koch-mobile-content-gutter:36px;line-height:1.5;}
  .koch .main-nav {min-height:77px;border-bottom:0;box-shadow:0 3px 8px #0000000d;}
- .koch .header .main-nav>.container-fluid {padding-inline:34px;}
+ .koch .header .main-nav>.container-fluid {
+  padding-inline:var(--koch-mobile-content-gutter);
+  >.row {--#{$prefix}gutter-x:0;}
+ }
+ .koch noscript>nav.container {padding-inline:var(--koch-mobile-content-gutter);}
  .koch .header .header-brand .header-brand-logo-image {width:120px;height:auto;}
- .koch-has-takeover .koch-menu-toggle {width:32px;}
  .koch .header-inline-nav {gap:0;}
- .koch-header-search {min-width:36px;font-size:1.35rem;}
  .koch .koch-hero-copy {padding:1.75rem var(--koch-mobile-content-gutter) 1.5rem;}
  .koch .koch-home-hero .koch-label {display:none;}
  .koch .koch-home-hero h1 {font-size:28px;line-height:34px;}
@@ -123,7 +182,10 @@
  .koch .section-koch_cta>.container,.koch .section-koch_banner>.container,.koch .section-koch_formulier>.container,.koch .section-koch_uitgelicht>.container {padding:0;}
  .koch .section {padding-block:44px;}
  .koch .section-koch_uitgelicht,.koch .section-koch_cta,.koch .section-koch_banner,.koch .section-koch_formulier {padding:0;}
- .koch :is(.koch-cta-copy,.koch-banner-copy) {padding:1.5rem var(--koch-mobile-content-gutter) 2rem;}
+ .koch :is(.koch-cta-copy,.koch-banner-copy) {
+  padding:1.5rem var(--koch-mobile-content-gutter) 2rem;
+  overflow-wrap:anywhere;
+ }
  .koch .koch-photo-banner>img {aspect-ratio:375/177!important;}
  .koch .koch-cta-image img {height:auto;aspect-ratio:375/177!important;}
  .koch .section-koch_locaties {background:linear-gradient(to bottom,#fafafa 80%,#f3f3f3 80%);}
@@ -155,7 +217,7 @@
   ul {margin-bottom:0;}
   li {margin-bottom:.25rem;}
   .koch-footer-contact {
-   display:grid;grid-template-columns:minmax(125px,.85fr) minmax(0,1fr);gap:.25rem .75rem;
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem var(--bs-gutter-x);
    p {margin:0;}
    a {font-size:.875rem;line-height:1.35;}
    img {width:16px;height:16px;}
@@ -200,23 +262,30 @@
  .koch .koch-footer {
   padding-bottom:3.125rem;
   > .container {max-width:1268px;}
-  .row > div:nth-child(2) h2 {font-size:1.125rem;line-height:1.25rem;}
+  .row {
+   --bs-gutter-x:1.5rem;
+   > :nth-child(1) {width:32%;}
+   > :nth-child(2) {width:22%;}
+   > :nth-child(3) {width:20%;}
+   > :nth-child(4) {width:26%;}
+  }
   h2 {font-size:1.25rem;font-weight:700;line-height:1.375rem;margin-bottom:2.5rem;}
-  li {margin-bottom:1.125rem;line-height:1.25rem;}
-  li:last-child {margin-bottom:0;}
-  li a {font:400 1.125rem/1.25rem $font-family-sans-serif;}
+  .row > div > ul {display:grid;row-gap:.875rem;}
+  .row > div > ul > li {margin:0;min-height:1.5rem;line-height:1.5rem;}
+  .row > div > ul > li > a {font:400 1.125rem/1.5rem $font-family-sans-serif;}
   p {font-size:1rem;line-height:1.625rem;}
   .koch-footer-brand + p {margin-top:3rem!important;}
   .koch-footer-brand img {width:150px;}
-  .koch-footer-contact p {margin-bottom:.75rem;line-height:1.25rem;}
-  .koch-footer-contact a:not(.koch-text-link) {font-size:1.125rem;font-weight:400;line-height:1.25rem;}
+  .row > .koch-footer-contact > p {margin-bottom:.875rem;min-height:1.5rem;line-height:1.5rem;}
+  .row > .koch-footer-contact > p:last-child {margin-bottom:0;}
+  .row > .koch-footer-contact > p > a {font-size:1.125rem;line-height:1.5rem;}
+  .koch-footer-contact a:not(.koch-text-link) {font-weight:400;}
   .koch-footer-contact .koch-link-label {overflow-wrap:anywhere;}
   .koch-subfooter {font-size:1rem;line-height:1.75rem;}
  }
 }
 @include media-breakpoint-up(xl) {
  .koch .koch-footer .row {
-  --bs-gutter-x:1.5rem;
   > :nth-child(1) {width:36%;}
   > :nth-child(2) {width:22%;}
   > :nth-child(3) {width:17%;}

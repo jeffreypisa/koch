@@ -2,11 +2,109 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
-      "version": "1.24.9",
+      "version": "1.24.23",
+      "date": "2026-11-25",
+      "changes": [
+        "Verklein de zoekhover in de topbar en borg de beeldverhouding van SVG-grafieken"
+      ]
+    },
+    {
+      "version": "1.24.22",
       "date": "2026-11-24",
       "changes": [
-        "Herstel de scheidslijnen op Contact en trek de lijnen per Figma-paginatype gelijk."
+        "Lijn de contacticonen in de mobiele footer uit met de linkkolommen erboven."
       ]
+    },
+    {
+      "version": "1.24.21",
+      "date": "2026-11-24",
+      "changes": [
+        "Gebruik de mobiele kantlijn ook in de navigatie en rechtsgebiedenweergave zonder JavaScript."
+      ]
+    },
+    {
+      "version": "1.24.20",
+      "date": "2026-11-24",
+      "changes": [
+        "Houd cijfers, CTA-koppen, tijdlijn en overige mobiele inhoud binnen de gedeelde kantlijn."
+      ]
+    },
+    {
+      "version": "1.24.19",
+      "date": "2026-11-24",
+      "changes": [
+        "Gebruik voor de mobiele rechtsgebiedenlijst op de homepage een grijze hoverachtergrond en behoud de icoonkleuren."
+      ]
+    },
+    {
+      "version": "1.24.18",
+      "date": "2026-11-24",
+      "changes": [
+        "Lijn de mobiele header, menurijen en actiebalk op dezelfde kantlijn uit."
+      ]
+    },
+    {
+      "version": "1.24.17",
+      "date": "2026-11-24",
+      "changes": [
+        "Animeer de scheidingslijn van mobiele rechtsgebiedrijen en houd de iconen stil."
+      ]
+    },
+    {
+      "version": "1.24.16",
+      "date": "2026-11-24",
+      "changes": [
+        "Geef zoek- en menu-iconen één ronde hoverachtergrond in de header."
+      ]
+    },
+    {
+      "version": "1.24.15",
+      "date": "2026-11-24",
+      "changes": [
+        "Maak alle mobiele menurijen gelijk in typografie, tekstkleur en scheidingslijn."
+      ]
+    },
+    {
+      "version": "1.24.14",
+      "date": "2026-11-24",
+      "changes": [
+        "Herstel de mobiele menutypografie en verklein de rechtsgebiediconen en het sluitkruis."
+      ]
+    },
+    {
+      "version": "1.24.13",
+      "date": "2026-11-24",
+      "changes": [
+        "Centreer beide tekstblokken in de ronde strook op desktop."
+      ]
+    },
+    {
+      "version": "1.24.12",
+      "date": "2026-11-24",
+      "changes": [
+        "Trek de hover-easing gelijk, lijn de footer uit en herstel de lijnen rond de ronde strook."
+      ]
+    },
+    {
+      "changes": [
+        "Werk de Figma-CTA’s af en corrigeer de kantlijnkleur en linkafstand."
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.11"
+    },
+    {
+      "changes": [
+        "Toon één focusrand binnen de keuzelijsten op Ons team."
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.10"
+    },
+    {
+      "changes": [
+        "Herstel de scheidslijnen op Contact en trek de lijnen per Figma-paginatype gelijk."
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.9"
     },
     {
       "changes": [

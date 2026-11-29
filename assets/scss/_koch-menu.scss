@@ -4,10 +4,58 @@ html:has(body.koch-has-takeover) {scrollbar-gutter:stable;}
 .koch-has-takeover {
  // The header spacer must change in the same frame as the fixed position.
  transition-property:none;
- .header {background:#fff!important;}
+ .header {
+  --koch-header-control-size:44px;
+  --koch-header-control-hover:#5054561a;
+  background:#fff!important;
+ }
  .header-inline-nav {gap:1.1rem;}
- .koch-menu-toggle {font-size:0!important;width:44px;height:44px;border:0!important;background:transparent!important;box-shadow:none;padding:0;position:relative;}
- .koch-menu-toggle:focus-visible {outline:2px solid currentColor;outline-offset:2px;border-radius:0;}
+ .koch-menu-toggle {font-size:0!important;border:0!important;box-shadow:none;padding:0;position:relative;}
+ .header :is(.koch-menu-toggle,.koch-header-search) {
+  flex:none;
+  inline-size:var(--koch-header-control-size);
+  block-size:var(--koch-header-control-size);
+  border-radius:50%;
+  background-color:transparent!important;
+  &:focus-visible {
+   outline:2px solid currentColor;
+   outline-offset:-2px;
+   background-color:var(--koch-header-control-hover)!important;
+  }
+  @media (hover:hover) and (pointer:fine) {
+   &:hover {background-color:var(--koch-header-control-hover)!important;}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+   @include koch-hover-transition(background-color);
+  }
+ }
+ .header .koch-topbar-search {
+  --koch-search-indicator-size:28px;
+  position:relative;
+  isolation:isolate;
+  &::before {
+   content:'';
+   pointer-events:none;
+   position:absolute;
+   z-index:-1;
+   inset-block-start:50%;
+   inset-inline-end:calc(.75rem + 6px - var(--koch-search-indicator-size) / 2);
+   inline-size:var(--koch-search-indicator-size);
+   block-size:var(--koch-search-indicator-size);
+   border-radius:50%;
+   transform:translateY(-50%);
+   @media (prefers-reduced-motion:no-preference) {
+    @include koch-hover-transition(background-color);
+   }
+  }
+  &:focus-visible {
+   outline:none;
+   &::before {outline:2px solid currentColor;outline-offset:-2px;background-color:var(--koch-header-control-hover);}
+  }
+  @media (hover:hover) and (pointer:fine) {
+   &:hover::before {background-color:var(--koch-header-control-hover);}
+  }
+ }
  .koch-menu-toggle:before,.koch-menu-toggle:after {content:'';position:absolute;inset:0;background-repeat:no-repeat;background-position:center;pointer-events:none;}
  .koch-menu-toggle:before {background-image:url('../images/menu/menu.svg');opacity:1;transform:rotate(0) scale(1);}
  .koch-menu-toggle:after {background-image:url('../images/menu/close.svg');opacity:0;transform:rotate(-90deg) scale(.65);}
@@ -196,47 +244,54 @@ html:has(body.koch-has-takeover) {scrollbar-gutter:stable;}
  }
 }
 @include media-breakpoint-down(md) {
+ .koch-has-takeover .koch-menu-toggle::after {background-size:auto 16px;}
+
  .koch-takeover[data-mobile-view] {
   --koch-menu-chevron:url('../images/menu/chevron.svg');
   --koch-menu-chevron-width:5px;
   --koch-menu-chevron-height:9.5px;
   --koch-menu-row-height:58px;
   display:flex;flex-direction:column;
-  .koch-takeover-content {display:block;align-content:start;flex:1;min-height:0;width:100%;max-width:none;padding:3rem 34px 2rem;overflow-y:auto;overscroll-behavior:contain;}
+  .koch-takeover-content {display:block;align-content:start;flex:1;min-height:0;width:100%;max-width:none;padding:3rem var(--koch-mobile-content-gutter) 2rem;overflow-y:auto;overscroll-behavior:contain;}
   .koch-menu-primary {display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding:0;}
-  :is(.koch-menu-primary a,.koch-menu-area,.koch-menu-about li > a,.koch-menu-panel a,.koch-menu-back,.koch-mobile-menu-back,.koch-menu-dossier) {
-   font:300 1.25rem/1.4 $font-family-sans-serif;
-  }
   :is(.koch-menu-primary a,.koch-menu-area,.koch-menu-about li > a,.koch-menu-panel a,.koch-menu-back,.koch-mobile-menu-back) {
+   display:flex;
+   align-items:center;
+   width:100%;
    min-height:var(--koch-menu-row-height);
    padding:.875rem 0;
+   border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent);
+   color:inherit;
+   font:300 1.25rem/1.4 $font-family-sans-serif;
   }
-  .koch-menu-primary a {align-self:stretch;width:100%;border-bottom:1px solid #ffffff30;color:#c0c2c2;}
-  .koch-menu-primary [data-koch-menu-reset],.koch-menu-primary [data-koch-menu-about] {display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+  .koch-menu-primary a {align-self:stretch;}
+  .koch-menu-primary [data-koch-menu-reset],.koch-menu-primary [data-koch-menu-about] {justify-content:space-between;gap:1rem;}
   .koch-menu-primary [data-koch-menu-reset]:after,.koch-menu-primary [data-koch-menu-about]:after,.koch-menu-area:after,.koch-menu-panel a:after {content:'';display:block;width:var(--koch-menu-chevron-width);height:var(--koch-menu-chevron-height);flex-shrink:0;background:currentColor;mask:var(--koch-menu-chevron) center / contain no-repeat;}
   .koch-menu-areas {display:flex;flex-direction:column;}
-  .koch-menu-area {display:flex;flex-direction:row;align-items:center;gap:1rem;aspect-ratio:auto;border:0;border-bottom:1px solid #ffffff30;background:transparent;}
+  .koch-menu-area {flex-direction:row;gap:1rem;aspect-ratio:auto;border-block-start:0;border-inline:0;background-color:transparent;}
   .koch-menu-area>span:not(.koch-menu-area-icon) {flex:1;}
-  .koch-menu-area-icon {flex:none;width:24px;height:24px;}
+  .koch-menu-area-icon {flex:none;width:18px;height:18px;}
   .koch-menu-area-icon img {width:auto;height:auto;max-width:100%;max-height:100%;}
   .koch-menu-about {display:block;padding:0;}
   .koch-menu-details {margin:0;background:none;}
   .koch-menu-panel {padding:0;background:none;}
-  .koch-menu-panel a {display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+  .koch-menu-panel a {justify-content:space-between;gap:1rem;}
   .koch-menu-overview > [aria-hidden='true'] {display:none;}
-  .koch-menu-back,.koch-mobile-menu-back {display:flex;align-items:center;gap:.65rem;width:100%;border:0;border-bottom:1px solid color-mix(in srgb,currentColor,transparent 70%);background-color:transparent;color:inherit;}
-  .koch-menu-back {order:1;border-bottom-color:#ffffff30;}
-  .koch-menu-about .koch-mobile-menu-back {border-bottom-color:#ffffff45;}
+  .koch-menu-back,.koch-mobile-menu-back {gap:.65rem;border-block-start:0;border-inline:0;background-color:transparent;}
+  .koch-menu-back {order:1;}
   :is(.koch-menu-back,.koch-mobile-menu-back)>span[aria-hidden] {font-size:0;display:block;width:var(--koch-menu-chevron-width);height:var(--koch-menu-chevron-height);flex-shrink:0;background:currentColor;mask:var(--koch-menu-chevron) center / contain no-repeat;transform:rotate(180deg);}
   :is(.koch-menu-back,.koch-mobile-menu-back):focus-visible {outline:2px solid currentColor;outline-offset:2px;}
   .koch-menu-credit {display:none;}
-  .koch-menu-actions {display:flex;flex-shrink:0;justify-content:flex-end;align-items:center;gap:.75rem;min-height:83px;padding:1.25rem clamp(20px,8vw,34px);background:#505456;}
-  .koch-menu-dossier {margin-inline-end:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;}
+  .koch-menu-actions {display:flex;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.75rem;min-height:83px;padding:1.25rem var(--koch-mobile-content-gutter);background:#505456;}
+  .koch-menu-dossier {margin-inline-end:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:600 1rem/1.3125 $font-family-sans-serif;}
   .koch-menu-dossier:focus-visible {outline-color:currentColor;}
-  .koch-menu-actions .btn {background:#fff;border-color:#fff;color:#5e6264;font-size:16px;line-height:18px;padding:.65rem 1.25rem;}
+  .koch-menu-actions .btn {
+   background:#fff;border-color:#fff;color:#5e6264;font:700 1rem/1.125 $font-family-sans-serif;padding:.65rem 1.25rem;
+   @media (max-width:340px) {padding-inline:.625rem;}
+  }
   &[data-mobile-view='subjects'] {background:var(--koch-menu-color);}
   &:not([data-mobile-view='primary']) .koch-menu-primary,&:not([data-mobile-view='areas']) .koch-menu-areas,&:not([data-mobile-view='about']) .koch-menu-about,&:not([data-mobile-view='subjects']) .koch-menu-details {display:none;}
-  &[data-mobile-view] .koch-menu-area:is(:hover,[aria-pressed='true']) {background:transparent;color:#fff;}
+  &[data-mobile-view] .koch-menu-area:is(:hover,[aria-pressed='true']) {background-color:transparent;color:#fff;}
  }
 }
 @media(prefers-reduced-motion:reduce){.koch-takeover {transition:none;}}

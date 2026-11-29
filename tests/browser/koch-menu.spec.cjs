@@ -9,40 +9,84 @@ test('Koch mobile takeover follows the Figma levels, returns focus and keeps its
     const state=JSON.parse(fs.readFileSync(statePath));
     await page.goto(new URL('/',state.pages.long).href);
     const toggle=page.locator('[data-takeover-toggle]'),menu=page.locator('[data-koch-menu]');
+    const search=page.locator('.koch-header-search');
+    for (const control of [search,toggle]) {
+        await expect(control).toHaveCSS('width','44px');
+        await expect(control).toHaveCSS('height','44px');
+        await expect(control).toHaveCSS('border-radius','50%');
+        if (await page.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches)) {
+            await control.hover();
+            await expect(control).toHaveCSS('background-color','rgba(80, 84, 86, 0.1)');
+        }
+    }
     await toggle.click();
     await expect(menu).toHaveAttribute('data-mobile-view','primary');
     await expect(menu.locator('.koch-menu-areas')).toBeHidden();
     const dossier=menu.getByRole('link',{name:'Mijn dossier',exact:true});
     await expect(dossier).toBeVisible();
     await expect(dossier).toHaveAttribute('href','https://branding.nl/');
-    await expect(dossier).toHaveCSS('font-size','20px');
-    await expect(dossier).toHaveCSS('font-weight','300');
+    await expect(dossier).toHaveCSS('font-size','16px');
+    await expect(dossier).toHaveCSS('font-weight','600');
     await expect(dossier.locator('.koch-link-label')).toHaveText('Mijn dossier');
     const root=menu.locator('[data-koch-menu-reset]');
+    const quote=menu.locator('.koch-menu-actions .btn');
+    const logo=page.locator('.header-brand-logo-image').first();
+    const expectAligned=async row=>{
+        const [rowBox,logoBox,toggleBox,dossierBox,quoteBox]=await Promise.all(
+            [row,logo,toggle,dossier,quote].map(locator=>locator.boundingBox())
+        );
+        expect(logoBox.x).toBeCloseTo(rowBox.x,1);
+        expect(dossierBox.x).toBeCloseTo(rowBox.x,1);
+        expect(toggleBox.x+toggleBox.width).toBeCloseTo(rowBox.x+rowBox.width,1);
+        expect(quoteBox.x+quoteBox.width).toBeCloseTo(rowBox.x+rowBox.width,1);
+    };
+    for(const width of [320,767,375]) {
+        await page.setViewportSize({width,height:812});
+        await expectAligned(root);
+    }
+    const rowStyle=locator=>locator.evaluate(el=>{
+        const s=getComputedStyle(el);
+        return {font:[s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight],color:s.color,divider:s.borderBottomColor,height:s.minHeight};
+    });
+    const primaryStyle=await rowStyle(root);
+    expect(primaryStyle.font).toEqual(['"Source Sans Pro", sans-serif','20px','300','28px']);
+    expect(primaryStyle.color).toBe('rgb(255, 255, 255)');
+    expect(await toggle.evaluate(el=>getComputedStyle(el,'::after').backgroundSize)).toBe('auto 16px');
     expect((await root.boundingBox()).y).toBeLessThan(200);
     await expect(menu.locator('.koch-menu-actions .btn')).toBeInViewport();
+    await expect(menu.locator('.koch-menu-actions .btn')).toHaveCSS('font-weight','700');
     await root.click();
     await expect(menu).toHaveAttribute('data-mobile-view','areas');
     await expect(dossier).toBeInViewport();
     await expect(menu.locator('[data-koch-area]').first()).toBeFocused();
-    await expect(menu.locator('.koch-menu-area-icon').first()).toHaveCSS('width','24px');
+    await expect(menu.locator('.koch-menu-area-icon').first()).toHaveCSS('width','18px');
+    expect(await rowStyle(menu.locator('[data-koch-area]').first())).toEqual(primaryStyle);
+    const tile=menu.locator('[data-koch-area]').first();
+    await expectAligned(tile);
+    if(await page.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches)){
+        await tile.hover();
+        await expect(tile).toHaveCSS('background-size','100% 2px');
+        await expect(tile.locator('.koch-menu-area-icon')).toHaveCSS('transform','none');
+    }
     await expect(menu.locator('[data-koch-menu-back]')).toHaveCSS('border-bottom-width','1px');
-    await expect(menu.locator('[data-koch-menu-back]')).toHaveCSS('font-size','20px');
+    expect(await rowStyle(menu.locator('[data-koch-menu-back]'))).toEqual(primaryStyle);
     await page.keyboard.press('ArrowDown');
     await expect(menu.locator('[data-koch-area="familierecht"]')).toBeFocused();
+    await expect(menu.locator('[data-koch-area="familierecht"]')).toHaveCSS('background-size','100% 2px');
     await expect(menu).toHaveAttribute('data-mobile-view','areas');
     await page.keyboard.press('ArrowRight');
     await expect(menu).toHaveAttribute('data-mobile-view','subjects');
     const panel=menu.locator('[data-koch-panel="familierecht"]');
     const overview=panel.locator('.koch-menu-overview');
     const back=panel.locator('[data-koch-subject-back]');
+    await expectAligned(overview);
     await expect(overview).toBeFocused();
-    const rowStyle=locator=>locator.evaluate(el=>{
-        const style=getComputedStyle(el);
-        return [style.fontSize,style.fontWeight,style.borderBottomWidth,style.borderBottomColor];
-    });
-    expect(await rowStyle(overview)).toEqual(await rowStyle(panel.locator('li a').first()));
-    expect(await rowStyle(back)).toEqual(await rowStyle(overview));
+    const subjectStyle=await rowStyle(panel.locator('li a').first());
+    expect(subjectStyle.font).toEqual(primaryStyle.font);
+    expect(subjectStyle.height).toBe(primaryStyle.height);
+    expect(subjectStyle.color).toBe('rgb(59, 63, 64)');
+    expect(await rowStyle(overview)).toEqual(subjectStyle);
+    expect(await rowStyle(back)).toEqual(subjectStyle);
     expect((await back.boundingBox()).width).toBeCloseTo((await overview.boundingBox()).width,1);
     await expect(menu.locator('.koch-menu-actions .btn')).toBeInViewport();
     await expect(dossier).toBeInViewport();
@@ -53,7 +97,9 @@ test('Koch mobile takeover follows the Figma levels, returns focus and keeps its
     await expect(menu).toHaveAttribute('data-mobile-view','primary');
     const about=menu.locator('[data-koch-menu-about]');await about.click();
     await expect(menu).toHaveAttribute('data-mobile-view','about');
-    await expect(menu.locator('[data-koch-about-panel] li a').first()).toHaveCSS('font-size','20px');
+    await expectAligned(menu.locator('[data-koch-about-back]'));
+    expect(await rowStyle(menu.locator('[data-koch-about-panel] li a').first())).toEqual(primaryStyle);
+    expect(await rowStyle(menu.locator('[data-koch-about-back]'))).toEqual(primaryStyle);
     await expect(dossier).toBeInViewport();
     await menu.locator('[data-koch-about-back]').click();await expect(about).toBeFocused();
     await page.keyboard.press('Escape');await expect(toggle).toBeFocused();
@@ -288,6 +334,24 @@ test('Koch header opens a submenu only after the desktop pointer settles',async(
     await expect(menu.locator('[data-koch-preview-current] img')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(menu).toHaveAttribute('aria-hidden','true');
+});
+
+test('Koch desktop search keeps its hit area with a compact hover circle',async({page},testInfo)=>{
+    test.skip(testInfo.project.name!=='desktop','Requires the desktop topbar');
+    const state=JSON.parse(fs.readFileSync(statePath));
+    await page.goto(new URL('/',state.pages.long).href);
+    const search=page.locator('.koch-topbar-search');
+    const hitArea=await search.boundingBox();
+    await search.hover();
+    await expect.poll(()=>search.evaluate(el=>{
+        const circle=getComputedStyle(el,'::before');
+        return [circle.width,circle.height,circle.backgroundColor];
+    })).toEqual(['28px','28px','rgba(80, 84, 86, 0.1)']);
+    expect(await search.boundingBox()).toEqual(hitArea);
+    await page.mouse.move(0,0);
+    await page.keyboard.press('Tab');
+    await search.focus();
+    await expect.poll(()=>search.evaluate(el=>getComputedStyle(el,'::before').outlineStyle)).toBe('solid');
 });
 
 test('crossing a takeover tile keeps the current links open until the pointer settles',async({page},testInfo)=>{

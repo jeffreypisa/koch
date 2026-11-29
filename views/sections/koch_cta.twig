@@ -1,1 +1,8 @@
-<div class="row g-0 align-items-stretch"><div class="col-md-6 koch-cta-image">{{ image(section.afbeelding,{size:'koch-cta',sizes:'(min-width: 768px) 50vw,100vw'})|raw }}</div><div class="col-md-6 koch-cta-copy"><h2>{{ section.titel }}</h2>{{ button(section.link,'text')|raw }}</div></div>
+{% set photo = image(section.afbeelding, {size:'koch-cta', sizes:'(min-width: 768px) 51vw,100vw'}) %}
+<div class="row g-0 align-items-stretch">
+    {% if photo %}<div class="col-md-6 koch-cta-image">{{ photo|raw }}</div>{% endif %}
+    <div class="{{ photo ? 'col-md-6' : 'col-12' }} koch-cta-copy">
+        {% if section.titel %}<h2>{{ section.titel }}</h2>{% endif %}
+        {{ button(section.link,'text')|raw }}
+    </div>
+</div>

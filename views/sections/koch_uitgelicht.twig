@@ -11,8 +11,8 @@
 {% endfor %}
 </div>
 {% for area in koch_areas %}<div class="area-{{ area.slug }}" id="{{ tabs_id }}mobile-{{ area.slug }}" data-area-mobile-panel="{{ area.slug }}" hidden inert>
-<a class="koch-mobile-area-heading" href="{{ area.url|wp_url }}"><span class="koch-mobile-area-icon" aria-hidden="true"></span><span class="koch-link-label">{{ area.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a>
-<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"><span class="koch-link-label">{{ child.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a></li>{% endfor %}</ul>
+<a class="koch-mobile-area-heading" href="{{ area.url|wp_url }}"><span class="koch-mobile-area-icon" aria-hidden="true"></span><span>{{ area.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a>
+<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"><span>{{ child.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a></li>{% endfor %}</ul>
 <button type="button" data-area-mobile-back><span class="koch-mobile-area-chevron" aria-hidden="true"></span>Terug</button></div>{% endfor %}
 </div>
 <div data-area-panels>

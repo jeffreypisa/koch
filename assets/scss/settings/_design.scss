@@ -23,6 +23,16 @@ $merge-adjacent-section-spacing: false;
 $koch-section-inline-padding: 4.75rem;
 $koch-location-grid-width: 816px;
 $ease: cubic-bezier(.25,.1,.25,1);
+$koch-hover-easing: cubic-bezier(.22,1,.36,1);
+$koch-hover-duration: .28s;
+
+@mixin koch-hover-transition($properties...) {
+ transition-property:$properties;
+ transition-duration:$koch-hover-duration;
+ transition-timing-function:$koch-hover-easing;
+ transition-delay:0s;
+}
+
 $link-hover-color: #12806b;
 $koch-areas: (familierecht:#fd897f,onroerend-goed:#15af97,erfrecht:#12806b,ondernemingsrecht:#f5cd31);
 $koch-area-label-colors: (ondernemingsrecht:#ecc21d);

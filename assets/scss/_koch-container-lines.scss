@@ -57,6 +57,14 @@
   .koch-home-hero { --koch-line-end: transparent; }
   .koch-area-feature { --koch-line-start: rgb(255 255 255 / 80%); }
 
+  .section-cta {
+   --koch-line-start: #{$white};
+   --koch-line-end: #{$white};
+  }
+  &:is(.area-onroerend-goed,.area-erfrecht) :is(.section-koch_cta,.section-koch_banner:has(.koch-cta-copy)) {
+   --koch-line-end: #{$white};
+  }
+
   .koch-search-hero {
    --koch-line-start: #{$white};
    --koch-line-end: #{$white};
@@ -145,7 +153,25 @@
  }
 }
 
+@include media-breakpoint-up(md) {
+ .koch .koch-area-feature:is(.area-familierecht,.area-ondernemingsrecht) {
+  --koch-line-start: var(--koch-ink);
+ }
+}
+
 @include media-breakpoint-up(lg) {
+ .koch.home .section-koch_quote:has(.koch-quote-row) {
+  &::before {
+   content:'';
+   position:absolute;
+   inset:0;
+   border-block:1px solid var(--koch-ink);
+   pointer-events:none;
+   z-index:2;
+  }
+  .koch-quote-shape::after {content:none;}
+ }
+
  .koch {
   .koch-error {
    @include koch-container-lines;
@@ -165,7 +191,6 @@
    z-index: 2;
   }
 
-  &.area-onroerend-goed .section-koch_cta { --koch-line-end: #{$white}; }
  }
  .koch:is(.koch-area-page,.koch-about-page) .koch-portrait:has(> img)::before {
   content:'';

@@ -22,10 +22,11 @@
   .koch-area-feature-copy {width:62%;padding:3rem 2rem;gap:1.5rem;grid-template-columns:minmax(0,1fr);}
  }
  @include media-breakpoint-down(md) {
+  .koch-area-nav {padding-inline:var(--koch-mobile-content-gutter);}
   .koch-area-feature {min-height:0;}
   .koch-area-feature-image {position:relative;z-index:0;}
   .koch-area-feature-image img {height:auto;aspect-ratio:3/2;object-fit:cover;}
-  .koch-area-feature-copy {width:100%;padding:2rem 1.5rem;grid-template-columns:minmax(0,1fr);gap:1rem;background:var(--koch-accent);}
+  .koch-area-feature-copy {width:100%;padding:2rem var(--koch-mobile-content-gutter);grid-template-columns:minmax(0,1fr);gap:1rem;background:var(--koch-accent);overflow-wrap:anywhere;}
  }
 }
 
@@ -55,14 +56,20 @@
    text-align:start;
    font:300 1rem/1.5 $font-family-sans-serif;
    text-decoration:none;
+
+   &:focus-visible {background-color:#f3f3f3;outline-offset:-4px;}
+   @media (hover:hover) and (pointer:fine) {
+    &:hover {background-color:#f3f3f3;}
+   }
+   @media (prefers-reduced-motion:no-preference) {
+    @include koch-hover-transition(background-color);
+   }
   }
-  button {background:white;}
-  button:is(:hover,:focus-visible) {background:#f3f3f3;}
+  button {background-color:white;}
   :is([data-area-mobile-open],li > a) {border-bottom:1px solid #c6c6c6;}
   [data-area-mobile-open]:last-child {border-bottom:0;}
   :is([data-area-mobile-open],.koch-mobile-area-heading) {gap:1.25rem;font-size:1.25rem;line-height:1.4;}
   .koch-mobile-area-heading {min-height:70px;background-color:var(--koch-accent);}
-  :is(a,button):focus-visible {outline-offset:-4px;}
 
   .koch-mobile-area-icon {
    flex:none;
@@ -71,7 +78,7 @@
    background:currentColor;
    mask:var(--koch-mobile-area-icon) center / contain no-repeat;
   }
-  [data-area-mobile-open]:not(:hover,:focus-visible) .koch-mobile-area-icon {color:var(--koch-accent);}
+  [data-area-mobile-open] .koch-mobile-area-icon {color:var(--koch-accent);}
   .koch-mobile-area-chevron {
    flex:none;
    inline-size:6.71072px;

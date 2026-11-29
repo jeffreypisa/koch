@@ -10,10 +10,10 @@
 @media (prefers-reduced-motion:no-preference) {
  .koch-takeover {transition:opacity .32s ease,visibility .32s ease;}
  .koch-takeover:before,.koch-takeover .koch-menu-details {transition:background-color .46s ease;}
- .koch-takeover .koch-menu-area {transition:background-color .34s ease,color .24s ease;}
- .koch .koch-area-nav a {transition:background-color .28s ease,color .28s ease;}
- .koch .koch-location,.koch .card,.koch .koch-area-card {transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease;}
- .koch .card>.overflow-hidden img,.koch .koch-location>.overflow-hidden img {transition:transform .6s cubic-bezier(.22,1,.36,1);}
+ .koch-takeover .koch-menu-area {@include koch-hover-transition(background-color,color);}
+ .koch .koch-area-nav a {@include koch-hover-transition(background-color,color);}
+ .koch .koch-location,.koch .card,.koch .koch-area-card {@include koch-hover-transition(transform,box-shadow);}
+ .koch .card>.overflow-hidden img,.koch .koch-location>.overflow-hidden img {transition:transform .6s $koch-hover-easing;}
  @media (hover:hover) and (pointer:fine) {
   .koch .koch-location:hover,.koch .card:hover,.koch .koch-area-card:hover {transform:translateY(-6px);}
   .koch .card:hover>.overflow-hidden img,.koch .koch-location:hover>.overflow-hidden img {transform:scale(1.035);}

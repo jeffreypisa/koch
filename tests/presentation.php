@@ -32,13 +32,13 @@ try{
  $check(substr_count($html,'<section ')===2,'Empty strip does not interrupt real adjacency');
  $check(substr_count($html,'data-section-surface="body"')===2,'Both transparent strips expose same effective page surface');
  $html=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'tekst','titel'=>'Media','_design'=>['overlay'=>true]],['acf_fc_layout'=>'cta','titel'=>'Different']]]);
- $check(str_contains($html,'data-section-background-media')&&str_contains($html,'data-section-surface="tertiary"'),'Interrupted and different surfaces reach markup');
+ $check(str_contains($html,'data-section-background-media')&&str_contains($html,'data-section-surface="primary"'),'Interrupted and different surfaces reach markup');
  $item=['titel'=>'Card','tekst'=>'Body','link'=>['url'=>home_url('/'),'title'=>'Home']];
  $html=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'kaarten','titel'=>'Pair','items'=>[$item,$item]]]]);
  $check(str_contains($html,'row-cols-xl-2'),'Pair renders two columns');
  $check(str_contains($html,'data-card-surface="auto"'),'Cards receive surrounding-surface contract');
  $onlyAction=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'cta','link'=>$item['link']]]]);
- $check(str_contains($onlyAction,'col-lg-auto')&&!str_contains($onlyAction,'section-intro'),'Action-only CTA has no empty text column');
+ $check(str_contains($onlyAction,'btn-light')&&!str_contains($onlyAction,'section-intro'),'Action-only CTA has a light button and no empty text column');
  $html=Components::swiper([$item,$item],['arrows'=>false,'dots'=>false]);
  $check(!str_contains($html,'slider-controls')&&!str_contains($html,'swiper-pagination'),'All controls off renders no empty controls or pagination');
  $html=Components::swiper([$item,$item],['arrows'=>'desktop','dots'=>'mobile']);

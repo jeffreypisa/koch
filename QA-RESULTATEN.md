@@ -426,3 +426,47 @@ De beschikbare Figma-frames per paginatype zijn vergeleken met de lokale weergav
 Contact is apart op negen breedtes van 320 tot 1920 px gemeten. Beide horizontale lijnen zijn exact één pixel en sluiten zonder tussenruimte aan. De buitenste verticale locatiekantlijnen komen op tablet mee. De binnenlijnen langs de kaarten komen op desktop mee. De 404 behoudt HTTP 404, de login en anonieme beheerdoorsturing werken en beide zoektoestanden zijn gecontroleerd.
 
 CodeKit bouwde zonder fouten. Alle 77 technische controles slaagden. De volledige Playwright-reeks eindigde met 100 geslaagde en 6 overgeslagen scenario’s, inclusief submenu’s en slidergrenzen. De testfixtures zijn opgeruimd.
+
+## Focusrand teamfilters — 1.24.10
+
+Met Tab tonen Functie en Rechtsgebied één groene binnenrand op 390 en 1440 px. Login, afgeschermd beheer, lege zoekresultaten en 404 zijn gecontroleerd. Alle 77 technische controles en 100 browsertests slaagden. Zes scenario’s zijn overgeslagen. De browserfixtures zijn opgeruimd.
+
+## CTA, hover en footer — 1.24.11–1.24.12
+
+De vier gepubliceerde foto-CTA’s en de grijze CTA in een WordPress/Twig-proef zijn op zes breedtes van 320 tot 1920 px gecontroleerd. De grijze proef heeft geen pagina-inhoud gewijzigd. Tekst met foto gebruikt 26 px tussen alinea en tekstlink. De rode en gele rechtsgebiedpanelen zijn ook bij de desktop- en tabletgrens op de donkere linker kantlijn getest.
+
+Chrome bevestigde bij de formulierknop, footerknop en tekstlink dezelfde hovercurve en duur. Beide knoppen bewegen 4 px omhoog. Bij verminderde beweging zijn deze overgangen uitgeschakeld. Contactlabels delen op acht breedtes dezelfde insprong. Op desktop zijn de tekstrijen per kolom vergeleken en zijn beide lijnen rond de ronde strook over de volle breedte gemeten.
+
+De 77 technische controles, 100 browsertests en 10 gerichte tests op de laatste build slaagden. Zes scenario’s uit de volledige browserreeks zijn overgeslagen. Login, anoniem beheer, 404 en lege zoekresultaten zijn gecontroleerd.
+
+## Verticale centrering ronde strook — 1.24.13
+
+Op de homepage, Testament en Woning kopen delen de twee tekstblokken het midden van de strook op 992, 1440 en 1920 px. De gestapelde opmaak toont 24 px tussenruimte op 375 en 768 px. Login, anoniem beheer, 404 en lege zoekresultaten zijn gecontroleerd. Alle 77 technische controles en acht gerichte browsertests slaagden.
+
+## Mobiele menutypografie — 1.24.14
+
+Source Sans Pro Light en Semibold zijn op 320, 375, 500 en 767 px gecontroleerd met de daadwerkelijk geladen fonts. De rechtsgebiediconen zijn 18 px en het sluitkruis 16 px hoog naast het vergrootglas van 15 px. Hoofdmenu, rechtsgebieden, onderwerpen, Over ons, terugnavigatie en sluiten zijn doorlopen. Login, anoniem beheer, 404 en lege zoekresultaten zijn gecontroleerd. De 77 technische controles en 100 browsertests slaagden. Zes scenario’s zijn overgeslagen.
+
+## Consistente menurijen en headerhover — 1.24.15–1.24.17
+
+Op 320, 375, 500 en 767 px zijn hoofdmenu, Over ons en alle vier rechtsgebiedpanelen gecontroleerd op 20/28 px Source Sans Pro Light, kleurcontrast per kleurvlak, gedeelde rijhoogte en scheidingslijnen. Op zeven breedtes tot 1440 px is de ronde hoverachtergrond van 44 px gemeten voor de zoek- en menubediening. De focusring volgt de ronde vorm.
+
+Op 500 px vult en leegt de rechtsgebiedlijn met muishover. De lijn werkt ook met toetsenbordfocus. Het icoon blijft op zijn plek en bij verminderde beweging is de overgang direct. Login, anoniem beheer, 404 en lege zoekresultaten zijn gecontroleerd. CodeKit bouwde zonder fouten, alle 77 technische controles en 100 browsertests slaagden en zes scenario’s zijn overgeslagen.
+
+## Mobiele kantlijnen en hover op de homepage — 1.24.18–1.24.21
+
+In lokaal Chrome zijn 44 openbare WordPress-pagina’s, twee zoekroutes en twee foutpaginaverzoeken gemeten op 320, 375, 500 en 767 px. Met en zonder JavaScript bleven de gemeten teksten, formuliervelden, cijferregels en actieve tijdlijn binnen de gedeelde kantlijn. Er was geen horizontale paginaoverloop. De rapporten en opnames staan in output/qa/mobile-kantlijn-1.24.21.
+
+De browserproeven controleren de uitlijning in hoofdmenu, rechtsgebieden, onderwerppanelen en Over ons. Muishover is apart gecontroleerd op alle vier de rechtsgebiedenlijsten van de homepage, inclusief de geopende panelen en Terug. Alle rijen kregen dezelfde achtergrond en de vier accentkleuren bleven behouden. De tijdlijn behield het actieve jaar in het midden. Login gaf 200, anoniem beheer verwees door naar login, de ontbrekende pagina gaf 404 en de zoekroute zonder resultaten toonde haar lege toestand.
+
+CodeKit bouwde zonder fouten. Alle 77 technische controles en 100 browsertests slaagden. Zes browserscenario’s zijn overgeslagen en tijdelijke fixtures zijn opgeruimd.
+
+## Mobiele footer — 1.24.22
+
+De linkerzijde van de vier contacticonen valt exact samen met de bijbehorende linkkolom erboven op 320, 375, 390, 500, 714 en 767 px. Visueel gecontroleerd op 320 en 714 px. Ook op 768, 992 en 1440 px is geen horizontale paginaoverloop gemeten. Login, anoniem beheer, de 404-route en de lege zoekweergave zijn gecontroleerd. CodeKit bouwde zonder fouten. Alle 77 technische controles en 100 browsertests slaagden, zes scenario’s zijn overgeslagen en tijdelijke fixtures zijn opgeruimd.
+
+## Rechtsgebiedstrook, grafieken en zoekhover — 1.24.23
+
+In lokaal Chrome en Playwright WebKit zijn de vier tabs op de homepage en op Rechtsgebieden doorlopen, inclusief pijltjestoetsen, de mobiele uitklaplijst, terugnavigatie en zichtbare panelen zonder JavaScript. Beide SVG-grafieken op Verdeling woning behielden hun verhouding op 320, 390, 768, 991, 1440, 1781 en 1920 px. De vervorming uit de Safari-screenshot was in Playwright WebKit vooraf niet reproduceerbaar. De desktopzoekcirkel meet 28 px en het klikvlak blijft 32 bij 32 px. De toetsenbordfocus, anonieme beheerlogin, 404 en de lege zoekweergave zijn gecontroleerd.
+
+CodeKit bouwde zonder fouten en alle 77 technische controles slaagden. De volledige browserreeks leverde 99 geslaagde tests en zeven geplande skips op, inclusief controles van submenu's en slidergrenzen. De twee tests die nog naar het oude kaartraster zochten, slaagden na aanpassing op desktop en mobiel. De tijdelijke browserfixtures zijn opgeruimd.

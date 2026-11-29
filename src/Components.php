@@ -51,7 +51,15 @@ final class Components {
             $ratio=(\BlancoImageRatios::definitions()[$options['ratio']??'natural']??null);
             if($ratio)$attrs['style']='aspect-ratio:'.$ratio['w'].'/'.$ratio['h'].';object-fit:contain;';
         }
-        if(get_post_mime_type((int)$id)==='image/svg+xml')$attrs=array_merge($attrs,\BlancoSvgUploads::dimensions(get_attached_file((int)$id)));
+        if (get_post_mime_type((int)$id) === 'image/svg+xml') {
+            $dimensions = \BlancoSvgUploads::dimensions(get_attached_file((int)$id));
+            $attrs = array_merge($attrs, $dimensions);
+            // SVG scales from one source. Preserve its measured ratio for uncropped illustrations.
+            unset($attrs['srcset'], $attrs['sizes']);
+            if ($fit === 'contain' && $dimensions && !isset($attrs['style'])) {
+                $attrs['style'] = 'aspect-ratio:'.$dimensions['width'].'/'.$dimensions['height'].';';
+            }
+        }
         $html=wp_get_attachment_image((int)$id, $options['size'] ?? 'blanco-card', false, $attrs) ?: '';
         if(!$html)return '';
         // A real art-directed mobile crop uses the same focus/crop chain as the fallback image.

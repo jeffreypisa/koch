@@ -22,6 +22,12 @@ test('Koch outline buttons fill left to right with keyboard and reduced-motion s
     await page.emulateMedia({reducedMotion:'reduce'});
     await expect(button).toHaveCSS('transition-duration','0s');
     await page.setExtraHTTPHeaders({});await page.goto(home());
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    for (const selector of ['.koch-form-copy .ff-btn-submit','.koch-footer-action .btn','.koch-cta-copy .koch-link-arrow']) {
+        const control=page.locator(selector).first();
+        await expect(control).toHaveCSS('transition-duration','0.28s');
+        await expect(control).toHaveCSS('transition-timing-function','cubic-bezier(0.22, 1, 0.36, 1)');
+    }
     const input=page.locator('.fluentform input.ff-el-form-control').first();
     await expect(input).toHaveCSS('border-top-color','rgba(0, 0, 0, 0)');
     await input.focus();

@@ -48,7 +48,7 @@ return [
     'presentation' => [
         'page_surface'=>'body',
         'defaults'=>['background'=>'transparent','gap'=>'standard','columns'=>3,'card_surface'=>'auto','background_media'=>false,'overlay'=>false,'spacing'=>true,'slider'=>['arrows'=>'desktop','dots'=>'mobile','mobileOnly'=>false]],
-        'types'=>['koch_tekst_foto'=>['background_media'=>true,'spacing'=>false],'koch_geschiedenis'=>['background'=>'tertiary'],'koch_cta'=>['background_media'=>true,'spacing'=>false],'cta'=>['background'=>'tertiary'],'koch_banner'=>['background_media'=>true,'spacing'=>false],'koch_uitgelicht'=>['background_media'=>true,'spacing'=>false],'koch_formulier'=>['background_media'=>true,'spacing'=>false],'koch_locaties'=>['background'=>'tertiary']],
+        'types'=>['koch_tekst_foto'=>['background_media'=>true,'spacing'=>false],'koch_geschiedenis'=>['background'=>'tertiary'],'koch_cta'=>['background_media'=>true,'spacing'=>false],'cta'=>['background'=>'primary','spacing'=>false],'koch_banner'=>['background_media'=>true,'spacing'=>false],'koch_uitgelicht'=>['background_media'=>true,'spacing'=>false],'koch_formulier'=>['background_media'=>true,'spacing'=>false],'koch_locaties'=>['background'=>'tertiary']],
         'hero'=>['background'=>'transparent','hidden'=>false],
     ],
     'sections' => ['tekst','tekst_beeld','kaarten','collectie','accordion','galerij','cta','contact','koch_rechtsgebieden','koch_quote','koch_banner','koch_locaties','koch_formulier','koch_portret','koch_uitgelicht','koch_tekst_foto','koch_cijfers','koch_grafiek_staaf','koch_grafiek_ring','koch_geschiedenis','koch_cta','koch_review'],

@@ -2,6 +2,62 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 1.24.23 — 2026-11-25
+
+- Verklein de zoekhover in de topbar en borg de beeldverhouding van SVG-grafieken
+
+## 1.24.22 — 2026-11-24
+
+- Lijn de contacticonen in de mobiele footer uit met de linkkolommen erboven.
+
+## 1.24.21 — 2026-11-24
+
+- Gebruik de mobiele kantlijn ook in de navigatie en rechtsgebiedenweergave zonder JavaScript.
+
+## 1.24.20 — 2026-11-24
+
+- Houd cijfers, CTA-koppen, tijdlijn en overige mobiele inhoud binnen de gedeelde kantlijn.
+
+## 1.24.19 — 2026-11-24
+
+- Gebruik voor de mobiele rechtsgebiedenlijst op de homepage een grijze hoverachtergrond en behoud de icoonkleuren.
+
+## 1.24.18 — 2026-11-24
+
+- Lijn de mobiele header, menurijen en actiebalk op dezelfde kantlijn uit.
+
+## 1.24.17 — 2026-11-24
+
+- Animeer de scheidingslijn van mobiele rechtsgebiedrijen en houd de iconen stil.
+
+## 1.24.16 — 2026-11-24
+
+- Geef zoek- en menu-iconen één ronde hoverachtergrond in de header.
+
+## 1.24.15 — 2026-11-24
+
+- Maak alle mobiele menurijen gelijk in typografie, tekstkleur en scheidingslijn.
+
+## 1.24.14 — 2026-11-24
+
+- Herstel de mobiele menutypografie en verklein de rechtsgebiediconen en het sluitkruis.
+
+## 1.24.13 — 2026-11-24
+
+- Centreer beide tekstblokken in de ronde strook op desktop.
+
+## 1.24.12 — 2026-11-24
+
+- Trek de hover-easing gelijk, lijn de footer uit en herstel de lijnen rond de ronde strook.
+
+## 1.24.11 — 2026-11-24
+
+- Werk de Figma-CTA’s af en corrigeer de kantlijnkleur en linkafstand.
+
+## 1.24.10 — 2026-11-24
+
+- Toon één focusrand binnen de keuzelijsten op Ons team.
+
 ## 1.24.9 — 2026-11-24
 
 - Herstel de scheidslijnen op Contact en trek de lijnen per Figma-paginatype gelijk.

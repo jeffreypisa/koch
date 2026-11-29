@@ -20,6 +20,17 @@ test('Koch counters enter once, retain Dutch notation and finish on reduced moti
     await expect(experience).toHaveText('90+');
     await page.goto(url('/rechtsgebieden/familierecht/samenwonen/'));
     await expect(page.locator('[data-koch-count]')).toHaveText(['60%','70.141','3,1','255.250']);
+    if(page.viewportSize().width<768) {
+        const hero=await page.locator('.koch-page-hero h1').boundingBox();
+        const rows=await page.locator('.koch-facts-values > div').evaluateAll(items=>items.map(item=>{
+            const {left,right}=item.getBoundingClientRect();
+            return {left,right};
+        }));
+        for(const row of rows) {
+            expect(row.left).toBeCloseTo(hero.x,1);
+            expect(row.right).toBeCloseTo(hero.x+hero.width,1);
+        }
+    }
     await page.emulateMedia({reducedMotion:'no-preference'});await page.reload();
     const decimal=page.locator('[data-koch-count]').nth(2);await decimal.scrollIntoViewIfNeeded();
     await expect.poll(async()=>{const n=Number((await decimal.textContent()).replace(',','.'));return n>0&&n<3.1;}).toBe(true);

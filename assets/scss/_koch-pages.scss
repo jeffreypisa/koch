@@ -63,7 +63,7 @@
     &::after {
      content:'';position:absolute;inset:0;pointer-events:none;
      background:var(--koch-history-arrow) center / auto no-repeat;
-     @media (prefers-reduced-motion:no-preference) {transition:filter .2s ease;}
+     @media (prefers-reduced-motion:no-preference) {@include koch-hover-transition(filter);}
     }
     &:is(:hover,:focus-visible):not(:disabled)::after {filter:brightness(.86);}
     &:focus-visible {outline:2px solid var(--koch-ink);outline-offset:2px;}
@@ -113,7 +113,7 @@
  .koch-select-filters {margin-bottom:3rem;}
  .koch-select-filters>[data-filter-name] {width:240px;margin-bottom:0!important;}
  .koch-select-filters select {background-color:#f5f5f5;border:0;border-radius:0;padding:1rem;min-height:52px;font-size:16px;font-weight:300;}
- .koch-select-filters select:focus {box-shadow:0 0 0 2px #12806b;}
+ .koch-select-filters select:focus {outline:2px solid #12806b;outline-offset:-2px;box-shadow:none;}
  &.koch-faq-page {
   .koch-page-hero .koch-label {color:var(--koch-ink);}
   .koch-faq {max-width:1020px;}
@@ -132,6 +132,7 @@
  .koch-text-photo-copy {padding:5rem max(36px,calc((100vw - 1050px)/2));padding-right:5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
  .koch-text-photo-copy .koch-label,.koch-text-photo-copy .koch-text-link {color:white;}
  .koch-text-photo-copy .rich-text {font-size:16px;line-height:1.75;}
+ .koch-text-photo-copy .rich-text + .koch-text-link {margin-block-start:1.625rem;}
  .koch-text-photo-image img {width:100%;height:100%;object-fit:cover;}
  .koch-faq-filters {display:flex;justify-content:flex-end;gap:24px;margin-bottom:4.6875rem;}
  .koch-faq-filters > div {position:relative;flex:0 1 330px;min-width:0;}
@@ -213,10 +214,6 @@
  .koch-related {background:#f3f3f3;}
  .koch-related .row {max-width:996px;margin-inline:auto;}
  .koch-related .card {border:1px solid #ddd!important;background:white;}
- .section-koch_cta .koch-cta-copy {background:var(--koch-accent);}
- &.home .section-koch_cta .koch-cta-copy {background:#f5cd31;}
- &.area-onroerend-goed .section-koch_cta .koch-cta-copy,&.area-erfrecht .section-koch_cta .koch-cta-copy {color:white;}
- &.area-onroerend-goed .section-koch_cta .koch-text-link,&.area-erfrecht .section-koch_cta .koch-text-link {color:white;}
  @include media-breakpoint-down(lg) {
   .koch-archive-card h2 {font-size:24px;}
   .koch-article-body h1 {font-size:32px;}
@@ -226,13 +223,13 @@
   .koch-map-markers:before {top:6.7%;}
   .koch-map-markers:after {top:65.5%;}
   .koch-page-hero .lead,.koch-article-body .lead {font-size:16px;line-height:24px;}
-  .koch-facts {min-height:0;}
+  .koch-facts {--bs-gutter-x:0;min-height:0;}
   .koch-text-photo-copy {padding:3rem var(--koch-mobile-content-gutter);}
   .koch-text-photo-image img {height:auto;}
   .koch-facts-values>div {border-bottom:1px solid var(--koch-accent)!important;padding:1rem 0;}
   .koch-page-hero.has-image .koch-page-hero-copy {padding-inline:var(--koch-mobile-content-gutter);}
   .koch-facts-values>div:last-child {border-bottom:0!important;}
-  .koch-facts-values dd {font-size:36px;}
+  .koch-facts-values dd {font-size:36px;white-space:normal;overflow-wrap:anywhere;}
   .koch-graph {--bs-gutter-y:2rem;}
   .koch-graph figure {max-width:100%;}
   .section-koch_geschiedenis {background:#fff;padding-top:2rem;}
@@ -249,8 +246,10 @@
   .koch-history-timeline {
    --koch-history-step:clamp(5.5rem,36vw,10rem);
    background:var(--koch-history-track);
-   margin-top:0;
-   padding-inline:calc((100vw - var(--koch-history-step)) / 2);
+   box-shadow:0 0 0 100vmax var(--koch-history-track);
+   clip-path:inset(0 -100vmax);
+   margin:0;
+   padding-inline:calc((100% - var(--koch-history-step)) / 2);
    overflow-x:auto;
    scrollbar-width:none;
   }
@@ -265,9 +264,9 @@
   .koch-faq-item summary {font-size:18px;}
   .koch-faq-item .rich-text {padding-right:0;}
   .koch-error {display:block;}
-  .koch-error-mark {min-height:260px;}
+  .koch-error-mark {min-height:260px;padding-inline:var(--koch-mobile-content-gutter);}
   .koch-error-copy {padding:3rem var(--koch-mobile-content-gutter);}
-  .koch-search-hero>.container,.koch-search-results>.container {padding-inline:var(--koch-mobile-content-gutter);}
+  :is(.koch-search-hero,.koch-search-results,.koch-article-download)>.container {padding-inline:var(--koch-mobile-content-gutter);}
   .koch-search-result-symbol {width:50px;height:60px;}
   .koch-search-result a {gap:1.5rem;}
  }

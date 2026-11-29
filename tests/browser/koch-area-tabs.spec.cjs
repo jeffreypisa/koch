@@ -78,6 +78,10 @@ test('Koch area tabs switch all content, stay full width and never clip links',a
             const panel=group.getByRole('tabpanel');
             await expect(panel).toHaveCount(1);
             await expect(panel).toHaveAttribute('data-area-panel',slug);
+            if (slug==='familierecht' || slug==='ondernemingsrecht') {
+                const rail=await panel.evaluate(el=>getComputedStyle(el,'::after').borderLeftColor);
+                expect(rail).toBe('rgb(80, 84, 86)');
+            }
             const image=panel.locator('.koch-area-feature-image img');
             if(width>=992)await image.scrollIntoViewIfNeeded();
             else await expect(image).toBeHidden();

@@ -335,7 +335,7 @@ Locatiekaarten, geschiedenis en andere teasers verschijnen per kaart als één g
 
 ## Mobiele menurijen
 
-Het mobiele hoofdmenu en de submenu’s gebruiken één tekstmaat van 20 px met Source Sans Pro Light. De eerste overzichtslink deelt het gewicht en de scheidingslijn van de andere rijen. Terug is een menu­rij over de volle breedte met een lijn eronder. Rechtsgebiediconen gebruiken een vak van 24 px. Mijn dossier is een gewone tekstlink met de gedeelde hover- en focusunderline.
+Het mobiele hoofdmenu en alle submenurijen gebruiken op gebruikersverzoek Source Sans Pro Light op 20 px met 28 px regelhoogte. Ook de overzichtslink en Terug volgen die tekstrol. Rijen zijn minimaal 58 px hoog met dezelfde scheidingslijn die de tekstkleur volgt. Tekst en iconen zijn wit op donker en groen en donkergrijs op geel en koraal. Rechtsgebiediconen gebruiken een vak van 18 px. Het sluitkruis is 16 px hoog. Mijn dossier blijft een tekstlink van 16 px Semibold in de actiebalk.
 
 De mobiele homepage volgt voor de horizontale uitlijning Figma 155:6435, 166:6863 en 182:8406. De tekstkantlijn van 36 px loopt door van de hero tot de locaties en het offerteformulier. Het kader van het rechtsgebiedenmenu begint op 20 px, met de icoonpositie op dezelfde kantlijn als de tekst erboven. De originele mobiele chevrons nemen de kleur van hun rij over. In het gekozen rechtsgebied neemt ook het rechtsgebiedicoon de tekstkleur over. De ingeklapte lijst toont de accentkleuren uit het ontwerp.
 
@@ -346,3 +346,23 @@ Contact (1:1893) heeft één horizontale lijn onder de hero en één tussen het 
 De desktopovergangen rond het formulier volgen Contact, Home (1:2856), Over ons (1:1710), het kennisarchief (1:4004) en de rechtsgebiedframes (1:3498 en 1:3759). De horizontale scheiding tussen rechtsgebiedonderwerpen volgt de stroken, ongeacht het beeldformaat. Kennis- en teamkaarten delen de dunne neutrale omranding. In een kennisartikel (1:1357) volgen beide lijnen rond de titel het artikelraster. Op de 404 (1:1101) lopen de twee horizontale lijnen in wit over groen en in grijs door op het tekstvlak.
 
 Voor mobiele pagina’s zonder eigen Figma-frame volgen de lijnen de gedeelde mobiele kantlijn en de getoonde mobiele componenten. Zie docs/FIGMA-PAGINAS.md voor de koppeling van pagina’s en frames.
+
+## CTA-strook en rechtsgebiedpanelen
+
+Figma 12:11044 toont vier fotostroken en de grijze tekstvariant. De fotostrook koppelt de paneelkleur aan het bestaande rechtsgebied. Geel en koraal gebruiken donkere tekst. Turquoise en donkergroen gebruiken witte tekst en een witte rechterkantlijn in het desktopraster. De desktopverdeling is 50,8% beeld en 49,2% tekst. Onder de kop staat de tekstlink op 29 px afstand. Mobiel stapelen foto en kleurvlak.
+
+De bestaande CTA-strook zonder foto gebruikt Figma 5:3973 met een grijs vlak, witte knop en originele witte boog. De footeractie volgt de opmaak uit de paginaframes. De linker kantlijn in de rode en gele rechtsgebiedpanelen is donker op gebruikersverzoek. In Tekst met foto volgt de tekstlink de afstand van 26 px uit 121:7292.
+
+De ronde strook op de homepage krijgt op desktop over de volle breedte een boven- en onderlijn. De footer volgt de gelijke linkrijen uit 27:17945. Contacticonen staan in een vaste positie met dezelfde tussenruimte tot elk label. Knoppen en tekstlinks delen voor hover 280 ms met cubic-bezier(.22, 1, .36, 1). Dat geldt ook voor Fluent Forms, onderlijnen en pijlen. Fotobeweging gebruikt dezelfde curve met de bestaande langere duur.
+
+De zoek- en menubediening in de header deelt een ronde hoverachtergrond van 44 px met dezelfde lichte grijstint. De ronde focusring staat binnen het klikvlak. De desktopzoekknop houdt de uitlijning van het vergrootglas in de topbar en centreert de cirkel rond het icoon.
+
+Op mobiel delen het logo, de ronde menuknop, de menurijen en de actiebalk de bestaande kantlijnen van 36 px. Op de homepage krijgt elke rij in de mobiele rechtsgebiedenlijst een lichtgrijze achtergrond bij aanwijzen en zichtbare toetsenbordfocus. De scheidingslijnen blijven statisch en de rechtsgebiediconen in de ingeklapte lijst behouden hun accentkleur.
+
+In het mobiele uitklapmenu blijven de rechtsgebiediconen op hun plek. Aanwijzen en toetsenbordfocus laten de scheidingslijn van de hele rij vollopen.
+
+De mobiele cijfers en bijbehorende scheidingslijnen delen de kantlijn van de hero en de lopende tekst. De tijdlijnjaren schuiven binnen diezelfde marge onder het schermbrede kleurvlak. Lange CTA-koppen kunnen afbreken op smalle schermen. Ook de navigatie en de rechtsgebiedenweergave zonder JavaScript volgen de mobiele kantlijn.
+
+De overzichtspagina Rechtsgebieden gebruikt in WordPress dezelfde strook ‘Uitgelicht rechtsgebied’ als de homepage, met Onroerend goed als eerste actieve tab op desktop. Op mobiel gebruikt de strook de bestaande uitklapbare lijst.
+
+De hover- en focuscirkel rond Zoeken in de desktop-topbar is 28 px. Het vergrootglas behoudt zijn positie en de link behoudt zijn klikvlak. Diagrammen op verdiepingspagina’s krijgen hun eigen SVG-verhouding mee vanuit de beeldhelper.

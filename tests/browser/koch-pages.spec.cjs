@@ -21,6 +21,11 @@ test('Koch vertical lines follow the full strip and the Figma sides',async({page
     });
 
     await page.goto(url('/'));
+    const quoteLines=await page.locator('.section-koch_quote').first().evaluate(element=>{
+        const style=getComputedStyle(element,'::before');
+        return [style.borderTopWidth,style.borderBottomWidth,style.left,style.right];
+    });
+    expect(quoteLines).toEqual(testInfo.project.name==='mobile'?['0px','0px','auto','auto']:['1px','1px','0px','0px']);
     if(testInfo.project.name==='mobile') {
         for(const selector of ['.koch-home-hero','.section-koch_quote','.section-koch_locaties','.section-koch_formulier']){
             expect((await lines(selector)).content).toBe('none');
@@ -233,7 +238,7 @@ test('Ondernemingsrecht uses the Figma label and surface colors and uploaded ill
     await expect(intro.locator('.koch-label')).toHaveText('Introductie');
     await expect(intro.locator('.koch-label')).toHaveCSS('color','rgb(236, 194, 29)');
     await expect(intro.locator('.koch-illustration img')).toHaveAttribute('src',/\.svg$/);
-    await expect(page.locator('.section-koch_cta .koch-cta-copy')).toHaveCSS('background-color','rgb(245, 205, 49)');
+    await expect(page.locator('.section-koch_cta .koch-cta-copy')).toHaveCSS('background-color','rgb(247, 206, 51)');
     const link=intro.locator('.koch-text-link');
     if(testInfo.project.name==='desktop')await link.hover();
     else {await page.keyboard.press('Tab');await link.focus();}
@@ -302,12 +307,14 @@ test('Koch history timeline follows slides, keyboard and reduced motion',async({
 });
 
 test('Koch detail graphs are real responsive SVG media',async({page})=>{
-    await page.goto(url('/rechtsgebieden/familierecht/samenwonen/'));
+    await page.goto(url('/rechtsgebieden/onroerend-goed/verdeling-woning/'));
     const viewport=page.viewportSize();
     const graphs=page.locator('.koch-graph img');await expect(graphs).toHaveCount(2);
     for(const graph of await graphs.all()){
         await graph.scrollIntoViewIfNeeded();await expect(graph).toBeVisible();
         expect(await graph.getAttribute('src')).toMatch(/\.svg(?:\?|$)/);
+        expect(await graph.getAttribute('sizes')).toBeNull();
+        expect(await graph.getAttribute('srcset')).toBeNull();
         await expect.poll(()=>graph.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
         const rect=await graph.boundingBox();expect(rect.width).toBeGreaterThan(150);expect(rect.height).toBeGreaterThan(150);
     }
