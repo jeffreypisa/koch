@@ -93,6 +93,29 @@ test('slider boundaries, final card and single-card controls',async({page,fixtur
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
+test('slider accepts horizontal trackpad gestures and leaves vertical scroll and boundaries alone',async({page,fixtureState})=>{
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await open(page,fixtureState,'components');
+    const track=page.locator('.js-swiper').first();
+    await track.evaluate(element=>element.scrollIntoView({block:'center',behavior:'instant'}));
+    const wheel=async(deltaX,deltaY=0)=>track.evaluate((element,{deltaX,deltaY})=>
+        element.dispatchEvent(new WheelEvent('wheel',{deltaX,deltaY,bubbles:true,cancelable:true})),{deltaX,deltaY});
+    const active=()=>track.evaluate(element=>element.swiper.activeIndex);
+    expect(await wheel(-60)).toBe(true);
+    expect(await wheel(8,70)).toBe(true);
+    expect(await active()).toBe(0);
+    expect(await wheel(12)).toBe(false);
+    expect(await wheel(30)).toBe(false);
+    const moved=await active();
+    expect(moved).toBeGreaterThan(0);
+    expect(await wheel(60)).toBe(false);
+    expect(await active()).toBe(moved);
+    await page.waitForTimeout(180);
+    await track.hover();
+    await page.mouse.wheel(-80,0);
+    await expect.poll(active).toBe(0);
+});
+
 test('gallery next, thumbnail, zoom, Escape and focus restoration',async({page,fixtureState,isMobile})=>{
     await open(page,fixtureState,'components');
     const trigger=page.getByRole('link',{name:'Vergroot afbeelding: Browser image 1',exact:true});await trigger.click();

@@ -13,6 +13,7 @@ test('Koch cards lift, cast a shadow and keep zoom inside the image frame',async
         const before=await card.boundingBox();
         if(testInfo.project.name==='desktop'){
             await card.hover();
+            await expect(card.locator('.koch-text-link')).toHaveCSS('color','rgb(18, 128, 107)');
             await expect(card).toHaveCSS('transform','matrix(1, 0, 0, 1, 0, -6)');
             await expect(image).toHaveCSS('transform','matrix(1.035, 0, 0, 1.035, 0, 0)');
             expect(await card.evaluate(el=>getComputedStyle(el).boxShadow)).not.toBe('none');
@@ -25,5 +26,6 @@ test('Koch cards lift, cast a shadow and keep zoom inside the image frame',async
         }
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
         const link=card.locator('a').first();await link.focus();await expect(link).toBeFocused();
+        await expect(card.locator('.koch-text-link')).toHaveCSS('color','rgb(18, 128, 107)');
     }
 });

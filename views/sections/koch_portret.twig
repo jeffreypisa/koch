@@ -5,5 +5,10 @@
         <div class="rich-text mb-4">{{ section.tekst|raw }}</div>
         {{ (koch_topic_page ? button(section.link, 'text') : button(section.link))|raw }}
     </div>
-    <div class="col-lg-5 koch-portrait">{{ image(section.afbeelding,{size:'koch-specialist',sizes:'(min-width: 992px) 40vw,100vw'})|raw }}</div>
+    {% set photo = image(section.afbeelding, {size:'koch-specialist', sizes:'(min-width: 992px) 40vw,100vw'}) %}
+    <div class="col-lg-5 koch-portrait">
+        {% if photo %}
+            <div class="koch-portrait-frame"><div class="koch-portrait-mask">{{ photo|raw }}</div></div>
+        {% endif %}
+    </div>
 </div>

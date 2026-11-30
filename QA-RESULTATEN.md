@@ -470,3 +470,159 @@ De linkerzijde van de vier contacticonen valt exact samen met de bijbehorende li
 In lokaal Chrome en Playwright WebKit zijn de vier tabs op de homepage en op Rechtsgebieden doorlopen, inclusief pijltjestoetsen, de mobiele uitklaplijst, terugnavigatie en zichtbare panelen zonder JavaScript. Beide SVG-grafieken op Verdeling woning behielden hun verhouding op 320, 390, 768, 991, 1440, 1781 en 1920 px. De vervorming uit de Safari-screenshot was in Playwright WebKit vooraf niet reproduceerbaar. De desktopzoekcirkel meet 28 px en het klikvlak blijft 32 bij 32 px. De toetsenbordfocus, anonieme beheerlogin, 404 en de lege zoekweergave zijn gecontroleerd.
 
 CodeKit bouwde zonder fouten en alle 77 technische controles slaagden. De volledige browserreeks leverde 99 geslaagde tests en zeven geplande skips op, inclusief controles van submenu's en slidergrenzen. De twee tests die nog naar het oude kaartraster zochten, slaagden na aanpassing op desktop en mobiel. De tijdelijke browserfixtures zijn opgeruimd.
+
+## Openingsanimatie homepage — 1.24.24
+
+Op `koch.test` bleven label, titel en intro bij het afronden exact uitgelijnd op 390, 820, 1440 en 1660 px. De foto bereikte tijdens het openen 106,5% schaal en keerde terug naar 100%. In een stilgezet Chrome-beeld was zichtbaar hoe het grijze vlak doorliep in de open ruimte naast de deels onthulde foto.
+
+De volledige Chrome-suite op desktop en mobiel had 103 geslaagde controles en zeven niet-toepasselijke scenario’s. Onder meer de wisseling en grenzen van sliders, submenu’s, de werking zonder JavaScript en verminderde beweging zijn gecontroleerd. De tijdelijke fixtures zijn opgeruimd. Login gaf 200, anoniem beheer verwees naar de login, de foutpagina gaf 404 en zoeken zonder resultaten toonde de verwachte melding.
+
+## Hero en takeovermenu — 1.24.25
+
+De eerste foto zoomt van 109% naar 100% vóór de eerste sliderwissel. Chrome bevestigde een gedeelde kleurgrens voor tegel, tekst en icoon en een geleidelijke overgang van de rechterkolom. Bij het passeren van tussenlinks bleef de bestaande foto zichtbaar. De submenu-tekst en scheidingslijn bewogen samen op 390, 820 en 1440 px, met een vaste positie van de link en een meebewegende pijl op mobiel. De volledige browserreeks telde 104 geslaagde controles en acht niet-toepasselijke scenario’s. De 77 basiscontroles slaagden.
+
+## FAQ, footer en lokaal team — 1.24.26
+
+Op een onderwerpdetail en de losse FAQ-pagina bleef zonder JavaScript één antwoord tegelijk open. De browserreeks controleerde dit ook na twee AJAX-selecties. De linkteksten in de footer zijn met muis en toetsenbord gecontroleerd. Op het lokale teamoverzicht zijn beide unieke ingevulde Figma-kaarten en hun portretten gecontroleerd. Het nieuwe portret is op desktop en mobiel beoordeeld. De tijdelijke website-import is lokaal opgeruimd.
+
+De Chrome-suite telde 106 geslaagde controles en acht niet-toepasselijke scenario’s. De tijdelijke fixtures zijn opgeruimd. Login gaf 200, anoniem beheer verwees naar de login, de foutpagina gaf 404 en zoeken zonder resultaten toonde de verwachte melding.
+
+## Tegelhover en actieve submenu-onderstreping — 1.24.27
+
+Chrome controleerde de aanwijstijd van 100 ms voor het wisselen tussen rechtsgebiedtegels. Bij het openen van ‘Over ons’ stond de onderstreping van 2 px op dezelfde hoogte als de inschuivende tekst. De volledige browserreeks telde 106 geslaagde controles en acht niet-toepasselijke scenario’s. De 77 basiscontroles slaagden. Login, anoniem beheer, de 404 en de lege zoekmelding gaven de verwachte respons.
+
+## Teamkaarten en FAQ-overgang — 1.25.0–1.25.2
+
+Het lokale teamoverzicht toont 14 Figma-portretten. Twaalf gekoppelde profielen hebben de openbare werkgegevens en functietitels. Twee voorbeeldprofielen hebben lege contact- en functievelden. Van de 22 rechtsgebiedtoewijzingen zijn er 17 voorlopig. De twee filters werken samen en behouden hun waarde bij herladen. De Figma-uitsneden en kaartopmaak zijn bekeken op 390, 820 en 1440 px.
+
+De FAQ-overgang is in Chrome en Playwright WebKit op desktop en mobiel gemeten in beide richtingen. Eén antwoord blijft geopend bij wisselen en de overgang vervalt bij verminderde beweging. De FAQ blijft zonder JavaScript bruikbaar. CodeKit bouwde zonder fouten. Login gaf 200, anoniem beheer verwees naar de login, de foutpagina gaf 404 en zoeken zonder resultaten toonde de lege melding.
+
+De volledige Chrome-reeks telde 110 geslaagde controles en acht overgeslagen scenario’s. Alle 77 basiscontroles slaagden. De tijdelijke browserfixtures zijn opgeruimd.
+
+## Overzichten en portretstrook — 1.25.3
+
+Op Koch zijn de afstanden rond de filters gemeten op 390, 768, 992, 1440 en 1920 px. Op die breedtes is geen horizontale overloop gemeten. Kennisoverzicht is op desktop naast Figma 1:4004 gelegd en op mobiel bekeken. Beide filtericonen laden en de lijn staat 13 px onder het filterlabel. Kennis- en teamkaarten hebben in Chrome dezelfde randbreedte van 0 px en dezelfde schaduw. Wissen werkt via AJAX en via een gewone link zonder JavaScript.
+
+Het portret op Over ons werd op desktop en mobiel van rechts naar links onthuld zonder transformatie van de foto. Bij verminderde beweging en zonder JavaScript was de foto geheel zichtbaar. De login gaf 200, anoniem beheer verwees naar de login, de foutpagina gaf 404 en een lege zoekopdracht toonde de lege melding.
+
+CodeKit bouwde zonder fouten. De volledige Chrome-reeks telde 114 geslaagde tests en acht niet-toepasselijke scenario’s, inclusief submenu’s en slidergrenzen. Alle 77 basiscontroles slaagden. De browserfixtures zijn opgeruimd.
+
+## Kantlijnen bij gerelateerde artikelen — 1.25.4
+
+Op Samen verder zijn de kaart- en kopranden in Chrome gemeten op 320, 390, 767, 768, 991, 992, 1200, 1440, 1600 en 1920 px. Vanaf 768 px volgen de buitenste kaarten de twee verticale kantlijnen. Tussen de kaarten is 24 px gemeten. Op mobiel vallen de gestapelde kaarten op dezelfde contentmarge als de kop. Op alle gemeten breedtes past de pagina horizontaal in het venster. De kaartfoto’s en de uitlijning zijn op 390 en 1440 px visueel gecontroleerd.
+
+CodeKit bouwde zonder fouten. De 77 basiscontroles en 23 starter-browsertests slaagden, inclusief submenu’s en slidergrenzen. Eén scenario was niet van toepassing en de browserfixtures zijn opgeruimd. Login, anoniem beheer, de 404 en de lege zoekweergave gaven de verwachte respons.
+
+## Afwerking van gerelateerde artikelen — 1.25.5
+
+De kaarten van Samen verder zijn vergeleken met het Figma-artikelframe 1:1357 en de teamkaart 27:20429. Op 390, 768, 1200 en 1440 px mat Chrome bij alle drie kaarten dezelfde randbreedte, hoek, witte achtergrond en schaduw als bij Ons team. De afbeeldingen, publicatielabels, kantlijnen en toetsenbordactie zijn gecontroleerd. De pagina paste op alle vier breedtes in het venster.
+
+Alle 77 basiscontroles en 12 gerichte Chrome-tests slaagden. Daaronder vallen de kaarten, archieffilters, het megamenu en slidergrenzen. De fixtures zijn opgeruimd. Login, anoniem beheer, de 404 en de lege zoekweergave gaven de verwachte respons.
+
+## Gerelateerde kaarten op het inhoudsraster — 1.25.6
+
+Op Samen verder vallen de foto, het bijschrift, de kop ‘Lees meer’ en de eerste kaart op dezelfde linkerrand. De laatste kaart volgt de buitenrand van de artikelinhoud. Chrome bevestigde dit op 320, 390, 767, 768, 991, 992, 1200, 1440, 1600 en 1920 px, met 24 px tussen de kaarten en zonder horizontale overloop. Op 1440 px is de overgang van foto naar raster ook visueel vergeleken.
+
+CodeKit bouwde zonder fouten. Alle 77 basiscontroles en zes gerichte browsertests slaagden. Login, anoniem beheer, de 404 en de lege zoekweergave gaven de verwachte respons. De tijdelijke browserfixtures zijn opgeruimd.
+
+## Kennisartikel en kaartlinks — 1.25.7–1.25.8
+
+Samen verder en De volgende stap voor uw onderneming zijn gecontroleerd op 390, 768 en 1440 px. De titel en intro staan samen voor de onderste scheidingslijn. De eerste tekstalinea staat één keer op de pagina. Er is geen horizontale overloop gemeten. Op desktop is de introductie naast Figma-frame 1:1357 bekeken. Bij hover op desktop en bij toetsenbordfocus zijn titel, ‘Lees meer’, onderstreping en pijl gelijk gekleurd. Gemeten waarden zijn #A34842 voor Familierecht en #8C6900 voor Ondernemingsrecht.
+
+De CodeKit-build, 77 basiscontroles en 10 gerichte browsertests slaagden. Login, anoniem beheer, de 404 en de lege zoekweergave gaven de verwachte respons. De tijdelijke fixtures zijn opgeruimd.
+
+## Takeover en tabletheader — 1.25.9
+
+De header is bij 768 px naast Figma-frames 205:7225, 205:7614 en 205:7520 gelegd. De logo-inset, offerteknop en twee originele iconen zijn gemeten. Chrome is getest op 768 × 844, 810 × 610, 820 × 500 en 991 × 850 px. Met muis bleef het paneel bij aanwijzen op zijn plek. Bij tik en klik wisselden de tegels. De boven- en onderkant van ‘Hoofdmenu’ waren bereikbaar, ook in de korte vensters. Shift+Tab toonde de focusrand en Enter bracht de focus terug naar ‘Onze rechtsgebieden’.
+
+CodeKit bouwde zonder fouten. De volledige Chrome-reeks telde 118 geslaagde tests en acht niet-toepasselijke scenario’s. Alle 77 basiscontroles slaagden. De tijdelijke fixtures zijn opgeruimd. Login, anoniem beheer, de 404 en de lege zoekweergave gaven de verwachte respons.
+
+## Footer, takeover en teasers — 1.25.10
+
+De footer is gemeten van 390 tot 1920 px, inclusief de grenzen 767/768, 991/992 en 1199/1200 px. Op tablet staan logo en ondertekst gecentreerd boven drie gelijke kolommen met 40 px tussenruimte. De weergave is op 924 px visueel gecontroleerd. De linkerranden van hoofdmenu en onderste takeover-rij vallen samen op tablet en desktop, ook op tablet met een basislettermaat van 20 px.
+
+Kaarttitel, linktekst en pijl hebben dezelfde kleur bij hover en focus op Kennisoverzicht, bij gerelateerde artikelen, op Ons team en bij de locatiekaarten. CodeKit bouwde zonder fouten. De volledige Chrome-reeks telde 118 geslaagde tests en acht niet-toepasselijke scenario’s. Alle 77 basiscontroles slaagden. Login, anoniem beheer, 404 en leeg zoeken zijn gecontroleerd. De tijdelijke fixtures zijn opgeruimd.
+
+## Responsieve header, takeover en mobiele afwerking — 1.25.11
+
+Op 1016 × 710, 1440 × 540 en 1673 × 715 px behouden het hoofdmenu en de onderste linkrij dezelfde positie bij wisselen tussen Hoofdmenu, Over ons en een rechtsgebied. In een kort desktopvenster scrollt een langer submenu naar de met het toetsenbord gekozen link. De tabletproef controleert de terugknop ook op 810 × 610 en 820 × 500 px. De mobiele proeven meten de uitlijning van de menupictogrammen en de entree van de onderste actielinks en alle Terug-knoppen.
+
+Op de lokale WordPress-site zijn elf paginatypen op 320, 375, 390 en 600 px gecontroleerd op horizontale overloop. De mobiele footer, historie en cijferstrook zijn naast de beschikbare Figma-frames gelegd. Een vertraagde fotolaadproef bevestigde dat het portret pas na laden wordt onthuld en tijdens het openen van het masker op dezelfde plek blijft. Login, de anonieme beheerredirect, de 404 en de lege zoekweergave zijn gecontroleerd.
+
+CodeKit bouwde zonder fouten. Chrome rapporteerde 120 geslaagde tests en tien niet-toepasselijke scenario’s. Alle 77 basiscontroles en de releasecontrole slaagden. De fixtures zijn opgeruimd. Het browserrapport staat in `output/playwright/report/index.html`. Opnamen en meetresultaten staan in `output/mobile-review/`.
+
+## Zoeken, tabbeelden, footer en strokenbeheer — 1.25.12–1.25.13
+
+Het zoekscherm is naast Figma 1:1129 gelegd en gemeten op 320, 390, 820, 1024, 1199 en 1440 px. Op desktop meten het zoekveld en de afgeronde miniaturen respectievelijk 996 × 52 en 94 × 103 px. ‘Laad meer’ voegt de volgende resultaten toe aan dezelfde lijst. De zoekpagina blijft bereikbaar bij wissen en herladen. De zoekterm, afbeeldingen en vervolgpagina werken ook zonder JavaScript.
+
+WordPress bevestigt dat de 28 afzonderlijk ingestelde hero-afbeeldingen als uitgelichte afbeelding zijn gekoppeld en dat alle negen verplaatste editorteksten in Tekst-stroken staan. De vier rechtsgebiedfoto’s zijn na tabwissels gedecodeerd. Het oude afbeeldingsveld ontbreekt in het gesynchroniseerde ACF-schema. De 22 beschikbare strooktypen renderen in alfabetische volgorde met eigen naam op de private demopagina Stroken. De ongebruikte standaardvoorbeeldpagina staat in de prullenbak. Bij reguliere aanvragen blijven de tijdelijke browserfixtures uit de lijst en uit de zoekresultaten.
+
+De footeractiebalk toont de oorspronkelijke CTA-titel. De aparte footertekst, het KvK-nummer en precies drie home-reviewtabs zijn in WordPress gecontroleerd. In Chrome zijn de actieve tabtint, de teruggaande hoveranimatie, de vier mobiele rechtsgebiedkleuren, de per-regel reviewanimatie en de rode tint van ‘Meer informatie’ gecontroleerd.
+
+De volledige Chrome-reeks gaf 122 geslaagde tests en tien niet-toepasselijke scenario’s. De 77 basiscontroles slaagden. Na de laatste CSS- en FAQ-details slaagden vier gerichte tests op desktop en mobiel. Login, de anonieme beheerredirect, 404 en de lege zoekweergave zijn gecontroleerd. De tijdelijke browserfixtures zijn opgeruimd. Het volledige browserrapport staat in `output/editor-review/full-browser-report/`.
+
+De definitieve publieke scan controleerde 59 URL’s, 118 weergaven en 2222 beeldverwijzingen met nul fouten en nul aandachtspunten. De eerste scanmelding over de FAQ-pictogrammaten is gecorrigeerd. Twee incidentele decodeermeldingen bij kantooriconen op één teampagina waren op beide schermmaten niet reproduceerbaar en keerden in de laatste scan niet terug. Het rapport staat in `output/editor-review/site-audit/index.html`.
+
+## Teamdetailpagina — 1.25.14
+
+Belinda Brouwer en Wietske van der Koogh zijn in Chrome gecontroleerd op 320, 390, 768, 992 en 1440 px. Het portret staat onder de gegevens op mobiel en ernaast vanaf 768 px. De portretten laden ook zonder JavaScript en de biografie van Wietske blijft zichtbaar onder het profiel. Alle 14 profielen uit Ons team laden hun portret op 320 en 1440 px zonder horizontale overloop. De login, de redirect vanuit anoniem beheer, de 404 en lege zoekresultaten geven de verwachte respons.
+
+De volledige Chrome-reeks gaf 123 geslaagde tests en tien niet-toepasselijke scenario’s. Eén mobiele test voor de portretanimatie op Over ons kreeg tijdens de reeks een WordPress-onderhoudspagina. De test slaagde bij herhaling op desktop en mobiel. De basiscontrole slaagde op alle 77 checks.
+
+## Inhoudstypen in het Koch-thema — 1.25.15
+
+Voor en na het deactiveren van Koch Website zijn de registratie, labels, rechten, URL’s, uitgelichte afbeeldingen en taxonomiekoppelingen vergeleken. De uitkomst was identiek voor vier kennisartikelen, 14 teamleden en vier rechtsgebiedtermen. Ook de blokkade voor uitgaande WordPress-mail in de lokale omgeving werkt na de wijziging. De team- en kennisoverzichten, beide detailtypes, de zoekpagina en de taxonomie-URL gaven status 200. Na deactivering slaagden alle 14 gerichte browsertests op desktop en mobiel en alle 78 basiscontroles. De tijdelijke browserfixtures zijn opgeruimd.
+
+## Scrollprestaties — 1.25.16
+
+Koch Website is uit de lokale WordPress-pluginmap gehaald. WordPress biedt de plugin niet meer aan. De inhoudstypen en taxonomie zijn geregistreerd via het thema. De team-, kennis- en rechtsgebiedroutes zijn na verwijdering gecontroleerd.
+
+Met een herhaalbaar scrollgebaar in headless Chrome zijn de homepage op 1440 en 390 px en Over ons en Kennisoverzicht op 1440 px gemeten. Op de desktop-homepage daalde het aantal gemeten stijlupdates tijdens de proef van 225 naar 121. Op mobiel daalde het van 225 naar 125. Framestappen van meer dan 50 ms kwamen tijdens die homepageproeven niet voor. Op Over ons waren het er vijf per proef met animaties en nul in de proef met verminderde beweging. De JSON-metingen staan in `output/scroll-performance/`.
+
+Op Over ons gaven beide controleproeven vijf framestappen boven 50 ms. Met uitsluitend het portretmasker tijdelijk uitgeschakeld in de testbrowser waren het er nul. Met uitsluitend de entree van de geschiedeniskaarten uitgeschakeld waren het er vier. De meting wijst daarmee het portretmasker aan als hoofdoorzaak op deze pagina. De aanpassing in 1.25.16 betreft de header.
+
+CodeKit bouwde zonder fouten. Chrome rapporteerde 124 geslaagde tests en tien niet-toepasselijke scenario’s. De 78 basiscontroles en de releasecontrole slaagden. De tijdelijke browserfixtures zijn opgeruimd.
+
+## Portretonthulling — 1.25.17
+
+Het schuivende kader onthult het portret op Over ons van rechts naar links, terwijl de foto door de tegengestelde beweging op dezelfde plek blijft. Chrome meet tijdens de onthulling minder dan een halve pixel positieverschil. De rechterkant is halverwege zichtbaar terwijl de linkerkant nog bedekt is. De animatie wacht op de gedecodeerde foto. Bij verminderde beweging blijft de volledige foto zichtbaar.
+
+Dezelfde scrollproef op Over ons gaf op 1440 px vóór de wijziging vijf framestappen boven 50 ms per meting. Twee herhalingen na de wijziging op 1440 px en één op 390 px gaven nul framestappen boven 50 ms. De meetgegevens staan in `output/scroll-performance/portrait-optimized.json`. Alle twaalf gerichte Chrome-tests en 78 basiscontroles slaagden. Op beide breedtes is de volledige foto ook zonder JavaScript gecontroleerd.
+
+## ACF-veldgroepen — 1.25.18
+
+Negen dubbele ACF-definities zijn naar de prullenbak verplaatst. Menu-inhoud is vanuit de bestaande JSON gesynchroniseerd. Het ACF-overzicht toont zeven unieke veldgroepen. De JSON-bestanden en de opgeslagen inhoud van pagina’s, teamleden, kennisartikelen, Website-inhoud en menu’s zijn voor en na vergeleken. De bewerkschermen van de homepage, een kennisartikel, een teamlid en Website-inhoud zijn in Chrome gecontroleerd. De basiscontrole meldt nu dubbele groepssleutels.
+
+## Portret, FAQ, zoeken en 404 — 1.25.19–1.25.23
+
+De portretonthulling blijft wachten als slechts de onderste rand van het scherm de foto raakt. Vanaf 30% zichtbaarheid beweegt de maskerrand van rechts naar links terwijl de foto op haar plek blijft. Dit is gecontroleerd op Over ons op desktop en mobiel en aanvullend op Familierecht op 1376 px.
+
+In de FAQ-strook en op het overzicht starten openen en sluiten op hetzelfde moment en duren beide 300 ms. Snel heen en weer wisselen eindigt met het laatst gekozen antwoord open. De zoekpagina blijft leeg vóór invoer en na wissen. Een ingevulde zoekterm kan treffers, vervolgresultaten of de melding zonder treffers tonen. FAQ en zoeken zijn ook zonder JavaScript gecontroleerd.
+
+Figma-frame 1:1101 is vergeleken met de publieke 404 en het 404-tabblad in Website-inhoud. De kop en teruglink komen overeen. Een lege toelichting levert geen extra tekst op. Vier ontbrekende ACF JSON-groepen zijn geëxporteerd vanuit de actieve WordPress-groepen. Sleutels, namen, typen en labels zijn vergeleken met de eerdere inspectie.
+
+De volledige Chrome-reeks vond dat het verlaten van het FAQ-zoekveld een dubbele AJAX-aanvraag kon veroorzaken. Na de correctie slaagden alle zestien gerichte browserregressies op desktop en mobiel. De 78 basiscontroles slaagden.
+
+## Portret na tabbladwissel — 1.25.24
+
+De Chrome-proef op Over ons begint met een achtergrondtabblad en een vertraagde foto. Bij 10% zichtbaarheid wacht de animatie verder, ook na een tweede tabbladwissel. Vanaf 30% schuift de maskerrand van rechts naar links. Halverwege is rechts zichtbaar en links nog afgedekt. De gemeten fotopositie blijft binnen een halve pixel gelijk. Dit is getest op 1440 en 390 px. Op beide breedtes blijft de volledige foto zichtbaar met verminderde beweging en zonder JavaScript.
+
+De login toont status 200, anoniem beheer verwijst door naar de login, een onbekende route toont status 404 en een zoekterm zonder treffers toont de lege-resultaatmelding.
+
+CodeKit bouwde zonder fouten. De gerichte Chrome-reeks voor animaties en basisinteracties gaf 41 geslaagde tests en vijf niet-toepasselijke desktop- of mobiele scenario’s. De reeks controleerde onder meer submenu’s en slidergrenzen. De tijdelijke fixtures zijn opgeruimd. De 78 basiscontroles en de releasecontrole tegen HEAD slaagden.
+
+## Trackpad, citaat, fotostrook en strokenopschoning — 2.0.0
+
+Op Over ons wijzigt een horizontaal trackpadgebaar de actieve geschiedeniskaart en de geselecteerde datum. De algemene collectieslider verwerkt ook kleine opeenvolgende horizontale delta’s en gaat één keer per gebaar verder. Verticale invoer en de uiteinden blijven vrij. Ook de homehero reageert op een handmatig gebaar met verminderde beweging. De toetsenbordbediening, slidergrenzen en galerijweergave zijn via dezelfde browserfixtures gecontroleerd.
+
+Het homecitaat verschijnt per regel. Daarna komen naam en bron na elkaar in beeld. Zonder JavaScript is de originele tekst met bron zichtbaar. De fotostrook volgt de aanwijzer en zoomt verder bij link-hover. Het fotovlak blijft bedekt en het spiegelbeeld sluit aan bij de uiterste aanwijzerposities op 768, 1024, 1440 en 1920 px. In Chrome op 390 px en bij verminderde beweging blijft de foto statisch.
+
+De vijf verwijderde layouts stonden alleen op de private voorbeeldpagina. Van die pagina zijn 17 bestaande stroken behouden. Synchronisatie op de bestaande veldgroepsleutel heeft de overige veldsleutels, veld-ID’s en opgeslagen strookinhoud behouden. Het bewerkscherm van Stroken toont 17 opgeslagen stroken en dat van Over ons vijf, met op beide dezelfde 17 beschikbare typen. Ook de login, anonieme beheerredirect, 404 en lege zoekresultaten zijn gecontroleerd.
+
+De volledige Chrome-reeks gaf 128 geslaagde en tien niet-toepasselijke scenario’s. Twee tests zochten de gezamenlijke fade nog op de oude citaatwrapper. Na aanpassing van die verwachting slaagden beide scenario’s, samen met de nieuwe regel- en bronanimatietest op desktop en mobiel. De 78 basiscontroles en de releasecontrole tegen HEAD slaagden. De tijdelijke browserfixtures zijn opgeruimd. CodeKit bouwde de assets zonder fouten, met bestaande Sass-waarschuwingen.
+
+## Portret in Safari — 2.0.1
+
+Op Over ons meldde macOS WebKit de luie afbeelding voor bronselectie al als compleet, met een lege `currentSrc` en een natuurlijke breedte van nul. De vorige laadcontrole annuleerde daarop het masker. De herstelde versie houdt het masker gereed tot de foto is geladen en gedecodeerd.
+
+Dezelfde pagina is in macOS WebKit gemeten op 1446 × 856 px met WordPress-beheerbalk en op 390 × 844 px zonder beheerbalk. Bij 10% zichtbaarheid wacht het masker. Tijdens de onthulling is rechts zichtbaar terwijl links nog afgedekt is. De horizontale fotopositie blijft op alle meetpunten gelijk. Acht Chrome-regressies, de weergave zonder JavaScript, de login, beheerredirect, 404, lege zoekresultaten en alle 78 basiscontroles slaagden. CodeKit bouwde zonder fouten.

@@ -42,14 +42,13 @@
   .koch-form-copy {padding-inline-end:var(--koch-content-inset);}
   .koch-cta-copy h2 {overflow-wrap:anywhere;}
   .header .main-nav > .container-fluid {
-   // The K stem is 57.2px into the 167px logo. Match the center of the 1px rule.
    --koch-header-inner-width: min(100%, #{$koch-header-width});
    --koch-header-outer-margin: calc((100% - var(--koch-header-inner-width)) / 2);
-   padding-inline-start: calc(max(12px - var(--koch-header-outer-margin), (var(--koch-header-inner-width) - var(--koch-container-width)) / 2 - 56.7px) - var(--koch-header-column-offset, 0px));
+   padding-inline-start: calc(max(36px - var(--koch-header-outer-margin), (var(--koch-header-inner-width) - var(--koch-container-width)) / 2) - var(--koch-header-column-offset, 0px));
   }
 
   :is(.section:not(.section-koch_uitgelicht), .koch-home-hero, .koch-area-nav,
-      .koch-area-feature, .koch-search-hero, .koch-article-download,
+      .koch-area-feature, .koch-search-hero,
       .koch-page-hero:has(+ .koch-archive)) {
    @include koch-container-lines;
   }
@@ -57,10 +56,6 @@
   .koch-home-hero { --koch-line-end: transparent; }
   .koch-area-feature { --koch-line-start: rgb(255 255 255 / 80%); }
 
-  .section-cta {
-   --koch-line-start: #{$white};
-   --koch-line-end: #{$white};
-  }
   &:is(.area-onroerend-goed,.area-erfrecht) :is(.section-koch_cta,.section-koch_banner:has(.koch-cta-copy)) {
    --koch-line-end: #{$white};
   }
@@ -134,6 +129,10 @@
 @include media-breakpoint-between(md, lg) {
  .koch {--koch-content-padding:2.5rem;}
  .koch .main-nav { --koch-header-column-offset: 4px; }
+ .koch.koch-has-takeover .header .main-nav > .container-fluid {
+  padding-inline:max(4rem, calc((100% - var(--koch-container-width)) / 2)) 3.625rem;
+  > .row {--bs-gutter-x:0;}
+ }
  .koch .section-koch_formulier {--koch-line-start:var(--koch-ink);}
  .koch .koch-form-copy {padding-inline:var(--koch-content-inset);}
 
@@ -192,7 +191,7 @@
   }
 
  }
- .koch:is(.koch-area-page,.koch-about-page) .koch-portrait:has(> img)::before {
+ .koch:is(.koch-area-page,.koch-about-page) .koch-portrait:has(> .koch-portrait-frame)::before {
   content:'';
   position:absolute;
   inset-block:0;
@@ -203,7 +202,7 @@
   z-index:1;
  }
  .koch.koch-topic-page {
-  .koch-portrait:has(> img)::before {
+  .koch-portrait:has(> .koch-portrait-frame)::before {
    content:'';
    position:absolute;
    inset-block:0;

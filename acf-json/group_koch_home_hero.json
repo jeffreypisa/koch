@@ -1,22 +1,56 @@
 {
+    "location": [
+        [
+            {
+                "operator": "==",
+                "param": "page_type",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1795985294,
+    "title": "Home hero afbeeldingenslider",
     "key": "group_koch_home_hero",
-    "title": "Hero op de homepage",
+    "menu_order": -9,
+    "active": true,
     "fields": [
         {
             "key": "field_koch_home_hero_fotos",
             "label": "Heroafbeeldingen",
             "name": "koch_hero_fotos",
+            "aria-label": "",
             "type": "gallery",
             "instructions": "Sleep de foto's in de gewenste volgorde.",
-            "return_format": "id",
-            "preview_size": "medium",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "library": "all",
-            "mime_types": "jpg,jpeg,png,webp,avif"
+            "mime_types": "jpg,jpeg,png,webp,avif",
+            "preview_size": "medium",
+            "return_format": "id",
+            "insert": "append",
+            "min": 0,
+            "max": 0,
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0
         }
-    ],
-    "location": [[{"param": "page_type", "operator": "==", "value": "front_page"}]],
-    "position": "normal",
-    "menu_order": -9,
-    "active": true,
-    "show_in_rest": 0
+    ]
 }

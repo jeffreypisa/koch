@@ -145,6 +145,12 @@ export function header() {
             .split(/\s+/)
             .map((token) => token.trim())
             .filter(Boolean);
+    const takeoverButtonClasses = new Set([
+        ...splitClassString(takeoverButtonClassLightHeader),
+        ...splitClassString(takeoverButtonClassDarkHeader),
+        ...splitClassString(takeoverButtonActiveClassLightHeader),
+        ...splitClassString(takeoverButtonActiveClassDarkHeader),
+    ]);
     const focusableSelector = [
         'a[href]',
         'button:not([disabled])',
@@ -178,21 +184,12 @@ export function header() {
 
     const syncTakeoverToggleVariant = () => {
         if (!takeoverToggle || !isTakeoverVariant()) return;
-        const allManagedClasses = [
-            ...splitClassString(takeoverButtonClassLightHeader),
-            ...splitClassString(takeoverButtonClassDarkHeader),
-            ...splitClassString(takeoverButtonActiveClassLightHeader),
-            ...splitClassString(takeoverButtonActiveClassDarkHeader),
-        ];
         const applyButtonClass = (classString) => {
-            if (allManagedClasses.length > 0) {
-                takeoverToggle.classList.remove(...allManagedClasses);
-            }
-
             const nextClasses = splitClassString(classString);
-            if (nextClasses.length > 0) {
-                takeoverToggle.classList.add(...nextClasses);
-            }
+            // An unchanged class needs no DOM write during scrolling.
+            takeoverButtonClasses.forEach(name => {
+                takeoverToggle.classList.toggle(name, nextClasses.includes(name));
+            });
         };
         const isActiveState = document.body.classList.contains('takeovermenu-open');
         const classForTone = (tone) => {
@@ -249,8 +246,10 @@ export function header() {
         if (!header) return;
 
         const headerRect = header.getBoundingClientRect();
-        const visibleOffset = Math.max(0, headerRect.bottom);
-        root.style.setProperty('--header-visible-offset', `${visibleOffset}px`);
+        const visibleOffset = `${Math.max(0, headerRect.bottom)}px`;
+        if (root.style.getPropertyValue('--header-visible-offset') !== visibleOffset) {
+            root.style.setProperty('--header-visible-offset', visibleOffset);
+        }
     };
     const clearMegaDropdownTop = () => {
         root.style.removeProperty('--mega-dropdown-top');

@@ -148,7 +148,8 @@ test('Koch menu keeps its painted panel on close and icon links stay undecorated
         await expect(link.locator('.koch-link-label')).toHaveCSS('background-size','100% 1px');
     } else {
         await page.keyboard.press('Tab');await link.focus();
-        await expect(link).toHaveCSS('background-color','rgb(243, 243, 243)');
+        await expect(link).toHaveCSS('background-color','rgb(21, 175, 151)');
+        await expect(link).toHaveCSS('color','rgb(255, 255, 255)');
         await expect(link.locator('span:not([aria-hidden])')).toHaveCSS('background-image','none');
     }
     await expect(link).toHaveCSS('text-decoration-line','none');

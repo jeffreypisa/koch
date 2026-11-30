@@ -21,7 +21,8 @@
 .koch {
  .koch-footer-contact a {display:inline-flex;align-items:center;gap:.5rem;max-inline-size:100%;vertical-align:top;}
  .koch-footer-contact a img {flex-shrink:0;}
- .koch-footer-contact a:is(:hover,:focus-visible) {text-decoration:none;color:#69d1bf;}
+ .koch-footer-contact a:is(:hover,:focus-visible) {text-decoration:none;}
+ .koch-footer a:is(:hover,:focus-visible) {color:#fff;}
  .koch-form-image {position:relative;}
  .koch-form-image img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;}
  .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-group .ff-el-form-control {min-height:48px;background:#f3f3f3;border-color:#e2e2e2;font-size:1rem;box-shadow:none;}
@@ -70,7 +71,7 @@
  .header-inline-nav-link:is(:hover,:focus-visible),.koch-footer li a:is(:hover,:focus-visible) {background-size:100% 1px;text-decoration:none;}
  @include media-breakpoint-down(lg) {
   .koch-hero-copy:after {display:none;}
-  .koch-hero-actions {margin:2rem -2rem -2rem;padding:1.5rem 2rem;background:#f3f3f3;}
+  .koch-hero-actions {margin:2rem -2rem -2rem;padding:1.5rem 2rem;}
   .koch-form-image {height:260px;max-height:none;}
  }
  @include media-breakpoint-down(sm) {
@@ -88,11 +89,21 @@
  .koch .btn[class*='btn-outline-']:not(.header-takeover-toggle) {@include koch-hover-transition(background-size,color,border-color,translate,box-shadow);}
  .koch-has-takeover .koch-menu-toggle:before,.koch-has-takeover .koch-menu-toggle:after {transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .26s ease;}
  .koch .header-inline-nav-link,.koch .koch-footer li a,.koch-takeover .koch-menu-primary a {@include koch-hover-transition(background-size,color);}
- .koch .koch-photo-banner > img,.koch .koch-banner-reflection > img {transition:transform .9s $koch-hover-easing;}
  .koch .fluentform .ff-el-form-control {transition:border-color .2s ease,box-shadow .2s ease;}
  @media(hover:hover) and (pointer:fine) {
-  .koch .koch-photo-banner:has(.koch-banner-copy a:hover) {
-   > img,.koch-banner-reflection > img {transform:scale(1.075);}
+  @include media-breakpoint-up(md) {
+   .koch .koch-photo-banner.has-image {
+    --koch-banner-zoom:1.06;
+    > img,.koch-banner-reflection {
+     translate:var(--koch-banner-x, 0px) var(--koch-banner-y, 0px);
+     transition:translate .36s ease-out;
+    }
+    > img,.koch-banner-reflection > img {
+     transform:scale(var(--koch-banner-zoom));
+     transition:translate .36s ease-out, transform .9s $koch-hover-easing;
+    }
+    &:has(.koch-banner-copy a:hover) {--koch-banner-zoom:1.145;}
+   }
   }
  }
 }
@@ -104,7 +115,7 @@
  .stretched-link:focus-visible {outline:0;}
  &:has(.stretched-link:focus-visible) {outline:3px solid #12806b;outline-offset:5px;}
  &:has(.stretched-link):is(:hover,:focus-within) {
-  h2,h3 {color:var(--koch-link-highlight,#{$link-hover-color});}
+  h2,h3,.koch-text-link {color:var(--koch-link-highlight,#{$link-hover-color});}
   .stretched-link.btn {background-size:100% 100%;color:var(--bs-btn-hover-color);border-color:var(--bs-btn-hover-border-color);}
   .koch-text-link>span[aria-hidden] {transform:translateX(4px);}
  }
@@ -118,10 +129,9 @@
  // These components already provide their own link colors on image and accent surfaces.
  :is(.koch-text-link,.rich-text a:not(.btn,.stretched-link,.text-white)):not(:where(
   .koch-hero-actions *, .koch-cta-copy *, .koch-text-photo-copy *, .koch-banner-copy *,
-  .koch-area-feature-copy *, .koch-area-card *,
+  .koch-area-feature-copy *,
   [data-section-surface]:not([data-section-surface='body'],[data-section-surface='white'],[data-section-surface='tertiary']) *
- )):is(:hover,:focus-visible),
- [data-tease]:not(.koch-area-card):is(:hover,:focus-within) .koch-text-link.stretched-link {
+ )):is(:hover,:focus-visible) {
   color:var(--koch-link-highlight,#{$link-hover-color});
  }
 }
@@ -160,7 +170,7 @@
  }
 }
 
-.koch :is(.koch-area-feature-copy,.koch-area-card) li > a,
+.koch .koch-area-feature-copy li > a,
 .koch-takeover .koch-menu-about li > a,
 .koch-takeover .koch-menu-panel :is(.koch-menu-overview,li > a) {
  @include koch-link-on-divider;
@@ -176,28 +186,22 @@
 
 .koch {
  .koch-category-filter label:is(:hover,:has(input:focus-visible)) {background:#15af970d;border-color:#12806b;}
- .koch-category-filter label:has(input:checked) {border-color:#12806b;}
  .koch-select-filters select:hover,.koch-faq-filters :is(input,select):hover {background-color:#ebeeee;}
  .koch-search-hero button:is(:hover,:focus-visible) {background:#15af971a;}
  .koch-search-hero button:focus-visible {outline:2px solid #12806b;outline-offset:-4px;}
  .koch-search-result a:is(:hover,:focus-visible) .koch-search-result-symbol {background:#15af9733;}
  .koch-search-result a:focus-visible {outline:2px solid #12806b;outline-offset:4px;}
 }
-.koch-takeover .koch-menu-area:hover {background-color:color-mix(in srgb,var(--koch-accent),#3b3f40 35%);}
-.koch-takeover .koch-menu-area[aria-pressed='true'] {background-color:var(--koch-accent);}
 @media(prefers-reduced-motion:no-preference) {
  .koch .koch-link-label,.koch .rich-text a:not(.btn,.koch-text-link,.stretched-link) {@include koch-hover-transition(background-size,color);}
  .koch :is(.koch-text-link,.koch-topbar a,.koch-footer-contact a,.koch-card-contact,.koch-search-result a,.koch-history-timeline button) {@include koch-hover-transition(color);}
- .koch .koch-text-link > [aria-hidden='true'],.koch-takeover .koch-menu-area-icon {@include koch-hover-transition(transform);}
+ .koch .koch-text-link > [aria-hidden='true'] {@include koch-hover-transition(transform);}
  .koch :is(.koch-category-filter label,.koch-select-filters select,.koch-faq-filters input,.koch-faq-filters select,.accordion-button,.koch-faq-search button) {
   @include koch-hover-transition(color,border-color,background-color,box-shadow);
  }
  .koch .koch-faq-item summary,.koch .koch-faq-item summary:after {@include koch-hover-transition(color,background-color,transform);}
  .koch .koch-history-timeline button span,.koch .koch-search-result-symbol,.koch .koch-search-hero button {@include koch-hover-transition(background-color,transform);}
  @media(hover:hover) and (pointer:fine) {
-  @include media-breakpoint-up(md) {
-   .koch-takeover .koch-menu-area:hover .koch-menu-area-icon {transform:translateY(-4px);}
-  }
   .koch .koch-faq-item summary:hover:after {transform:rotate(90deg);}
   .koch .koch-history-timeline button:hover span {transform:scale(1.2);}
   .koch .koch-search-result a:hover .koch-search-result-symbol {transform:translateY(-3px);}

@@ -43,6 +43,7 @@ De oorspronkelijke Swiper-interactie blijft behouden. PHP, Twig en CSS werken nu
 - Vanaf 992px krijgt een actieve horizontale slider dezelfde transparante randfade als Skeletor. Compensatie van 1,5rem aan de zijkanten en 3rem boven/onder houdt kaarten op de inhoudskantlijn en geeft schaduwen tekenruimte. Een mask gebruikt de werkelijke achtergrond, geen vast wit overlayvlak.
 - Bij minimaal 72px vrije ruimte aan beide zijden staan desktoppijlen naast de kaarten. Anders blijven ze onder de kaarten. De verticale positie volgt de gemeten trackhoogte; bestaande Swiper-resize-/breakpointafhandeling houdt dit bij. Pijlen staan buiten het gemaskeerde vlak.
 - De fade verdwijnt bij toetsenbordfocus binnen de track, bij een volledig zichtbare/gelockte slider en bij een desktopraster van mobileOnly. Zonder het script blijft alle inhoud in een leesbaar raster, zonder masker of niet-werkende bediening.
+- Horizontale trackpadgebaren op een actieve slider gaan één stap per gebaar. Verticaal scrollen, pinch-zoom en voorbij de uiteinden bewegen behouden hun browsergedrag. De sliders die doorlopend afspelen kunnen ook handmatig terug naar het andere uiteinde.
 - Mobiele slides mogen tot de vensterrand schilderen; de betreffende strook voorkomt horizontale documentoverloop. Focusranden houden tekenruimte. Nieuwe Figma-schaduwen/hovereffecten moeten hun benodigde tekenruimte krijgen.
 
 De componentendemonstratie toont dit mobiele-sliderpatroon. Het is demonstratie-inhoud, geen vaste volgorde voor klantpagina’s.

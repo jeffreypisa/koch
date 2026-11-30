@@ -1,0 +1,11 @@
+{% set thumb = {size: 'medium', sizes: '(min-width: 992px) 94px, (min-width: 768px) 72px, 54px'} %}
+{% set media = image(item.thumbnail, thumb) %}
+<article class="koch-search-result">
+    <a href="{{ item.link|wp_url }}">
+        <span class="koch-search-result-symbol" aria-hidden="true">{{ media|raw }}</span>
+        <div class="koch-search-result-copy">
+            <span class="koch-label d-block">{{ item.type.labels.singular_name|e }}</span>
+            <h2 class="koch-search-result-title mb-0">{{ item.title|e }}</h2>
+        </div>
+    </a>
+</article>

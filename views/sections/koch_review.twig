@@ -24,7 +24,8 @@
                 {% set panel_id = koch_review_id ~ '-panel-' ~ loop.index %}
                 <figure class="koch-review-quote mb-0{{ loop.first ? ' active' }}"
                     {% if has_tabs %}id="{{ panel_id }}"{% endif %}>
-                    <blockquote{% if not (review.tekst starts with '“' or review.tekst starts with '"') %} class="quoted"{% endif %}>{{ review.tekst }}</blockquote>
+                    {% set quoted = review.tekst starts with '“' or review.tekst starts with '"' %}
+                    <blockquote data-review-reveal-text><span>{{ quoted ? review.tekst : '“' ~ review.tekst ~ '”' }}</span></blockquote>
                     {% if review.naam or review.bron %}
                         <figcaption>
                             {% if review.naam %}<span class="d-block fw-semibold">{{ review.naam }}</span>{% endif %}

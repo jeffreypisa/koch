@@ -72,13 +72,9 @@ final class Sections {
                 $row['items']=Content::collection($row);
                 if(!$row['items']&&($row['leeg']??'hide')!=='message')continue;
             }
-            if(in_array($type,['kaarten','accordion'],true)){
+            if($type==='accordion'){
                 $row['items']=self::visible_items($row);
                 if(!$row['items'])continue;
-            }
-            if($type==='galerij'){
-                $row['afbeeldingen']=array_values(array_filter((array)($row['afbeeldingen']??[]),static fn($id)=>wp_attachment_is_image($id)));
-                if(!$row['afbeeldingen'])continue;
             }
             if($type==='video'&&(!Theme::config()['modules']['video']||!Modules::embed_url((string)($row['url']??''))))continue;
             $context=['section'=>$row,'website_content'=>$website,'modules'=>Theme::config()['modules'],'card_surface'=>$design['card_surface']];

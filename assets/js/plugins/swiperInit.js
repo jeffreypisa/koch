@@ -1,5 +1,6 @@
 // Updated JavaScript for Swiper Component
 import Swiper from 'swiper/bundle';
+import { swipeSwiper } from './horizontalSwipe.js';
 
 
 export function swiperInit(root = document) {
@@ -99,6 +100,7 @@ export function swiperInit(root = document) {
 			const finalSettings = Object.assign({}, defaultSettings, settings);
 
                         const swiperInstance = new Swiper(container, finalSettings);
+                        swipeSwiper(swiperInstance);
 
                         updateNavigation(swiperInstance);
 

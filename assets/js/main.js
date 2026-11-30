@@ -1,4 +1,5 @@
 import { kochForms } from './scripts/kochForms.js';
+import { kochFaq } from './scripts/kochFaq.js';
 import { kochReviews } from './scripts/kochReviews.js';
 import { kochCounters } from './scripts/kochCounters.js';
 import { kochMotion } from './scripts/kochMotion.js';
@@ -21,6 +22,7 @@ kochAreaTabs();
 mobileMenu();
 kochMotion();
 kochForms();
+kochFaq();
 kochReviews();
 kochCounters();
 

@@ -49,24 +49,36 @@ for($i=1;$i<=3;$i++) {
     wp_update_attachment_metadata($id,wp_generate_attachment_metadata($id,$upload['file']));
     update_post_meta($id,'_wp_attachment_image_alt','Browser image '.$i);$images[]=$id;
 }
-$cards=[];for($i=1;$i<=6;$i++)$cards[]=['titel'=>'Browser card '.$i,'tekst'=>'Fixture card text.','afbeelding'=>$images[0],'link'=>['url'=>get_permalink($empty),'title'=>'Bekijk kaart '.$i]];
-update_field('field_blanco_stroken',[
-    ['acf_fc_layout'=>'kaarten','titel'=>'Browser slider','weergave'=>'slider','items'=>$cards],
-    ['acf_fc_layout'=>'kaarten','titel'=>'Browser single','weergave'=>'slider','items'=>[$cards[0]]],
-    ['acf_fc_layout'=>'galerij','titel'=>'Browser gallery','afbeeldingen'=>$images],
-    ['acf_fc_layout'=>'video','titel'=>'Browser YouTube','url'=>'https://youtu.be/cyEJX_5MPMo','poster'=>$images[0]],
-    ['acf_fc_layout'=>'video','titel'=>'Browser Vimeo','url'=>'https://vimeo.com/150594088'],
-],$controls);
 $state['menu']=(int)wp_create_nav_menu($prefix);$save();
 if(!$state['menu'])throw new RuntimeException('Menu creation failed.');
 $parent=wp_update_nav_menu_item($state['menu'],0,['menu-item-title'=>'Browser parent','menu-item-url'=>get_permalink($controls),'menu-item-status'=>'publish']);
 foreach(['Browser child A','Browser child B'] as $title)wp_update_nav_menu_item($state['menu'],0,['menu-item-title'=>$title,'menu-item-url'=>get_permalink($empty),'menu-item-parent-id'=>$parent,'menu-item-status'=>'publish']);
 wp_update_nav_menu_item($state['menu'],0,['menu-item-title'=>'Browser direct','menu-item-url'=>get_permalink($empty),'menu-item-status'=>'publish']);
 $groups=[];foreach(['Alpha','Beta']as$name){$term=wp_insert_term('Browser '.$name,'blanco_e2e_group',['slug'=>'browser-'.strtolower($name)]);if(is_wp_error($term))throw new RuntimeException($term->get_error_message());$groups[$name]=$record('terms',$term['term_id']);}
+$cards=[];
 for($i=1;$i<=7;$i++){
     $id=$record('posts',wp_insert_post(['post_type'=>'blanco_e2e','post_status'=>$i===6?'private':'publish','post_password'=>$i===7?'fixture-secret':'','post_title'=>($i<=5?'Browser public ':'Browser hidden ').$i,'post_content'=>'Browser search fixture.','post_date'=>'2026-01-01 12:00:00'],true));
     wp_set_object_terms($id,[$groups[$i<=3?'Alpha':'Beta']],'blanco_e2e_group');
+    if($i<=5) {
+        $cards[]=$id;
+        set_post_thumbnail($id,$images[0]);
+    }
 }
+$gallery='<div class="js-lightgallery" data-lightbox-enabled="1">';
+foreach($images as $imageId) {
+    [$url,$width,$height]=wp_get_attachment_image_src($imageId,'full');
+    $gallery.=sprintf('<a class="js-gallery-item d-block" href="%s" data-pswp-width="%d" data-pswp-height="%d" aria-label="%s">%s</a>',
+        esc_url($url),$width,$height,esc_attr('Vergroot afbeelding: '.get_the_title($imageId)),Blanco\Components::image($imageId));
+}
+$gallery.='</div>';
+$collection=['acf_fc_layout'=>'collectie','weergave'=>'slider','selectie'=>'manual','berichttype'=>'blanco_e2e'];
+update_field('field_blanco_stroken',[
+    $collection+['titel'=>'Browser slider','geselecteerd'=>$cards],
+    $collection+['titel'=>'Browser single','geselecteerd'=>[$cards[0]]],
+    ['acf_fc_layout'=>'tekst','titel'=>'Browser gallery','tekst'=>$gallery],
+    ['acf_fc_layout'=>'video','titel'=>'Browser YouTube','url'=>'https://youtu.be/cyEJX_5MPMo','poster'=>$images[0]],
+    ['acf_fc_layout'=>'video','titel'=>'Browser Vimeo','url'=>'https://vimeo.com/150594088'],
+],$controls);
 $user=$record('users',wp_insert_user(['user_login'=>'blanco_browser_'.$state['run'],'user_pass'=>wp_generate_password(32,true),'role'=>'subscriber','show_admin_bar_front'=>'true']));
 $state['cookie']=['name'=>LOGGED_IN_COOKIE,'value'=>wp_generate_auth_cookie($user,time()+3600,'logged_in'),'url'=>home_url('/'),'httpOnly'=>true,'secure'=>is_ssl() || str_starts_with(home_url(),'https:')];
 $state['pages']=['components'=>get_permalink($controls),'empty'=>get_permalink($empty),'long'=>get_permalink($long),'archive'=>add_query_arg(['post_type'=>'blanco_e2e','archive_key'=>'blanco_e2e'],home_url('/'))];$save();

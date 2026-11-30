@@ -1,4 +1,7 @@
 {% for section in section_rows(sections) %}
+{% if koch_section_labels[section.acf_fc_layout] %}
+    <div class="container pt-4"><h2 class="h4">{{ koch_section_labels[section.acf_fc_layout] }}</h2></div>
+{% endif %}
 <section class="section section-{{ section.acf_fc_layout }}" {{ section_attributes(section.design)|raw }}{% if section.anker %} id="{{ section.anker }}"{% endif %}>
 <div class="container section-content">{{ section.html|raw }}</div>
 </section>

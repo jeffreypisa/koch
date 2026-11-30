@@ -1,6 +1,6 @@
 <span hidden data-filter-result-count>{{ faq.count }} {{ faq.count == 1 ? 'vraag' : 'vragen' }} gevonden</span>
 {% if faq.items %}
-{% include 'partials/koch-faq-items.twig' with {items:faq.items} only %}
+{% include 'partials/koch-faq-items.twig' with {items:faq.items, accordion_name:'koch-faq-results'} only %}
 {% else %}
 <p data-faq-empty>Geen vragen gevonden. Probeer een andere zoekterm of een ander rechtsgebied.</p>
 {% endif %}

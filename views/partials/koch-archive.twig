@@ -1,12 +1,24 @@
 {% set koch_hero=koch_archive_hero|default({title:archive_title}) %}
-{% include 'partials/koch-hero.twig' with {post:{title:koch_hero.title},koch_home:false} %}
+{% include 'partials/koch-hero.twig' with {post:{title:koch_hero.title},koch_home:false,koch_knowledge_hero:archive_key == 'koch_kennis'} %}
 <section class="section koch-archive" data-koch-archive="{{ archive_key }}"><div class="container"><div class="koch-archive-inner">
 <form method="get" action="{{ archive_base }}"{% if ajax_enabled %} data-filter-form{% endif %} data-post-type="{{ archive_key }}" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="{{ load_mode }}">
 <input type="hidden" name="archive_key" value="{{ archive_key }}"><input type="hidden" name="configured_archive" value="1">
 {% if archive_key == 'koch_kennis' %}
-<fieldset class="koch-category-filter" data-filter-name="rechtsgebied" data-filter-url-sync-enabled="true" data-filter-url-sync-mode="query" data-filter-url-base="{{ archive_base }}"><legend>Filter door een categorie te selecteren</legend><div class="d-flex flex-wrap justify-content-end gap-4">
-{% for value in ['onroerend-goed','familierecht','erfrecht','ondernemingsrecht'] %}{% if value in filters.rechtsgebied.options %}<label><input type="radio" name="rechtsgebied" value="{{ value }}"{{ filters.rechtsgebied.value == value ? ' checked' : '' }}>{{ function('get_term_by','slug',value,'rechtsgebied').name }}</label>{% endif %}{% endfor %}
-<label><input type="radio" name="rechtsgebied" value=""{{ not filters.rechtsgebied.value ? ' checked' : '' }}>Alle categorieën</label></div></fieldset>
+<fieldset class="koch-category-filter" data-filter-name="rechtsgebied" data-filter-url-sync-enabled="true" data-filter-url-sync-mode="query" data-filter-url-base="{{ archive_base }}">
+  <legend>Filter door een categorie te selecteren</legend>
+  <div class="koch-category-options d-flex flex-wrap justify-content-md-end">
+    {% for value in ['onroerend-goed','familierecht','erfrecht','ondernemingsrecht','algemeen'] %}
+      {% if value in filters.rechtsgebied.options %}
+        {% set category = function('get_term_by','slug',value,'rechtsgebied').name %}
+        <div class="position-relative">
+          <label><input type="radio" name="rechtsgebied" value="{{ value }}"{{ filters.rechtsgebied.value == value ? ' checked' : '' }}>{{ category }}</label>
+          <a class="koch-category-clear" data-filter-clear-radio href="{{ archive_base|wp_url }}" aria-label="Wis filter {{ category }}"></a>
+        </div>
+      {% endif %}
+    {% endfor %}
+    <label><input type="radio" name="rechtsgebied" value=""{{ not filters.rechtsgebied.value ? ' checked' : '' }}>Alle categorieën</label>
+  </div>
+</fieldset>
 {% else %}<div class="koch-select-filters d-flex flex-wrap justify-content-end gap-4">{% for key,definition in filters %}{{ filter(definition,{values_resolved:true,show_field_label:false,placeholder:definition.label,show_option_counts:false}) }}{% endfor %}</div>{% endif %}
 <noscript><button class="btn btn-primary" type="submit">Toon resultaten</button></noscript>
 </form>

@@ -2,9 +2,21 @@
 /** Loaded only by the temporary local test bridge, never by the theme. */
 if (!defined('ABSPATH') || !defined('BLANCO_E2E_STATE_FILE')) return;
 $blanco_e2e_state = json_decode((string) @file_get_contents(BLANCO_E2E_STATE_FILE), true);
-$blanco_e2e_token = defined('WP_CLI') && WP_CLI ? getenv('BLANCO_E2E_TOKEN') : ($_SERVER['HTTP_X_BLANCO_E2E'] ?? '');
-if (!is_array($blanco_e2e_state) || !is_string($blanco_e2e_token) || !hash_equals($blanco_e2e_state['token'], $blanco_e2e_token)) return;
-if (!(defined('WP_CLI') && WP_CLI) && time() > $blanco_e2e_state['expires']) return;
+$blanco_e2e_cli = defined('WP_CLI') && WP_CLI;
+if (!is_array($blanco_e2e_state)) return;
+$blanco_e2e_token = $blanco_e2e_cli ? getenv('BLANCO_E2E_TOKEN') : ($_SERVER['HTTP_X_BLANCO_E2E'] ?? '');
+$blanco_e2e_authorized = is_string($blanco_e2e_token) && hash_equals($blanco_e2e_state['token'], $blanco_e2e_token);
+if (!$blanco_e2e_authorized || (!$blanco_e2e_cli && time() > $blanco_e2e_state['expires'])) {
+    $fixture_ids = array_filter(array_map('absint', $blanco_e2e_state['posts'] ?? []));
+    if (!$blanco_e2e_cli && $fixture_ids) {
+        // Keep published test pages out of ordinary requests and the editor's page list.
+        add_filter('posts_where', static function (string $where) use ($fixture_ids): string {
+            global $wpdb;
+            return $where . " AND {$wpdb->posts}.ID NOT IN (" . implode(',', $fixture_ids) . ')';
+        });
+    }
+    return;
+}
 
 add_action('init', static function () {
     register_post_type('blanco_e2e', ['public'=>true,'show_ui'=>false,'has_archive'=>true,'rewrite'=>false,'supports'=>['title','editor']]);

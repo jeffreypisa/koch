@@ -16,7 +16,7 @@ Actuele basis: Blanco 1.13.0, 31 oktober 2026. De oorspronkelijke module-audit i
 
 Assets krijgen een versie plus bestandswijzigingstijd; de reeds gebundelde scripts zijn uitgesloten van SiteGrounds tweede minify/combine-pass. De werkelijke combinatie met SiteGround is nog niet op een server getest.
 
-ACF-berichttypen en taxonomieën worden niet naar deze herbruikbare themamap geëxporteerd. Houd site-eigen modellen in de database/siteplugin. De themamap bevat alleen zijn herbruikbare veldgroepen. Er worden geen inhoudstypen zoals Nieuws of Agenda geregistreerd.
+Registreer site-eigen berichttypen en taxonomieën in `config/content-types.php`. ACF beheert de bijbehorende veldgroepen.
 
 Vanaf 1.3.0 staat de volledige opbouwafspraak in OPBOUW.md: effectieve achtergrond, transparante vlakken, onderbroken achtergronden, hero/slotstroken, lege inhoud, collectieafstanden, kaartcontrast, sliderpresentatie en teksthiërarchie. Die afspraken zijn de bron voor nieuwe Figma-templates.
 

@@ -35,9 +35,15 @@ test('Koch mobile takeover follows the Figma levels, returns focus and keeps its
         const [rowBox,logoBox,toggleBox,dossierBox,quoteBox]=await Promise.all(
             [row,logo,toggle,dossier,quote].map(locator=>locator.boundingBox())
         );
+        const iconInset = await toggle.evaluate(el => {
+            const inset = pseudo => parseFloat(getComputedStyle(el, pseudo).backgroundPositionX.match(/- ([\d.]+)px/)?.[1]);
+            return [inset('::before'), inset('::after')];
+        });
         expect(logoBox.x).toBeCloseTo(rowBox.x,1);
         expect(dossierBox.x).toBeCloseTo(rowBox.x,1);
-        expect(toggleBox.x+toggleBox.width).toBeCloseTo(rowBox.x+rowBox.width,1);
+        for (const inset of iconInset) {
+            expect(toggleBox.x+toggleBox.width-inset).toBeCloseTo(rowBox.x+rowBox.width,1);
+        }
         expect(quoteBox.x+quoteBox.width).toBeCloseTo(rowBox.x+rowBox.width,1);
     };
     for(const width of [320,767,375]) {
@@ -114,7 +120,10 @@ test('Koch tablet menu follows the Figma two-column states and keeps a keyboard 
     await page.emulateMedia({reducedMotion:'reduce'});
     const header=page.locator('.header');
     await expect(header.getByRole('link',{name:'Offerte aanvragen',exact:true})).toBeVisible();
-    expect(Math.round((await header.locator('.header-brand-logo-image').boundingBox()).width)).toBe(167);
+    const logo = await header.locator('.header-brand-logo-image').boundingBox();
+    expect(Math.round(logo.width)).toBe(167);
+    expect(logo.x).toBe(64);
+    await expect(header.locator('.koch-header-search img')).toHaveCSS('width','18px');
     await page.getByRole('button',{name:'Menu',exact:true}).click();
     const menu=page.locator('[data-koch-menu]');
     await expect(menu).toHaveAttribute('data-tablet-view','primary');
@@ -133,16 +142,36 @@ test('Koch tablet menu follows the Figma two-column states and keeps a keyboard 
     const tiles=await menu.locator('.koch-menu-areas').boundingBox();
     const detail=await menu.locator('[data-koch-panel]:not([hidden])').boundingBox();
     expect(detail.x).toBeGreaterThanOrEqual(tiles.x+tiles.width-1);
-    await menu.locator('[data-koch-menu-back]').click();
-    await expect(menu.locator('[data-koch-menu-reset]')).toBeFocused();
+    const back = menu.locator('[data-koch-menu-back]');
+    const root = menu.locator('[data-koch-menu-reset]');
+    if(await page.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches)){
+        const second = menu.locator('[data-koch-area]').nth(1);
+        await second.hover();
+        await page.waitForTimeout(220);
+        await expect(second).toHaveAttribute('aria-pressed','false');
+        await second.click();
+        await expect(second).toHaveAttribute('aria-pressed','true');
+    }
+    for(const [width,height] of [[810,610],[820,500]]){
+        await page.setViewportSize({width,height});
+        await back.scrollIntoViewIfNeeded();
+        const button = await back.boundingBox();
+        const firstTile = await menu.locator('[data-koch-area]').first().boundingBox();
+        expect(button.y + button.height).toBeLessThanOrEqual(firstTile.y);
+        expect(button.height).toBeGreaterThanOrEqual(44);
+    }
+    await back.click();
+    await expect(root).toBeFocused();
     await expect(menu).toHaveAttribute('data-tablet-view','primary');
     if(await page.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches)){
-        await menu.locator('[data-koch-menu-reset]').hover();
-        await expect(menu).toHaveAttribute('data-tablet-view','areas');
-        await expect(menu.locator('[data-koch-area]')).toHaveCount(4);
-        await expect(menu.locator('.koch-menu-areas')).toBeVisible();
-        await expect(menu.locator('[data-koch-menu-preview]')).toBeVisible();
+        await menu.locator('[data-koch-menu-about]').hover();
+        await root.hover();
+        await page.waitForTimeout(220);
+        await expect(menu).toHaveAttribute('data-tablet-view','primary');
+        await expect(menu.locator('.koch-menu-areas')).toBeHidden();
     }
+    await root.press('Enter');
+    await expect(menu).toHaveAttribute('data-tablet-view','areas');
     await page.keyboard.press('Escape');
     await expect(page.getByRole('button',{name:'Menu',exact:true})).toBeFocused();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -184,6 +213,34 @@ test('Koch desktop accent starts exactly at the right edge of the tiles', async 
         expect(Math.abs(edges.tiles - edges.accent), `tile edge at ${width}px`).toBeLessThan(.1);
         expect(Math.abs(edges.panel - edges.accent), `panel edge at ${width}px`).toBeLessThan(.1);
         expect(edges.scrollWidth).toBe(edges.clientWidth);
+    }
+});
+
+test('Koch desktop takeover stays in place when switching panels in short windows', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'The three-column menu is desktop-only.');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const state = JSON.parse(fs.readFileSync(statePath));
+    await page.goto(new URL('/over-ons/', state.pages.long).href);
+    const menu = page.locator('[data-koch-menu]');
+    await page.locator('[data-takeover-toggle]').click();
+    const geometry = () => menu.evaluate(element => {
+        const top = selector => element.querySelector(selector).getBoundingClientRect().top;
+        return {
+            primary: top('.koch-menu-primary'),
+            credit: top('.koch-menu-credit'),
+            scrollHeight: element.scrollHeight,
+            scrollTop: element.scrollTop,
+        };
+    });
+    for (const [width,height] of [[1016,710],[1440,540],[1673,715]]) {
+        await page.setViewportSize({width,height});
+        const initial = await geometry();
+        await menu.locator('[data-koch-menu-about]').click();
+        expect(await geometry()).toEqual(initial);
+        await expect(menu.locator('.koch-menu-credit')).toBeInViewport({ratio:1});
+        await menu.locator('[data-koch-menu-reset]').click();
+        await menu.locator('[data-koch-area]').first().click();
+        expect(await geometry()).toEqual(initial);
     }
 });
 
@@ -229,11 +286,31 @@ test('Koch Over ons opens its own submenu and restores the area grid',async({pag
                 && parseFloat(getComputedStyle(el,'::before').insetInlineEnd)<-200;
         });
         expect(reachesPhoto).toBe(true);
+
+        const center = async link => {
+            const {x,y,width,height}=await link.boundingBox();
+            return [x+width/2,y+height/2];
+        };
+        const initialPreview = await currentPreview.evaluate(img=>img.currentSrc);
+        const faq = panel.getByRole('link',{name:'Veelgestelde vragen',exact:true});
+        const contact = panel.getByRole('link',{name:'Contactgegevens',exact:true});
+        const [teamX,teamY] = await center(team);
+        await page.mouse.move(teamX,teamY);
+        await page.waitForTimeout(140);
+        await page.mouse.move(teamX+2,teamY);
+        await page.waitForTimeout(140);
+        expect(await first.evaluate(link=>link.classList.contains('is-preview-active'))).toBe(true);
+        await page.mouse.move(...await center(faq));
+        await page.waitForTimeout(140);
+        await page.mouse.move(...await center(contact));
+        expect(await first.evaluate(link=>link.classList.contains('is-preview-active'))).toBe(true);
+        await expect(contact).toHaveClass(/is-preview-active/);
+        await expect.poll(()=>currentPreview.evaluate(img=>img.currentSrc)).not.toBe(initialPreview);
+        expect(teamCandidates.some(url=>imageRequests.has(url))).toBe(false);
     }
     await team.focus();
     if(testInfo.project.name==='desktop'){
-        await expect.poll(()=>currentPreview.evaluate(img=>img.complete&&img.naturalWidth>0&&img.currentSrc)).toBeTruthy();
-        expect(teamCandidates).toContain(await currentPreview.evaluate(img=>img.currentSrc));
+        await expect.poll(async()=>teamCandidates.includes(await currentPreview.evaluate(img=>img.currentSrc))).toBe(true);
     }else await expect(currentPreview).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(opener).toBeFocused();
@@ -256,7 +333,14 @@ test('Koch Over ons opens its own submenu and restores the area grid',async({pag
     await expect(panel).toBeVisible();
     await expect.poll(()=>panel.evaluate(e=>e.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
     const root=menu.locator('[data-koch-menu-reset]');
-    if(testInfo.project.name==='desktop')await root.hover();else await root.focus();
+    if(testInfo.project.name==='desktop') {
+        await root.hover();
+        expect(await about.getAttribute('aria-expanded')).toBe('true');
+        await team.hover();
+        await page.waitForTimeout(200);
+        await expect(panel).toBeVisible();
+        await root.hover();
+    } else await root.focus();
     await expect(panel).toBeHidden();
     await expect(menu.locator('.koch-menu-areas')).toBeVisible();
     await expect(about).toHaveAttribute('aria-expanded','false');
@@ -374,6 +458,21 @@ test('crossing a takeover tile keeps the current links open until the pointer se
         const neighborCenter=await center(adjacent);
         const linkCenter=await center(link);
         await page.mouse.move(...neighborCenter);
+        const hoverDelay = await adjacent.evaluate(button => {
+            const schedule = window.setTimeout;
+            const delays = [];
+            window.setTimeout = (callback, delay, ...args) => {
+                delays.push(delay);
+                return schedule(callback, delay, ...args);
+            };
+            try {
+                button.dispatchEvent(new PointerEvent('pointermove', {pointerType:'mouse', bubbles:true}));
+            } finally {
+                window.setTimeout = schedule;
+            }
+            return delays;
+        });
+        expect(hoverDelay).toContain(100);
         expect(await menu.getAttribute('data-active-area')).toBe(source);
         await page.mouse.move(...linkCenter);
         expect(await link.evaluate(el=>el.matches(':hover'))).toBe(true);

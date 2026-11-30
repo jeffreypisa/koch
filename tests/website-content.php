@@ -16,12 +16,14 @@ try {
     $areas=WebsiteContent::active_areas();
     $check(array_keys($areas)===['contact','pages','notfound'],'Only active, ordered areas');
     $fields=[];foreach($areas as $area)$fields+=$area['fields'];
-    $check(count($fields)===12 && isset($fields['field_koch_footer_tekst'],$fields['field_koch_footer_link']),'Explicit Koch content allowlist includes the two editable footer fields');
-    $values=['field_blanco_telefoon'=>'012 345 6789','field_blanco_email'=>'example@example.com','field_blanco_niet_gevonden_titel'=>'Find your way','field_blanco_socials'=>[['field_blanco_social_naam'=>'Example','field_blanco_social_url'=>'https://example.com/']]];
+    $check(count($fields)===14 && isset($fields['field_koch_footer_tekst'],$fields['field_koch_footer_link'],$fields['field_koch_footer_kvk'],$fields['field_koch_footer_cta_tekst']),'Explicit Koch content allowlist includes all four footer fields');
+    $values=['field_blanco_telefoon'=>'012 345 6789','field_blanco_email'=>'example@example.com','field_blanco_niet_gevonden_titel'=>'Find your way','field_blanco_socials'=>[['field_blanco_social_naam'=>'Example','field_blanco_social_url'=>'https://example.com/']],
+        'field_koch_footer_tekst'=>'About the office','field_koch_footer_cta_tekst'=>'Book an appointment','field_koch_footer_kvk'=>'12345678'];
     WebsiteContent::store($values);
     $data=WebsiteContent::data();
     $check($data['telefoon_uri']==='0123456789' && $data['email']==='example@example.com','Existing frontend data interface');
     $check($data['niet_gevonden_titel']==='Find your way' && $data['socials'][0]['naam']==='Example','Save multiple tabs and repeater together');
+    $check($data['footer_tekst']==='About the office' && $data['footer_cta_tekst']==='Book an appointment' && $data['footer_kvk']==='12345678','Separate footer copy, CTA and registration number');
     $check($data['meldingen'][0]['text']==='Keep disabled message','Hidden module values preserved');
     $check(!WebsiteContent::valid_payload(['field_design_color'=>'red'],$fields),'Unknown top-level key rejected');
     $check(!WebsiteContent::valid_payload(['field_blanco_socials'=>[['field_design_color'=>'red']]],$fields),'Unknown nested key rejected');

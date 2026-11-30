@@ -15,10 +15,8 @@ final class Navigation {
     private static function aboutImage(int $id): int {
         $page=get_post($id);
         if(!$page||$page->post_status!=='publish'||$page->post_password!=='')return 0;
-        foreach([get_post_thumbnail_id($page),get_field('koch_afbeelding',$id)] as $image){
-            if($image&&get_post_type((int)$image)==='attachment'&&wp_attachment_is_image((int)$image))return (int)$image;
-        }
-        return 0;
+        $image = (int) get_post_thumbnail_id($page);
+        return wp_attachment_is_image($image) ? $image : 0;
     }
     public static function enabled(): bool {
         if(\Blanco\Navigation::settings()['mode']!=='takeover')return false;
@@ -63,7 +61,7 @@ final class Navigation {
             break;
         }
         $context['koch_menu_overview']=get_permalink($root);
-        $context['koch_menu_preview']=get_field('koch_afbeelding',(int)get_option('page_on_front'));
+        $context['koch_menu_preview']=get_post_thumbnail_id((int)get_option('page_on_front'));
         return $context;
     }
 }

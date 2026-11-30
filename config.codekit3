@@ -308,7 +308,7 @@
     "\/acf-json\/group_blanco_sections.json" : {
       "ft" : 524288,
       "oA" : 0,
-      "oAP" : "\/build\/acf-json\/group_blanco_sections.json",
+      "oAP" : "\/acf-json\/group_blanco_sections.json",
       "oF" : 0,
       "oO" : 1,
       "oS" : 1
@@ -623,6 +623,17 @@
       "sC" : 3,
       "tS" : 0
     },
+    "\/assets\/js\/plugins\/horizontalSwipe.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/plugins\/horizontalSwipe-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
     "\/assets\/js\/plugins\/swiperInit.js" : {
       "bF" : 0,
       "ft" : 64,
@@ -707,6 +718,17 @@
       "mi" : 1,
       "oA" : 1,
       "oAP" : "\/assets\/js\/scripts\/kochCounters-min.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/assets\/js\/scripts\/kochFaq.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/assets\/js\/scripts\/kochFaq-min.js",
       "oF" : 0,
       "sC" : 3,
       "tS" : 0
@@ -1201,12 +1223,28 @@
       "oO" : 1,
       "oS" : 1
     },
+    "\/build\/AGENTS.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/AGENTS.html",
+      "oF" : 0
+    },
     "\/build\/docs\/BUILD.html" : {
       "cB" : 0,
       "ft" : 8192,
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/build\/docs\/BUILD.html",
+      "oF" : 0
+    },
+    "\/build\/docs\/QA.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/docs\/QA.html",
       "oF" : 0
     },
     "\/build\/README.html" : {
@@ -1414,6 +1452,14 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/composer.lock",
+      "oF" : 0
+    },
+    "\/config\/content-types.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/config\/content-types.php",
       "oF" : 0
     },
     "\/config\/theme.php" : {
@@ -2105,11 +2151,21 @@
       "plM" : 52780316221407,
       "prP" : 0
     },
-    "\/images\/figma\/koch-cta-curve.svg" : {
+    "\/images\/figma\/koch-category-selected.svg" : {
       "ft" : 2097152,
       "miP" : 0,
       "oA" : 0,
-      "oAP" : "\/images\/figma\/koch-cta-curve.svg",
+      "oAP" : "\/images\/figma\/koch-category-selected.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-category-unselected.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-category-unselected.svg",
       "oF" : 0,
       "opt" : 0,
       "plM" : 52780316221407,
@@ -2210,6 +2266,16 @@
       "miP" : 0,
       "oA" : 0,
       "oAP" : "\/images\/figma\/koch-quote-curve.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/figma\/koch-search.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/figma\/koch-search.svg",
       "oF" : 0,
       "opt" : 0,
       "plM" : 52780316221407,
@@ -2350,6 +2416,26 @@
       "miP" : 0,
       "oA" : 0,
       "oAP" : "\/images\/menu\/search.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/tablet-close.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/tablet-close.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/menu\/tablet-search.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/menu\/tablet-search.svg",
       "oF" : 0,
       "opt" : 0,
       "plM" : 52780316221407,
@@ -2649,6 +2735,14 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/src\/ContentHistory.php",
+      "oF" : 0
+    },
+    "\/src\/ContentTypes.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/src\/ContentTypes.php",
       "oF" : 0
     },
     "\/src\/DateColumns.php" : {
@@ -3372,6 +3466,14 @@
       "oAP" : "\/views\/partials\/koch-inline-menu.twig",
       "oF" : 0
     },
+    "\/views\/partials\/koch-search-result.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-search-result.twig",
+      "oF" : 0
+    },
     "\/views\/partials\/koch-search.twig" : {
       "cB" : 0,
       "ft" : 8192,
@@ -3386,6 +3488,22 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/views\/partials\/koch-takeover.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-team-details.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-team-details.twig",
+      "oF" : 0
+    },
+    "\/views\/partials\/koch-team-profile.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-team-profile.twig",
       "oF" : 0
     },
     "\/views\/partials\/menu-dropdown.twig" : {
@@ -3468,38 +3586,6 @@
       "oAP" : "\/views\/sections\/collectie.twig",
       "oF" : 0
     },
-    "\/views\/sections\/contact.twig" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 1,
-      "oAP" : "\/views\/sections\/contact.twig",
-      "oF" : 0
-    },
-    "\/views\/sections\/cta.twig" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 1,
-      "oAP" : "\/views\/sections\/cta.twig",
-      "oF" : 0
-    },
-    "\/views\/sections\/galerij.twig" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 1,
-      "oAP" : "\/views\/sections\/galerij.twig",
-      "oF" : 0
-    },
-    "\/views\/sections\/kaarten.twig" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 1,
-      "oAP" : "\/views\/sections\/kaarten.twig",
-      "oF" : 0
-    },
     "\/views\/sections\/koch_banner.twig" : {
       "cB" : 0,
       "ft" : 8192,
@@ -3578,14 +3664,6 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/views\/sections\/koch_quote.twig",
-      "oF" : 0
-    },
-    "\/views\/sections\/koch_rechtsgebieden.twig" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 1,
-      "oAP" : "\/views\/sections\/koch_rechtsgebieden.twig",
       "oF" : 0
     },
     "\/views\/sections\/koch_review.twig" : {

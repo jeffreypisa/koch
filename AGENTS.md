@@ -19,7 +19,8 @@ Lees README.md, docs/ARCHITECTUUR.md, docs/SKELETOR-HERGEBRUIK.md, docs/BUILD.md
 - Houd functions.php klein. Beheer componenten in components/, templates in views/ en technische keuzes in config/.
 - Nieuwe stroken krijgen inhoudsvelden, een Twig-template en alleen noodzakelijke styling/interactie. Geen willekeurige lokale kleur-, font- of spacingvelden.
 - ACF JSON is versiebeheerbare bron voor inhoudsvelden. Synchroniseer schemawijzigingen. Geen klantgegevens of media in het thema.
-- Inhoudstypen en taxonomieën blijven bij voorkeur in een siteplugin.
+- Houd per ACF-groepssleutel één veldgroep buiten de prullenbak. Synchroniseer een bestaand record op sleutel en behoud de veldsleutels. Controleer vóór en na wijzigingen of er duplicaten zijn. Vergelijk bij opschonen de definities met de JSON en controleer de opgeslagen inhoud en bewerkschermen.
+- Registreer site-eigen inhoudstypen en taxonomieën in `config/content-types.php` van het zelfstandige thema. Gebruik hiervoor geen aparte registratieplugin.
 - Gebruik de bestaande CodeKit-configuratie. Bewerk dist/ en minified bestanden nooit handmatig. Pauzeer alleen dit project bij bulkwijzigingen en activeer het na afloop weer.
 - Houd output escaped; alleen vertrouwde, door WordPress beheerde rijke tekst en eigen component-HTML mogen raw worden weergegeven.
 - Geen automatische verstopte inhoud of verplichte animaties. Zonder JS blijft inhoud bereikbaar; respecteer reduced motion.

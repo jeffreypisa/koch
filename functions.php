@@ -31,7 +31,7 @@ if (Blanco\Theme::config()['modules']['image_crops']) new BlancoImageCrops();
 if (Blanco\Theme::config()['modules']['svg_uploads']) new BlancoSvgUploads();
 if (Blanco\Theme::config()['modules']['search']) new BlancoSearch();
 
-foreach (['WordPressDefaults','Sections','Content','WebsiteContent','Integrations','Modules','WorkspaceIntegration','ContentHistory','Cache','DateColumns'] as $class) { require_once __DIR__.'/src/'.$class.'.php'; $name='Blanco\\'.$class; new $name(); }
+foreach (['ContentTypes','WordPressDefaults','Sections','Content','WebsiteContent','Integrations','Modules','WorkspaceIntegration','ContentHistory','Cache','DateColumns'] as $class) { require_once __DIR__.'/src/'.$class.'.php'; $name='Blanco\\'.$class; new $name(); }
 
 require_once __DIR__.'/src/Koch.php';
 new Koch\Site();

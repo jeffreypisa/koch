@@ -21,7 +21,7 @@ config/theme.php bepaalt menulocaties, headerkeuze, headergedrag, actieve module
 
 De standaard is mega_dropdown met hover en reveal. normal is de gewone dropdownvariant; takeover gebruikt de eigen menu-locaties. scroll kent static, fixed en reveal. Het geteste omslagpunt is Bootstrap lg; verander bij een ander omslagpunt ook de SCSS-menu_breakpoint, zodat gedrag en styling blijven overeenkomen.
 
-Archieven worden per werkelijk geregistreerd openbaar berichttype gedefinieerd. De basis registreert zelf geen openbaar inhoudstype; configureer uitsluitend de typen van de nieuwe site. Hergebruik de filterdefinities voor taxonomieën, selecties, checkboxen, knoppen, getal- en datumranges. De starter heeft geen standaardblog; kies filters bij de site-eigen berichttypen. Berichttypen en taxonomieën blijven in een siteplugin of site-eigen ACF-modellen.
+Archieven worden per werkelijk geregistreerd openbaar berichttype gedefinieerd. Configureer uitsluitend de benodigde typen van de site. Hergebruik de filterdefinities voor taxonomieën, selecties, checkboxen, knoppen, getal- en datumranges. De starter heeft geen standaardblog; kies filters bij de site-eigen berichttypen. `src/ContentTypes.php` registreert site-eigen berichttypen en taxonomieën vanuit `config/content-types.php`.
 
 Laadmodi: more (knop), auto (observer) en pages (paginanavigatie). Dezelfde serverquery rendert de eerste pagina en de AJAX-resultaten. Gelijke datums krijgen een vaste ID-sortering. Zoekterm, filters en sortering blijven in een deelbare URL staan; meerdere waarden blijven arrays. Een zoekterm op een berichtenoverzicht verandert bij herladen de berichttypescope niet.
 

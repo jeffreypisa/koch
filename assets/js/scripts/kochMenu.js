@@ -17,7 +17,7 @@ export function kochMenu() {
     const mobile = matchMedia('(max-width:767.98px)');
     const tablet = matchMedia('(min-width:768px) and (max-width:991.98px)');
     const desktop = matchMedia('(min-width:992px)');
-    const mouseHover = matchMedia('(hover:hover) and (pointer:fine)');
+    const desktopHover = matchMedia('(min-width:992px) and (hover:hover) and (pointer:fine)');
     const back = menu.querySelector('[data-koch-menu-back]');
     const defaultImage = preview?.querySelector('[data-koch-preview-default]');
     const currentImage = preview?.querySelector('[data-koch-preview-current]');
@@ -38,6 +38,7 @@ export function kochMenu() {
     });
     let requestedImage = '';
     let imageTimer;
+    const imageHoverDelay = 220;
     let activeAboutLink;
     const showAboutImage = async (id = '') => {
         if (!currentImage || !defaultImage || requestedImage === id) return;
@@ -96,6 +97,8 @@ export function kochMenu() {
         showAboutImage(activeAboutLink?.dataset.kochAboutImage);
     };
     let hoverTimer;
+    const sectionHoverDelay = 160;
+    const areaHoverDelay = 100;
     const cancelHover = () => clearTimeout(hoverTimer);
     const syncAvailability = () => {
         const view = menu.dataset.mobileView || 'primary';
@@ -154,28 +157,25 @@ export function kochMenu() {
     const openAbout = () => { select(); section('about'); setView('about'); };
     const openPrimary = () => { section('areas'); select(); setView('primary'); };
     const closeSubmenus = () => {
-        if (mobile.matches) return;
+        if (!desktop.matches) return;
         select();
         section('primary');
     };
     primary.querySelectorAll('a:not([data-koch-menu-reset], [data-koch-menu-about])').forEach(link => {
         link.addEventListener('focus', closeSubmenus);
         link.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse' && mouseHover.matches) closeSubmenus();
+            if (event.pointerType === 'mouse' && desktopHover.matches) closeSubmenus();
         });
     });
-    root?.addEventListener('focus', () => { if (!mobile.matches) openAreas(); });
+    root?.addEventListener('focus', () => { if (desktop.matches) openAreas(); });
     root?.addEventListener('pointerenter', event => {
-        if (mobile.matches || event.pointerType !== 'mouse' || !mouseHover.matches) return;
-        if (!tablet.matches) {
+        if (event.pointerType !== 'mouse' || !desktopHover.matches) return;
+        if (menu.dataset.activeSection !== 'about') {
             openAreas();
             return;
         }
         cancelHover();
-        hoverTimer = setTimeout(() => {
-            openAreas();
-            menu.dataset.tabletView = 'areas';
-        }, 160);
+        hoverTimer = setTimeout(openAreas, sectionHoverDelay);
     });
     root?.addEventListener('pointerleave', cancelHover);
     root?.addEventListener('click', event => {
@@ -194,10 +194,10 @@ export function kochMenu() {
     }));
     if (about && aboutPanel) {
         aboutLinks.forEach(link => {
-            link.addEventListener('pointerenter', event => {
-                if (!desktop.matches || !mouseHover.matches || event.pointerType !== 'mouse') return;
+            link.addEventListener('pointermove', event => {
+                if (!desktopHover.matches || event.pointerType !== 'mouse') return;
                 clearTimeout(imageTimer);
-                imageTimer = setTimeout(() => selectAboutLink(link), 120);
+                imageTimer = setTimeout(() => selectAboutLink(link), imageHoverDelay);
             });
             link.addEventListener('pointerleave', () => clearTimeout(imageTimer));
             link.addEventListener('focus', () => {
@@ -209,9 +209,9 @@ export function kochMenu() {
             event.preventDefault(); openAbout();
             if (mobile.matches || event.detail === 0) aboutPanel.querySelector('a')?.focus();
         });
-        about.addEventListener('focus', () => { if (!mobile.matches) openAbout(); });
+        about.addEventListener('focus', () => { if (desktop.matches) openAbout(); });
         about.addEventListener('pointerenter', event => {
-            if (!mobile.matches && event.pointerType === 'mouse' && matchMedia('(hover:hover) and (pointer:fine)').matches) openAbout();
+            if (event.pointerType === 'mouse' && desktopHover.matches) openAbout();
         });
     }
     choices.forEach((button, index) => {
@@ -222,12 +222,12 @@ export function kochMenu() {
         button.addEventListener('focus', () => { if (!mobile.matches) select(button.dataset.kochArea); });
         // Wait for the pointer to settle before replacing the links of an active area.
         button.addEventListener('pointermove', event => {
-            if (mobile.matches || event.pointerType !== 'mouse' || !mouseHover.matches) return;
+            if (event.pointerType !== 'mouse' || !desktopHover.matches) return;
             const slug = button.dataset.kochArea;
             const active = menu.dataset.activeArea;
             cancelHover();
             if (!active) select(slug);
-            else if (active !== slug) hoverTimer = setTimeout(() => select(slug), 160);
+            else if (active !== slug) hoverTimer = setTimeout(() => select(slug), areaHoverDelay);
         });
         button.addEventListener('pointerleave', cancelHover);
         button.addEventListener('keydown', event => {
@@ -262,6 +262,7 @@ export function kochMenu() {
         (direct ? choices[0] : root)?.focus();
     });
     desktop.addEventListener('change', () => {
+        cancelHover();
         clearTimeout(imageTimer);
         selectAboutLink(menu.dataset.activeSection === 'about' && menu.getAttribute('aria-hidden') === 'false' ? aboutLinks[0] : undefined);
     });

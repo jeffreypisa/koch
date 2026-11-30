@@ -137,6 +137,7 @@ return data;
                                 .filter(Boolean)
                 );
                 const params = new URLSearchParams();
+                const keepEmptyName = syncTargets.find(el => 'filterUrlKeepEmpty' in el.dataset)?.name;
                 let pathValue = '';
                 const formData = new FormData(filterForm);
 
@@ -144,7 +145,7 @@ return data;
                         const key = rawKey.replace(/\[\]$/, '');
                         const value = String(rawValue ?? '').trim();
 
-                        if (!key || excluded.has(key) || noSyncFields.has(key) || value === '') {
+                        if (!key || excluded.has(key) || noSyncFields.has(key) || (value === '' && rawKey !== keepEmptyName)) {
                                 continue;
                         }
 
@@ -931,13 +932,29 @@ return data;
             fetchFilteredResults(false);
         });
 
-	filterForm.addEventListener('change', debounce(() => {
+        filterForm.querySelectorAll('[data-filter-clear-radio]').forEach(link => {
+            link.addEventListener('click', event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                const all = link.closest('fieldset')?.querySelector('input[type="radio"][value=""]');
+                if (!all) return;
+                event.preventDefault();
+                all.focus({ preventScroll: true });
+                all.click();
+            });
+        });
+
+	const applyFilterChange = debounce(() => {
 		currentPage = 1;
 		if (loadMoreControl) loadMoreControl.classList.add('d-none');
                 updateBrowserUrlFromForm();
                 refreshActiveFilterChips();
 		fetchFilteredResults(false);
-	}, 300));
+	}, 300);
+        filterForm.addEventListener('change', event => {
+                // Search already responds to input. Leaving the field must not replace the results again.
+                if (event.target === searchInput && event.isTrusted) return;
+                applyFilterChange();
+        });
 
         if (searchInput) {
                 searchInput.addEventListener('input', debounce(() => {

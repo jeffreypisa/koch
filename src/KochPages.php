@@ -98,7 +98,7 @@ final class Pages {
             }
             if($type==='koch_team'){
                 $page=get_page_by_path('ons-team');
-                $context['koch_archive_hero']=['title'=>get_the_title($page),'label'=>get_field('koch_label',$page->ID),'intro'=>get_field('koch_intro',$page->ID),'image'=>get_field('koch_afbeelding',$page->ID)];
+                $context['koch_archive_hero']=['title'=>get_the_title($page),'label'=>get_field('koch_label',$page->ID),'intro'=>get_field('koch_intro',$page->ID),'image'=>get_post_thumbnail_id($page)];
             }
             $context['koch_archive_bottom']=$type==='koch_kennis'?self::form():[];
         }

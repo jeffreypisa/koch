@@ -1,1 +1,118 @@
-{"active":true,"ai_description":"","allow_ai_access":false,"description":"","display_title":"","fields":[{"append":"","aria-label":"","conditional_logic":false,"default_value":"","instructions":"Inhoud voor de introductie bovenaan deze pagina.","key":"field_koch_label","label":"Bovenregel","maxlength":"","name":"koch_label","placeholder":"","prepend":"","required":0,"type":"text","wrapper":{"class":"","id":"","width":""}},{"append":"","aria-label":"","conditional_logic":false,"default_value":"","instructions":"","key":"field_koch_page_titel","label":"Kop in de pagina-introductie","maxlength":"","name":"koch_titel","placeholder":"","prepend":"","required":0,"type":"text","wrapper":{"class":"","id":"","width":""}},{"aria-label":"","conditional_logic":false,"default_value":"","instructions":"Inhoud voor de introductie bovenaan deze pagina.","key":"field_koch_intro","label":"Introductie","maxlength":"","name":"koch_intro","new_lines":"","placeholder":"","required":0,"rows":"","type":"textarea","wrapper":{"class":"","id":"","width":""}},{"aria-label":"","conditional_logic":false,"instructions":"Inhoud voor de introductie bovenaan deze pagina.","key":"field_koch_afbeelding","label":"Hoofdafbeelding","library":"all","max_height":0,"max_size":0,"max_width":0,"mime_types":"","min_height":0,"min_size":0,"min_width":0,"name":"koch_afbeelding","preview_size":"medium","required":0,"return_format":"id","type":"image","wrapper":{"class":"","id":"","width":""}},{"aria-label":"","conditional_logic":false,"instructions":"Inhoud voor de introductie bovenaan deze pagina.","key":"field_koch_link","label":"Hoofdactie","name":"koch_link","required":0,"return_format":"array","type":"link","wrapper":{"class":"","id":"","width":""}}],"hide_on_screen":[],"instruction_placement":"label","key":"group_koch_page","label_placement":"top","location":[[{"operator":"==","param":"post_type","value":"page"}],[{"operator":"==","param":"post_type","value":"koch_kennis"}],[{"operator":"==","param":"post_type","value":"koch_team"}]],"menu_order":-10,"modified":1793613207,"position":"normal","show_in_rest":0,"style":"default","title":"Pagina-introductie"}
+{
+    "location": [
+        [
+            {
+                "operator": "==",
+                "param": "post_type",
+                "value": "page"
+            }
+        ],
+        [
+            {
+                "operator": "==",
+                "param": "post_type",
+                "value": "koch_kennis"
+            }
+        ],
+        [
+            {
+                "operator": "==",
+                "param": "post_type",
+                "value": "koch_team"
+            }
+        ]
+    ],
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1795982352,
+    "title": "Hero",
+    "key": "group_koch_page",
+    "menu_order": -10,
+    "active": true,
+    "fields": [
+        {
+            "key": "field_koch_label",
+            "label": "Bovenregel",
+            "name": "koch_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Inhoud voor de introductie bovenaan deze pagina.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "append": "",
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": ""
+        },
+        {
+            "key": "field_koch_page_titel",
+            "label": "Kop in de pagina-introductie",
+            "name": "koch_titel",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "append": "",
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": ""
+        },
+        {
+            "key": "field_koch_intro",
+            "label": "Introductie",
+            "name": "koch_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Inhoud voor de introductie bovenaan deze pagina.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "new_lines": "",
+            "placeholder": "",
+            "rows": ""
+        },
+        {
+            "key": "field_koch_link",
+            "label": "Hoofdactie",
+            "name": "koch_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Inhoud voor de introductie bovenaan deze pagina.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        }
+    ]
+}

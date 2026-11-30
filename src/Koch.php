@@ -3,6 +3,8 @@ namespace Koch;
 use Timber\Timber;
 final class Site {
     public function __construct() {
+        // Preserve local mail suppression when the former site plugin is inactive.
+        add_filter('pre_wp_mail', static fn($value) => wp_get_environment_type() === 'local' ? true : $value);
         add_filter('image_editor_output_format',static function($formats){$formats['image/png']='image/webp';return $formats;});
         add_filter('blanco_default_image_crop',static function(array $choice,int $id,string $ratio): array {
             if ($ratio==='koch-page-banner' && wp_basename((string)get_post_meta($id,'_wp_attached_file',true))==='koch-figma-over-ons.jpg') {
@@ -12,6 +14,9 @@ final class Site {
         },10,3);
         add_filter('body_class',function($classes){$classes[]='koch';$classes[]='has-topbar';$classes[]='area-'.self::area(get_queried_object_id());return $classes;});
         add_filter('timber/context',[$this,'context'],30);
+        add_action('admin_init', static function (): void {
+            foreach (['page', 'koch_kennis', 'koch_team'] as $type) remove_post_type_support($type, 'editor');
+        });
         add_filter('blanco_needs_slider', static function (bool $needed): bool {
             return $needed || (is_front_page() && is_page() && !post_password_required()
                 && !\Blanco\Sections::design('hero')['hidden']
@@ -82,14 +87,17 @@ final class Site {
         foreach(self::palette() as $slug=>$title){$page=get_page_by_path('rechtsgebieden/'.$slug);if(!$page||$page->post_status!=='publish'||$page->post_password!=='')continue;
             $children=get_posts(['post_type'=>'page','post_parent'=>$page->ID,'post_status'=>'publish','has_password'=>false,'orderby'=>'menu_order','order'=>'ASC','numberposts'=>20]);
             $icons=['familierecht'=>['images/menu/familierecht.svg',29.7623,26.6853],'onroerend-goed'=>['images/figma/1-2856-imgPhHouseThin.svg',49,48],'erfrecht'=>['images/menu/erfrecht.svg',33.9267,33],'ondernemingsrecht'=>['images/menu/ondernemingsrecht.svg',29.7223,29.7223]];
-            $items[]=['icon'=>$icons[$slug][0],'icon_width'=>$icons[$slug][1],'icon_height'=>$icons[$slug][2],'slug'=>$slug,'title'=>get_the_title($page),'url'=>get_permalink($page),'intro'=>(string)get_field('koch_intro',$page->ID),'image'=>get_field('koch_afbeelding',$page->ID),'children'=>array_map(static fn($p)=>['title'=>$p->post_title,'url'=>get_permalink($p)],$children)];
+            $items[]=['icon'=>$icons[$slug][0],'icon_width'=>$icons[$slug][1],'icon_height'=>$icons[$slug][2],'slug'=>$slug,'title'=>get_the_title($page),'url'=>get_permalink($page),'intro'=>(string)get_field('koch_intro',$page->ID),'image'=>get_post_thumbnail_id($page),'children'=>array_map(static fn($p)=>['title'=>$p->post_title,'url'=>get_permalink($p)],$children)];
         }
         return $items;
     }
     public function context(array $context): array {
         $id=get_queried_object_id();
         $context['koch_areas']=self::areas();$context['koch_home']=is_front_page();
-        $context['koch_hero']=is_singular()?['label'=>get_field('koch_label',$id),'title'=>get_field('koch_titel',$id),'intro'=>get_field('koch_intro',$id),'image'=>get_field('koch_afbeelding',$id),'link'=>get_field('koch_link',$id)]:[];
+        $context['koch_hero']=is_singular()?['label'=>get_field('koch_label',$id),'title'=>get_field('koch_titel',$id),'intro'=>get_field('koch_intro',$id),'image'=>get_post_thumbnail_id($id),'link'=>get_field('koch_link',$id)]:[];
+        if (is_page() && get_post_meta($id, '_koch_stroken_demo', true)) {
+            $context['koch_section_labels'] = array_column(acf_get_field('field_blanco_stroken')['layouts'] ?? [], 'label', 'name');
+        }
         if ($context['koch_home'] && is_page() && !post_password_required()) {
             $context['koch_hero_images'] = self::homeHeroImages($id);
         }

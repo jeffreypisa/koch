@@ -49,7 +49,12 @@ final class Content {
         return $cache[$key]=array_map([self::class,'card'],get_posts($args));
     }
     public static function card($post): array {
-        return ['titel'=>get_the_title($post),'tekst'=>wpautop(esc_html(wp_trim_words(wp_strip_all_tags($post->post_excerpt?:strip_shortcodes($post->post_content)),24))),'afbeelding'=>get_post_thumbnail_id($post),'link'=>['url'=>get_permalink($post),'title'=>'Lees verder','target'=>''],'ID'=>$post->ID];
+        $text = $post->post_excerpt ?: strip_shortcodes($post->post_content);
+        if (!$text && function_exists('get_field')) {
+            $sections = get_field('stroken', $post->ID);
+            if (($sections[0]['acf_fc_layout'] ?? '') === 'tekst') $text = strip_shortcodes($sections[0]['tekst'] ?? '');
+        }
+        return ['titel'=>get_the_title($post),'tekst'=>wpautop(esc_html(wp_trim_words(wp_strip_all_tags($text),24))),'afbeelding'=>get_post_thumbnail_id($post),'link'=>['url'=>get_permalink($post),'title'=>'Lees verder','target'=>''],'ID'=>$post->ID];
     }
     /** Same-taxonomy matches first, then recent posts, without duplicates. */
     public static function related(int $id,int $count): array {

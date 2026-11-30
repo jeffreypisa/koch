@@ -5,15 +5,19 @@ namespace Blanco;
 final class WebsiteContent {
     public const TYPE = 'blanco_content';
     public const SLUG = 'blanco-content';
+    public const NOT_FOUND_TITLE = 'Je bent beland op een pagina die niet bestaat.';
+    public const NOT_FOUND_LINK_TITLE = 'Ga terug naar de homepage';
     public const AREAS = ['contact'=>'Contact & sociale media','header'=>'Bovenaan de website','pages'=>'Algemene teksten','notfound'=>'404-pagina'];
     private const HELP = [
         'contact'=>'Deze gegevens worden gebruikt waar je website contactinformatie toont, bijvoorbeeld onderaan de pagina. Houd ze actueel zodat bezoekers je kunnen bereiken.',
         'header'=>'Hier pas je de berichten en links in de bovenste balk van je website aan. Houd berichten kort, zodat ze ook op een telefoon goed te lezen zijn.',
         'pages'=>'Deze teksten worden automatisch op meerdere plekken gebruikt. Hieronder staan de algemene meldingen en introducties voor overzichtspagina’s.',
-        'notfound'=>'Deze pagina verschijnt wanneer een bezoeker een webadres opent dat niet bestaat of is verwijderd. Help bezoekers met een duidelijke tekst en een nuttige link weer op weg.',
+        'notfound'=>'Pas de titel en link aan die bezoekers zien bij een onbekend webadres.',
     ];
     private const FIELDS = [
-        'footer_tekst'=>['contact','Footer','Korte footertekst','De korte tekst onder het logo onderaan de website. Leeg laten verbergt de tekst.'],
+        'footer_tekst'=>['contact','Footer','Tekst onder het logo',''],
+        'footer_kvk'=>['contact','Footer','KvK-nummer',''],
+        'footer_cta_tekst'=>['contact','Footer','Tekst in de actiebalk',''],
         'footer_link'=>['contact','Footer','Link onderaan de footer','Kies een pagina en een herkenbare linktekst. Leeg laten verbergt de link.'],
         'adres'=>['contact','Contactgegevens','Adres','Schrijf straat en huisnummer op de eerste regel en postcode en plaats op de volgende regel.'],
         'telefoon'=>['contact','Contactgegevens','Telefoonnummer','Vul het nummer in waarop bezoekers je kunnen bereiken, inclusief netnummer.'],
@@ -23,9 +27,9 @@ final class WebsiteContent {
         'geen_resultaten'=>['pages','Algemene meldingen','Melding bij geen resultaten','Verschijnt als een overzicht of filter geen passende items vindt. Leeg laten gebruikt de standaardmelding.'],
         'gerelateerde_titel'=>['pages','Algemene meldingen','Titel boven gerelateerde berichten','De kop boven gerelateerde inhoud bij een artikel. Leeg laten gebruikt de standaardtitel.'],
         'archiefteksten'=>['pages','Overzichtspagina’s','Introducties voor overzichten','Kies per overzicht het berichttype en vul de titel en introductie in. Gebruik ieder berichttype één keer.'],
-        'niet_gevonden_titel'=>['notfound','Pagina niet gevonden','Titel','Vertel kort dat de gevraagde pagina niet gevonden is. Leeg laten gebruikt de standaardtitel.'],
-        'niet_gevonden_tekst'=>['notfound','Pagina niet gevonden','Toelichting','Leg uit hoe bezoekers verder kunnen. Leeg laten gebruikt de standaardtekst.'],
-        'niet_gevonden_link'=>['notfound','Pagina niet gevonden','Knop naar een andere pagina','Kies een pagina of volledig webadres en een herkenbare knoptekst. Leeg laten toont de standaardknop naar de homepage.'],
+        'niet_gevonden_titel'=>['notfound','Pagina niet gevonden','Titel','Leeg laten gebruikt de titel uit het ontwerp.'],
+        'niet_gevonden_tekst'=>['notfound','Pagina niet gevonden','Toelichting (optioneel)',''],
+        'niet_gevonden_link'=>['notfound','Pagina niet gevonden','Link','Standaard staat hier ‘' . self::NOT_FOUND_LINK_TITLE . '’.'],
     ];
 
     public function __construct() {
@@ -40,7 +44,12 @@ final class WebsiteContent {
                 wp_safe_redirect(admin_url('admin.php?page='.self::SLUG)); exit;
             }
         });
-        add_filter('timber/context', static function($context) {$context['website_content']=self::data(); return $context;});
+        add_filter('timber/context', static function($context) {
+            $context['website_content']=self::data();
+            $context['not_found_title']=self::NOT_FOUND_TITLE;
+            $context['not_found_link']=['url'=>home_url('/'),'title'=>self::NOT_FOUND_LINK_TITLE];
+            return $context;
+        });
     }
 
     public function menu(): void {
@@ -92,6 +101,7 @@ final class WebsiteContent {
         $field['wrapper']['width']=in_array($field['name'],['telefoon','email'],true)?'50':'100';
         if ($field['type']==='textarea') $field['rows']=4;
         if ($field['type']==='wysiwyg') {$field['toolbar']='basic'; $field['delay']=0;}
+        if ($field['name']==='niet_gevonden_titel') $field['placeholder']=self::NOT_FOUND_TITLE;
         return $field;
     }
 

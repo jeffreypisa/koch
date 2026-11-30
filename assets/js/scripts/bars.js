@@ -1,3 +1,5 @@
+import { horizontalSwipe } from '../plugins/horizontalSwipe.js';
+
 /** Bootstrap-carousel met expliciete bediening en pauze bij hover, focus en minder beweging. */
 export function bars() {
     document.querySelectorAll('[data-bar-slider]').forEach(element => {
@@ -22,10 +24,16 @@ export function bars() {
                 pause.setAttribute('aria-pressed', paused ? 'true' : 'false');
             }
         };
+        const step = direction => {
+            paused = true;
+            sync();
+            slider[direction]();
+        };
+        horizontalSwipe(inner, () => true, direction => step(direction > 0 ? 'next' : 'prev'));
         for (const [selector, direction] of [['[data-bar-prev]', 'prev'], ['[data-bar-next]', 'next']]) {
             const button = element.querySelector(selector);
             button.hidden = false;
-            button.addEventListener('click', () => { paused = true; sync(); slider[direction](); });
+            button.addEventListener('click', () => step(direction));
         }
         pause?.addEventListener('click', () => { paused = !paused; sync(); });
         element.addEventListener('mouseenter', () => { hovered = true; sync(); });

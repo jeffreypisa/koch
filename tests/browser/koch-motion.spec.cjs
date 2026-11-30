@@ -3,7 +3,67 @@ const fs=require('node:fs');
 const {statePath}=require('./paths.cjs');
 const {chooseArea}=require('./koch-menu-helpers.cjs');
 
-test('takeover tiles stay in place while complete subject rows fade in', async ({page}, testInfo) => {
+test('Koch quote reveals its lines before the name and review source', async ({page}) => {
+    const home = new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href;
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(home);
+    const quote = page.locator('.koch-quote-text').first();
+    await quote.evaluate(element => element.scrollIntoView({block:'center',behavior:'instant'}));
+    const timings = await quote.evaluate(async element => {
+        await new Promise(resolve => {
+            if (element.querySelector('.koch-hero-reveal-line')) return resolve();
+            const observer = new MutationObserver(() => {
+                if (!element.querySelector('.koch-hero-reveal-line')) return;
+                observer.disconnect();
+                resolve();
+            });
+            observer.observe(element, {childList:true,subtree:true});
+        });
+        const lines = [...element.querySelectorAll('.koch-hero-reveal-line > span')];
+        const credits = [...element.querySelectorAll('figcaption > span')];
+        const timing = node => node.getAnimations()[0].effect.getTiming();
+        return {
+            lines: lines.map(timing),
+            credits: credits.map(timing),
+            opacity: credits.map(node=>getComputedStyle(node).opacity),
+        };
+    });
+    expect(timings.lines.length).toBeGreaterThan(1);
+    expect(timings.lines[1].delay).toBeGreaterThan(timings.lines[0].delay);
+    const last = timings.lines.at(-1);
+    expect(timings.credits[0].delay).toBeGreaterThanOrEqual(last.delay + last.duration);
+    expect(timings.credits[1].delay).toBeGreaterThan(timings.credits[0].delay);
+    expect(timings.opacity).toEqual(['0','0']);
+    await expect(quote.locator('figcaption > span').last()).toHaveCSS('opacity','1');
+    await expect(quote.locator('.koch-hero-reveal-line')).toHaveCount(0);
+});
+
+test('Koch photo banner follows the pointer and zooms further on link hover', async ({page,isMobile}) => {
+    const home = new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href;
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(home);
+    const banner = page.locator('.koch-photo-banner.has-image').first();
+    const photo = banner.locator(':scope > img');
+    await banner.evaluate(element => element.scrollIntoView({block:'center',behavior:'instant'}));
+    if (isMobile) {
+        await expect(photo).toHaveCSS('transform','none');
+        return;
+    }
+    const viewport = await banner.boundingBox();
+    const copy = banner.locator('.koch-banner-copy');
+    const initial = await copy.boundingBox();
+    await expect(photo).toHaveCSS('transform','matrix(1.06, 0, 0, 1.06, 0, 0)');
+    await page.mouse.move(viewport.x+viewport.width*.95,viewport.y+viewport.height*.75);
+    await expect.poll(()=>photo.evaluate(element => parseFloat(getComputedStyle(element).translate))).toBeGreaterThan(18);
+    expect(await copy.boundingBox()).toEqual(initial);
+    await copy.locator('a').hover();
+    await expect(photo).toHaveCSS('transform','matrix(1.145, 0, 0, 1.145, 0, 0)');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(photo).toHaveCSS('transform','none');
+    await expect(photo).toHaveCSS('translate','none');
+});
+
+test('takeover subject rows rise in sequence while their links stay in place', async ({page}, testInfo) => {
     test.skip(testInfo.project.name === 'mobile', 'The four-tile grid is a desktop menu state.');
     await page.emulateMedia({reducedMotion: 'no-preference'});
     await page.goto(new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href);
@@ -26,14 +86,26 @@ test('takeover tiles stay in place while complete subject rows fade in', async (
         const panel = menu.querySelector('[data-koch-panel="erfrecht"]');
         const rows = [...panel.querySelectorAll('a')].map(row => {
             const rowEffect = row.getAnimations()[0].effect;
-            return { delay: rowEffect.getTiming().delay, duration: rowEffect.getTiming().duration, start: rowEffect.getKeyframes()[0].opacity };
+            const start = rowEffect.getKeyframes()[0];
+            return { delay: rowEffect.getTiming().delay, duration: rowEffect.getTiming().duration, start: start.opacity, offset: start['--koch-menu-row-rise'] };
         });
         const animatedHitAreas = [...panel.querySelectorAll('a, li')].some(row => effect(row)?.moves);
+        const first = panel.querySelector('a');
+        const firstAnimation = first.getAnimations()[0];
+        firstAnimation.pause();
+        firstAnimation.currentTime = 0;
+        const labelTransform = getComputedStyle(first.querySelector('.koch-link-label')).transform;
+        const dividerTransform = getComputedStyle(first, '::before').transform;
+        const top = first.getBoundingClientRect().top;
+        firstAnimation.currentTime = 500;
         return {
             contentTransform: getComputedStyle(content).transform,
             tiles,
             rows,
             animatedHitAreas,
+            labelTransform,
+            dividerTransform,
+            stationary: first.getBoundingClientRect().top === top,
         };
     });
     expect(animation.contentTransform).toBe('none');
@@ -44,9 +116,12 @@ test('takeover tiles stay in place while complete subject rows fade in', async (
     });
     expect(animation.rows.length).toBeGreaterThan(1);
     animation.rows.forEach((row, index) => {
-        expect(row).toEqual({delay: index * 95, duration: 760, start: '0.08'});
+        expect(row).toEqual({delay: 200 + index * 95, duration: 760, start: '0.08', offset: '36px'});
     });
     expect(animation.animatedHitAreas).toBe(false);
+    expect(animation.stationary).toBe(true);
+    expect(animation.labelTransform).toBe('matrix(1, 0, 0, 1, 0, 36)');
+    expect(animation.dividerTransform).toBe(animation.labelTransform);
 
     const menu=page.locator('[data-koch-menu]');
     const tile=menu.locator('[data-koch-area="onroerend-goed"]');
@@ -57,14 +132,71 @@ test('takeover tiles stay in place while complete subject rows fade in', async (
     const labels=menu.locator('[data-koch-panel="onroerend-goed"] a');
     const hoveredRows=await labels.evaluateAll(elements=>elements.map(label=>{
         const effect=label.getAnimations()[0].effect;
-        return {delay:effect.getTiming().delay,duration:effect.getTiming().duration,start:effect.getKeyframes()[0].opacity};
+        const start=effect.getKeyframes()[0];
+        return {delay:effect.getTiming().delay,duration:effect.getTiming().duration,start:start.opacity,offset:start['--koch-menu-row-rise']};
     }));
     expect(hoveredRows.length).toBeGreaterThan(1);
     hoveredRows.forEach((row,index)=>{
-        expect(row).toEqual({delay:index*95,duration:760,start:'0.08'});
+        expect(row).toEqual({delay:200+index*95,duration:760,start:'0.08',offset:'36px'});
     });
-    await expect(tile.locator('.koch-menu-area-icon')).toHaveCSS('transform','matrix(1, 0, 0, 1, 0, -4)');
+    await expect(tile.locator('.koch-menu-area-icon')).toHaveCSS('transform','none');
     expect((await text.boundingBox()).y).toBeCloseTo(initialTop,1);
+});
+
+test('takeover tile and ink share an edge while the right column fades', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'The wipe applies to the tile grid.');
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href);
+    await page.getByRole('button', {name:'Menu',exact:true}).click();
+    const menu = page.locator('[data-koch-menu]');
+    const edges = await menu.evaluate(element => {
+        const clickTile = slug => element.querySelector(`[data-koch-area="${slug}"]`)
+            .dispatchEvent(new MouseEvent('click', {bubbles:true, detail:1}));
+        const sample = (target, part, origin, surface) => {
+            const animation = target.getAnimations().find(item => '--koch-wipe-edge' in item.effect.getKeyframes()[0]);
+            animation.pause();
+            animation.effect.updateTiming({easing:'linear'});
+            const rect = part.getBoundingClientRect();
+            const width = parseFloat(animation.effect.getKeyframes()[1]['--koch-wipe-edge']);
+            animation.currentTime = ((rect.left + rect.width / 2 - origin) / width) * animation.effect.getTiming().duration;
+            const background = surface.backgroundImage;
+            const foreground = getComputedStyle(part).backgroundImage;
+            const stop = gradient => parseFloat(gradient.match(/(-?[\d.]+)px/)[1]);
+            return {
+                background,
+                foreground,
+                sameEdge: Math.abs(origin + stop(background) - rect.left - stop(foreground)) < .1,
+                foregroundEdge: stop(foreground),
+                halfWidth: rect.width / 2,
+            };
+        };
+        const surface = getComputedStyle(element, '::before');
+        const initialColor = surface.backgroundColor;
+        clickTile('familierecht');
+        const coral = element.querySelector('[data-koch-area="familierecht"]');
+        const tile = sample(coral, coral.lastElementChild, coral.getBoundingClientRect().left, getComputedStyle(coral));
+        const image = surface.backgroundImage;
+        const fade = element.getAnimations({subtree:true}).find(item => item.transitionProperty === 'background-color');
+        fade.pause();
+        fade.currentTime = 230;
+        const details = {
+            image,
+            middle: surface.backgroundColor,
+            endpoints: fade.effect.getKeyframes().map(frame => frame.backgroundColor),
+            initialColor,
+        };
+        return {tile, details};
+    });
+    expect(edges.tile.background).toContain('rgb(253, 137, 127)');
+    expect(edges.tile.foreground).toMatch(/rgb\(59, 63, 64\).*rgb\(255, 255, 255\)/);
+    expect(edges.tile.sameEdge).toBe(true);
+    expect(edges.tile.foregroundEdge).toBeCloseTo(edges.tile.halfWidth, 1);
+    expect(edges.details.image).toBe('none');
+    expect(edges.details.initialColor).toBe('rgb(80, 84, 86)');
+    expect(edges.details.endpoints).toEqual(['rgb(80, 84, 86)', 'rgb(253, 137, 127)']);
+    expect(edges.details.endpoints).not.toContain(edges.details.middle);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(menu.locator('[data-koch-wiping]')).toHaveCount(0);
 });
 
 test('takeover icons follow the color of their labels', async ({page}, testInfo) => {
@@ -133,12 +265,12 @@ test('Koch motion is finite, interruptible and respects reduced motion live',asy
     expect(errors).toEqual([]);
 });
 
-test('Koch strip content fades as one group, once, and yields immediately to focus',async({page,isMobile})=>{
+test('Koch quote introduction fades as one group, once, and yields immediately to focus',async({page,isMobile})=>{
     const home=new URL('/',JSON.parse(fs.readFileSync(statePath)).pages.long).href;
     await page.emulateMedia({reducedMotion:'no-preference'});
     if(isMobile)await page.setViewportSize({width:390,height:740});
     await page.goto(home);
-    const content=page.locator('.section-koch_quote [data-koch-section-fade]').first();
+    const content=page.locator('.section-koch_quote .koch-circle-copy[data-koch-section-fade]').first();
     await expect(content).toHaveCount(1);
     await expect.poll(()=>content.evaluate(el=>el.getAnimations()[0]?.playState)).toBe('paused');
     await expect(content).toHaveCSS('opacity','0.06');
@@ -147,7 +279,7 @@ test('Koch strip content fades as one group, once, and yields immediately to foc
     const fade=await content.evaluate(el=>{
         const animation=el.getAnimations()[0];animation.pause();animation.currentTime=160;
         const frames=animation.effect.getKeyframes();
-        return {frames:frames.map(f=>f.opacity),start:frames[0],duration:animation.effect.getTiming().duration,opacity:Number(getComputedStyle(el).opacity),childAnimations:el.querySelector('.koch-circle-copy').getAnimations().length,lineOpacity:getComputedStyle(el.closest('.section'),'::after').opacity};
+        return {frames:frames.map(f=>f.opacity),start:frames[0],duration:animation.effect.getTiming().duration,opacity:Number(getComputedStyle(el).opacity),childAnimations:el.getAnimations({subtree:true}).filter(effect=>effect.effect.target!==el).length,lineOpacity:getComputedStyle(el.closest('.section'),'::after').opacity};
     });
     expect(fade.frames).toEqual(['0.06','1']);expect(fade.opacity).toBeGreaterThan(.06);expect(fade.opacity).toBeLessThan(.25);expect(fade.childAnimations).toBe(0);expect(fade.lineOpacity).toBe('1');
     expect(fade.start).toMatchObject({transform:'translateY(44px)'});
@@ -157,8 +289,8 @@ test('Koch strip content fades as one group, once, and yields immediately to foc
     await page.evaluate(()=>scrollTo(0,0));await content.scrollIntoViewIfNeeded();
     expect(await content.evaluate(el=>el.getAnimations().length)).toBe(0);
     await page.emulateMedia({reducedMotion:'reduce'});await page.goto(home);
-    await page.locator('.section-koch_quote [data-koch-section-fade]').first().scrollIntoViewIfNeeded();
-    expect(await page.locator('.section-koch_quote [data-koch-section-fade]').first().evaluate(el=>({opacity:getComputedStyle(el).opacity,count:el.getAnimations().length}))).toEqual({opacity:'1',count:0});
+    await content.scrollIntoViewIfNeeded();
+    expect(await content.evaluate(el=>({opacity:getComputedStyle(el).opacity,count:el.getAnimations().length}))).toEqual({opacity:'1',count:0});
 });
 
 test('Koch FAQ rows and the entire form fade while the footer stays static',async({page})=>{
@@ -169,6 +301,7 @@ test('Koch FAQ rows and the entire form fade while the footer stays static',asyn
     await expect(faq).toHaveAttribute('data-koch-section-fade','');
     await expect(form).toHaveAttribute('data-koch-section-fade','');
     await expect(page.locator('.koch-footer [data-koch-section-fade]')).toHaveCount(0);
+    await expect(faq).toHaveCSS('transform','none');
     for(const block of [faq,form]){
         await expect(block).toHaveCSS('opacity','0.06');
         await expect(block.locator('[data-koch-section-fade]')).toHaveCount(0);
@@ -177,6 +310,131 @@ test('Koch FAQ rows and the entire form fade while the footer stays static',asyn
         await block.scrollIntoViewIfNeeded();
         await expect(block).toHaveCSS('opacity','1');
     }
+});
+
+test('Koch portrait zooms out in place during its right-to-left reveal', async ({page}) => {
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    const url = new URL('/over-ons/',JSON.parse(fs.readFileSync(statePath)).pages.long).href;
+    await page.goto(url);
+    const frame = page.locator('.koch-portrait-frame').first();
+    const mask = frame.locator('.koch-portrait-mask');
+    const portrait = frame.locator('img');
+    const sources = await portrait.evaluate(img => [img.src,...img.srcset.split(',').map(source=>source.trim().split(' ')[0])]);
+    let releaseImage;
+    const imageGate = new Promise(resolve => { releaseImage = resolve; });
+    let requested = false;
+    await page.route(url => sources.includes(url.href), async route => {
+        requested = true;
+        await imageGate;
+        await route.continue();
+    });
+    try {
+        await page.addInitScript(() => {
+            let hidden = true;
+            Object.defineProperty(document, 'hidden', { get: () => hidden });
+            const portraitSourcePending = image => image.closest('.koch-portrait-frame') && !image.naturalWidth;
+            const complete = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'complete');
+            const currentSrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'currentSrc');
+            // WebKit may expose this combination before choosing a source for the lazy portrait.
+            Object.defineProperty(HTMLImageElement.prototype, 'complete', {
+                ...complete, get() { return Boolean(portraitSourcePending(this)) || complete.get.call(this); },
+            });
+            Object.defineProperty(HTMLImageElement.prototype, 'currentSrc', {
+                ...currentSrc, get() { return portraitSourcePending(this) ? '' : currentSrc.get.call(this); },
+            });
+            window.setTestTabHidden = value => {
+                hidden = value;
+                document.dispatchEvent(new Event('visibilitychange'));
+            };
+        });
+        await page.reload({waitUntil:'domcontentloaded'});
+        await expect.poll(() => frame.evaluate(element => element.getAnimations({subtree:true})
+            .map(animation => animation.playState))).toEqual(['paused', 'paused']);
+        await page.evaluate(() => window.setTestTabHidden(false));
+        await frame.evaluate(element => {
+            const bounds = element.getBoundingClientRect();
+            window.scrollTo({top:scrollY + bounds.top - innerHeight + bounds.height * .1, behavior:'instant'});
+        });
+        await expect.poll(() => requested).toBe(true);
+        await expect.poll(() => frame.evaluate(element => {
+            const mask = element.querySelector('.koch-portrait-mask');
+            return Math.round(mask.getBoundingClientRect().left - element.getBoundingClientRect().right);
+        })).toBe(0);
+    } finally {
+        releaseImage();
+    }
+    await portrait.evaluate(image => image.decode());
+    await page.evaluate(() => {
+        window.setTestTabHidden(true);
+        window.setTestTabHidden(false);
+    });
+    await page.waitForTimeout(1100);
+    expect(await frame.evaluate(element => element.getAnimations({subtree:true})
+        .map(animation => animation.playState))).toEqual(['paused', 'paused']);
+    await frame.evaluate(element => element.scrollIntoView({block:'center',behavior:'instant'}));
+    await expect.poll(() => frame.evaluate(element => element.getAnimations({subtree:true})
+        .map(animation => animation.playState))).toEqual(['running', 'running']);
+    const geometry = await frame.evaluate(element => {
+        const mask = element.querySelector('.koch-portrait-mask');
+        const image = mask.querySelector('img');
+        const animations = element.getAnimations({subtree:true});
+        const sample = () => {
+            const bounds = element.getBoundingClientRect();
+            const photo = image.getBoundingClientRect();
+            const y = photo.top + photo.height / 2;
+            const isPhoto = x => document.elementFromPoint(x, y) === image;
+            return {
+                edge: (mask.getBoundingClientRect().left - bounds.left) / bounds.width,
+                offset: (photo.left + photo.right - bounds.left - bounds.right) / 2,
+                scale: photo.width / bounds.width,
+                leftVisible: isPhoto(bounds.left + 1),
+                rightVisible: isPhoto(bounds.right - 1),
+            };
+        };
+        animations.forEach(animation => { animation.pause(); animation.currentTime = 0; });
+        const start = sample();
+        animations.forEach(animation => { animation.currentTime = 525; });
+        const halfway = sample();
+        animations.forEach(animation => animation.finish());
+        return {start, halfway, finished:sample()};
+    });
+    for (const {offset} of Object.values(geometry)) expect(Math.abs(offset)).toBeLessThan(.5);
+    expect(geometry.start.scale).toBeCloseTo(1.1, 3);
+    expect(geometry.halfway.scale).toBeGreaterThan(1);
+    expect(geometry.halfway.scale).toBeLessThan(geometry.start.scale);
+    expect(geometry.finished.scale).toBeCloseTo(1, 3);
+    expect(geometry.halfway.edge).toBeGreaterThan(0);
+    expect(geometry.halfway.edge).toBeLessThan(1);
+    expect(geometry.halfway.leftVisible).toBe(false);
+    expect(geometry.halfway.rightVisible).toBe(true);
+    expect(geometry.finished.leftVisible).toBe(true);
+    await expect(mask).toHaveCSS('transform','none');
+    await expect(portrait).toHaveCSS('transform','none');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.reload();
+    await expect(mask).toHaveCSS('transform','none');
+    await expect(portrait).toHaveCSS('transform','none');
+});
+
+test('Koch mobile menu fades in the action links and each back row', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'The mobile back rows are touch menu controls.');
+    await page.goto(new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href);
+    await page.locator('[data-takeover-toggle]').tap();
+    const menu = page.locator('[data-koch-menu]');
+    const delay = locator => locator.evaluate(element => element.getAnimations()
+        .find(animation => Number(animation.effect.getKeyframes()[0].opacity) === .28)?.effect.getTiming().delay);
+    const dossier = menu.locator('.koch-menu-dossier');
+    const quote = menu.locator('.koch-menu-actions .btn');
+    expect(await delay(dossier)).toBeLessThan(await delay(quote));
+    await menu.locator('[data-koch-menu-reset]').tap();
+    expect(await delay(menu.locator('[data-koch-menu-back]'))).toBeGreaterThan(0);
+    await menu.locator('[data-koch-area]').first().tap();
+    const subjectBack = menu.locator('[data-koch-panel]:not([hidden]) [data-koch-subject-back]');
+    expect(await delay(subjectBack)).toBeGreaterThan(0);
+    await subjectBack.tap();
+    await menu.locator('[data-koch-menu-back]').tap();
+    await menu.locator('[data-koch-menu-about]').tap();
+    expect(await delay(menu.locator('[data-koch-about-back]'))).toBeGreaterThan(0);
 });
 
 test('Koch office and history cards reveal as a single block',async({page})=>{
@@ -198,6 +456,27 @@ test('Koch About uses the hero fade and draws the Contactgegevens underline',asy
     await page.goto(new URL('/',JSON.parse(fs.readFileSync(statePath)).pages.long).href);
     await page.locator('[data-takeover-open="about"]').click();
     const menu=page.locator('[data-koch-menu]');
+    const active=menu.locator('[data-koch-about-panel] .is-preview-active');
+    const underline=await active.evaluate(row=>{
+        const animation=row.getAnimations().find(item=>'--koch-menu-row-rise' in item.effect.getKeyframes()[0]);
+        animation.pause();
+        animation.currentTime=0;
+        const line=getComputedStyle(row,'::before');
+        const state={
+            anchorBackground:getComputedStyle(row).backgroundImage,
+            lineBackground:line.backgroundImage,
+            size:line.backgroundSize,
+            offset:line.transform,
+            labelOffset:getComputedStyle(row.querySelector('.koch-link-label')).transform,
+        };
+        animation.finish();
+        return state;
+    });
+    expect(underline.anchorBackground).toBe('none');
+    expect(underline.lineBackground).toMatch(/^linear-gradient/);
+    expect(underline.size).toBe('100% 2px');
+    expect(underline.offset).toBe('matrix(1, 0, 0, 1, 0, 36)');
+    expect(underline.offset).toBe(underline.labelOffset);
     const current=menu.locator('[data-koch-preview-current] img');
     await expect(current).toBeVisible();
     const first=await current.getAttribute('src');

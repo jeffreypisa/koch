@@ -2,88 +2,321 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
-      "version": "1.24.23",
-      "date": "2026-11-25",
+      "version": "2.0.2",
+      "date": "2026-11-30",
+      "changes": [
+        "Laat het portret tijdens de onthulling vanuit een lichte zoom teruglopen naar de normale uitsnede."
+      ]
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-11-30",
+      "changes": [
+        "Herstel de portretonthulling van rechts naar links in Safari wanneer de luie afbeelding nog geen bron heeft."
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Verwijder de vijf ongebruikte strooktypen uit ACF, templates en styling. Behoud de 17 actieve stroken en gedeelde componenten."
+      ]
+    },
+    {
+      "changes": [
+        "Voeg horizontale trackpadgebaren toe aan de Koch-sliders, animeer het citaat met bronvermelding, versterk de foto-interactie en ruim vijf ongebruikte strooktypen op."
+      ],
+      "date": "2026-11-30",
+      "version": "1.26.0"
+    },
+    {
+      "changes": [
+        "Herstel de onthulling van het portret van rechts naar links na een tabbladwissel en houd de foto op haar plek."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.24"
+    },
+    {
+      "changes": [
+        "Houd FAQ-knoppen op hun plek en voorkom onnodig herladen bij het verlaten van het zoekveld"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.23"
+    },
+    {
+      "changes": [
+        "Gebruik bij het actieve label Alle categorieën hetzelfde groene icoon met wit kruisje als bij de andere kennisfilters."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.22"
+    },
+    {
+      "changes": [
+        "Toon een gevuld groen bolletje bij Alle categorieën in het ongefilterde kennisoverzicht."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.21"
+    },
+    {
+      "changes": [
+        "Gebruik dezelfde 404-tekst uit Figma in Website-inhoud en op de foutpagina"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.20"
+    },
+    {
+      "changes": [
+        "Start portretanimaties op zichtbare hoogte, synchroniseer FAQ-overgangen en toon zoekresultaten na invoer"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.19"
+    },
+    {
+      "changes": [
+        "Signaleer dubbele ACF-veldgroepen bij de basiscontrole"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.18"
+    },
+    {
+      "changes": [
+        "Onthul portretten van rechts naar links met een schuivend masker zonder verplaatsing van het beeld"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.17"
+    },
+    {
+      "changes": [
+        "Voorkom onnodige header- en knopupdates tijdens scrollen"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.16"
+    },
+    {
+      "changes": [
+        "Registreer Kennisartikelen, Teamleden en Rechtsgebieden rechtstreeks in het Koch-thema"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.15"
+    },
+    {
+      "changes": [
+        "Maak teamdetailpagina’s compacter met een portret naast de naam en contactgegevens"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.14"
+    },
+    {
+      "changes": [
+        "Herstel zoek- en rechtsgebiedfoto’s via Uitgelichte afbeelding en verfijn strokenbeheer, footer, reviews en tabkleuren"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.13"
+    },
+    {
+      "changes": [
+        "Gebruik uitgelichte afbeeldingen en hoofdafbeeldingen in de zoekresultaten en stem de zoekpagina af op Figma"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.12"
+    },
+    {
+      "changes": [
+        "Stabiliseer het takeover-menu op korte vensters en werk mobiele header, footer, tijdlijn en portretonthulling af"
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.11"
+    },
+    {
+      "changes": [
+        "Centreer de tabletfooter, lijn de onderste takeover-links uit en geef teaserlinks dezelfde hoverkleur als hun titel."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.10"
+    },
+    {
+      "changes": [
+        "Stem de tabletheader af op Figma en houd het takeover-menu bruikbaar zonder hover of overlappende terugknop."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.9"
+    },
+    {
+      "changes": [
+        "Laat de artikellijn na de introductie vallen en stem de detailpagina af op het Figma-artikelframe."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.8"
+    },
+    {
+      "changes": [
+        "Laat ‘Lees meer’ in gerelateerde kenniskaarten meekleuren met de kaarttitel bij hover en toetsenbordfocus."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.7"
+    },
+    {
+      "changes": [
+        "Lijn de kop en gerelateerde kaarten uit op het inhoudsraster van het kennisartikel."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.6"
+    },
+    {
+      "changes": [
+        "Gebruik bij gerelateerde kennisartikelen de randloze kenniskaart met de schaduw van de teamkaart en Figma-publicatielabels."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.5"
+    },
+    {
+      "changes": [
+        "Lijn de kop en kaarten van gerelateerde kennisartikelen uit op de gedeelde kantlijnen."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.4"
+    },
+    {
+      "changes": [
+        "Stem de witruimte van de filters af op Ons team, Veelgestelde vragen en Kennisoverzicht.",
+        "Volg het Figma-ontwerp voor de kennishero, categoriebediening en kaarten.",
+        "Onthul portretten van rechts naar links terwijl de foto op haar plek blijft."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.3"
+    },
+    {
+      "changes": [
+        "Laat FAQ-antwoorden rustig open- en dichtschuiven met behoud van de native accordion."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.2"
+    },
+    {
+      "changes": [
+        "Stem het teamkaartraster af op Figma met gemeten typografie, contactregels, rustschaduw en een eigen beeldverhouding."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.1"
+    },
+    {
+      "changes": [
+        "Toon specifieke functietitels op de teamkaarten en gebruik dezelfde ACF-keuzes voor het functiefilter."
+      ],
+      "date": "2026-11-29",
+      "version": "1.25.0"
+    },
+    {
+      "changes": [
+        "Verkort de hoververtraging op de rechtsgebiedtegels en laat de actieve submenu-onderstreping met de link inschuiven."
+      ],
+      "date": "2026-11-29",
+      "version": "1.24.27"
+    },
+    {
+      "changes": [
+        "Groepeer de Koch-FAQ als accordion met één open antwoord en houd alle footerlinkteksten wit bij hover en focus."
+      ],
+      "date": "2026-11-29",
+      "version": "1.24.26"
+    },
+    {
+      "changes": [
+        "Laat de eerste hero-foto uitzoomen en verfijn de takeover met aanwijstijd voor fotowissels, een dunner kruis, schuivende tegelkleuren, een zachte fade rechts en gefaseerd inschuivende submenu-links."
+      ],
+      "date": "2026-11-29",
+      "version": "1.24.25"
+    },
+    {
+      "changes": [
+        "Animeer de Koch-homepage met tekstregels op hun vaste positie, een zichtbare fotozoom en een schermbreed grijs actievlak achter de foto."
+      ],
+      "date": "2026-11-29",
+      "version": "1.24.24"
+    },
+    {
       "changes": [
         "Verklein de zoekhover in de topbar en borg de beeldverhouding van SVG-grafieken"
-      ]
+      ],
+      "date": "2026-11-25",
+      "version": "1.24.23"
     },
     {
-      "version": "1.24.22",
-      "date": "2026-11-24",
       "changes": [
         "Lijn de contacticonen in de mobiele footer uit met de linkkolommen erboven."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.22"
     },
     {
-      "version": "1.24.21",
-      "date": "2026-11-24",
       "changes": [
         "Gebruik de mobiele kantlijn ook in de navigatie en rechtsgebiedenweergave zonder JavaScript."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.21"
     },
     {
-      "version": "1.24.20",
-      "date": "2026-11-24",
       "changes": [
         "Houd cijfers, CTA-koppen, tijdlijn en overige mobiele inhoud binnen de gedeelde kantlijn."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.20"
     },
     {
-      "version": "1.24.19",
-      "date": "2026-11-24",
       "changes": [
         "Gebruik voor de mobiele rechtsgebiedenlijst op de homepage een grijze hoverachtergrond en behoud de icoonkleuren."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.19"
     },
     {
-      "version": "1.24.18",
-      "date": "2026-11-24",
       "changes": [
         "Lijn de mobiele header, menurijen en actiebalk op dezelfde kantlijn uit."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.18"
     },
     {
-      "version": "1.24.17",
-      "date": "2026-11-24",
       "changes": [
         "Animeer de scheidingslijn van mobiele rechtsgebiedrijen en houd de iconen stil."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.17"
     },
     {
-      "version": "1.24.16",
-      "date": "2026-11-24",
       "changes": [
         "Geef zoek- en menu-iconen één ronde hoverachtergrond in de header."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.16"
     },
     {
-      "version": "1.24.15",
-      "date": "2026-11-24",
       "changes": [
         "Maak alle mobiele menurijen gelijk in typografie, tekstkleur en scheidingslijn."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.15"
     },
     {
-      "version": "1.24.14",
-      "date": "2026-11-24",
       "changes": [
         "Herstel de mobiele menutypografie en verklein de rechtsgebiediconen en het sluitkruis."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.14"
     },
     {
-      "version": "1.24.13",
-      "date": "2026-11-24",
       "changes": [
         "Centreer beide tekstblokken in de ronde strook op desktop."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.13"
     },
     {
-      "version": "1.24.12",
-      "date": "2026-11-24",
       "changes": [
         "Trek de hover-easing gelijk, lijn de footer uit en herstel de lijnen rond de ronde strook."
-      ]
+      ],
+      "date": "2026-11-24",
+      "version": "1.24.12"
     },
     {
       "changes": [

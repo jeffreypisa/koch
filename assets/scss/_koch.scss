@@ -40,7 +40,6 @@
  .koch-hero-image img {height:auto;width:100%;display:block;}
  .koch-area-nav {padding-inline:0;}
  .koch-area-nav a {font-family:$headings-font-family;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.5rem;border-bottom:8px solid var(--koch-accent);text-decoration:none;font-size:1.25rem;}
- .koch-area-nav a:hover {background:#f3f3f3;}
  .koch-area-nav [aria-hidden='true'] {font-family:$font-family-sans-serif;}
  .koch-page-hero {padding-block:90px;background:#f3f3f3;position:relative;}
  .koch-page-hero .container {position:relative;z-index:1;}
@@ -50,11 +49,6 @@
  .koch-page-hero.has-image .koch-page-hero-copy {background:#fff;border-radius:0 100px 0 0;padding:2.5rem 3rem;max-width:650px;}
  .koch-page-hero-image {position:absolute;inset:0;overflow:hidden;}
  .koch-page-hero-image img {width:100%;height:100%;object-fit:cover;object-position:center;}
- .koch-area-card {background:color-mix(in srgb,var(--koch-accent),white 87%);border-top:5px solid var(--koch-accent);padding:2.5rem;height:100%;position:relative;}
- .koch-area-card h3 {margin:1rem 0;}
- .koch-area-card h3 a {text-decoration:none;}
- .koch-area-card li a {display:flex;justify-content:space-between;text-decoration:none;padding:.65rem 0;border-bottom:1px solid #50545633;}
- .koch-area-number {font-size:.8rem;letter-spacing:.12em;font-weight:600;}
  .section-koch_quote {
   position:relative;
   isolation:isolate;
@@ -230,7 +224,6 @@
  }
  @include media-breakpoint-down(md) {
   .koch-area-nav a {font-size:1rem;padding:.9rem;border-bottom-width:5px;gap:.5rem;}
-  .koch-area-card {padding:1.5rem;}
   .section {padding-block:48px;}
   .section>.container {padding-inline:1.5rem;}
   .section-koch_banner,.section-koch_formulier {padding:0;}

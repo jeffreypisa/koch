@@ -61,6 +61,8 @@ python3 scripts/verify-starter.py --wp-path /pad/naar/wordpress --php /pad/naar/
 
 Dit controleert alle eigen PHP-bronnen op syntax, alle Node-regressies, alle WordPress-integratiesuites en releasemetadata. Gebruik een lokale ontwikkel-/testsite met ACF Pro en Websitebeheer actief. De suites maken tijdelijke inhoud, gebruikers en media aan en ruimen die op; voer ze sequentieel uit. De startertests toetsen de meegeleverde veldstructuur. Pas gerichte verwachtingen aan wanneer een project het schema bewust wijzigt; behoud de beveiligings- en gedragscontroles.
 
+De smoke-test meldt dubbele ACF-veldgroepen op groepssleutel, ook als een kopie gedeactiveerd is. Werk bij een schemawijziging het bestaande record bij via ACF-synchronisatie. Vergelijk bij duplicaten de databasekopieën met `acf-json/` en behoud de actuele definitie en alle benodigde veldsleutels. Let erop dat ACF bij het verwijderen van een groep met dezelfde sleutel ook het bijbehorende JSON-bestand kan verwijderen. Controleer na synchronisatie de veldgroepenlijst, de JSON-bestanden en de bewerkschermen.
+
 Het script bouwt geen assets, onderzoekt geen browser en bewijst geen Figma-compositie of werkelijke formulierverzending. Die controles volgen afzonderlijk. De actuele audit staat in AUDIT-2026-10-31.md; oudere QA-resultaten beschrijven uitsluitend hun eigen releasemoment.
 
 

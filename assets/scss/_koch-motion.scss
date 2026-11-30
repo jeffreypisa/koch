@@ -1,21 +1,36 @@
 .koch {
- .card,.koch-location,.koch-area-card {position:relative;}
+ .card,.koch-location {position:relative;}
  .card>.overflow-hidden,.koch-location>.overflow-hidden {border-top-left-radius:inherit;border-top-right-radius:inherit;}
  .card>.overflow-hidden img,.koch-location>.overflow-hidden img {display:block;width:100%;height:auto;}
- .card:focus-within,.koch-location:focus-within,.koch-area-card:focus-within {box-shadow:0 16px 36px #3b3f401f,0 3px 8px #3b3f400f;}
+ .card:focus-within,.koch-location:focus-within {box-shadow:0 16px 36px #3b3f401f,0 3px 8px #3b3f400f;}
 }
 @media (hover:hover) and (pointer:fine) {
- .koch .card:hover,.koch .koch-location:hover,.koch .koch-area-card:hover {z-index:1;box-shadow:0 16px 36px #3b3f401f,0 3px 8px #3b3f400f;}
+ .koch .card:hover,.koch .koch-location:hover {z-index:1;box-shadow:0 16px 36px #3b3f401f,0 3px 8px #3b3f400f;}
 }
 @media (prefers-reduced-motion:no-preference) {
  .koch-takeover {transition:opacity .32s ease,visibility .32s ease;}
  .koch-takeover:before,.koch-takeover .koch-menu-details {transition:background-color .46s ease;}
- .koch-takeover .koch-menu-area {@include koch-hover-transition(background-color,color);}
- .koch .koch-area-nav a {@include koch-hover-transition(background-color,color);}
- .koch .koch-location,.koch .card,.koch .koch-area-card {@include koch-hover-transition(transform,box-shadow);}
+ .koch .koch-area-nav a {@include koch-hover-transition(background-size,color);}
+ .koch .koch-location,.koch .card {@include koch-hover-transition(transform,box-shadow);}
  .koch .card>.overflow-hidden img,.koch .koch-location>.overflow-hidden img {transition:transform .6s $koch-hover-easing;}
  @media (hover:hover) and (pointer:fine) {
-  .koch .koch-location:hover,.koch .card:hover,.koch .koch-area-card:hover {transform:translateY(-6px);}
+  .koch .koch-location:hover,.koch .card:hover {transform:translateY(-6px);}
   .koch .card:hover>.overflow-hidden img,.koch .koch-location:hover>.overflow-hidden img {transform:scale(1.035);}
  }
 }
+.koch-hero-image-reveal {height:100%;overflow:hidden;}
+.koch-portrait-frame,.koch-portrait-mask {overflow:hidden;}
+
+[data-hero-reveal-text],[data-review-reveal-text] {position:relative;}
+.koch-hero-text.is-revealing,[data-review-reveal-text] > .is-revealing {opacity:0;}
+.koch-hero-reveal-line {
+ position:absolute;
+ inset-inline:0;
+ overflow:hidden;
+ pointer-events:none;
+
+ > span {position:absolute;inset:0;overflow:hidden;}
+ > span > span {position:absolute;inset-inline:0;}
+}
+
+.koch-faq-answer[data-faq-transition] {overflow:clip;}

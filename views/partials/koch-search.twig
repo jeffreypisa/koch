@@ -1,2 +1,23 @@
-<section class="koch-search-hero"><div class="container"><h1>Zoeken</h1><form method="get" action="{{ archive_base }}"{% if ajax_enabled %} data-filter-form{% endif %} data-post-type="site" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="more"><input type="hidden" name="archive_key" value="site"><label for="koch-search" class="visually-hidden">Zoek op een trefwoord</label><div class="position-relative"><input id="koch-search" class="form-control" type="search" name="s" value="{{ search_term }}" placeholder="Zoek op een trefwoord" data-filter-name="s" data-filter-url-sync-input="true" data-filter-url-sync-enabled="true" data-filter-url-sync-mode="query" data-filter-url-base="{{ archive_base }}"><button type="submit" aria-label="Zoeken"><img src="{{ theme.link }}/images/menu/search.svg" width="24" height="24" alt=""></button></div></form></div></section>
-<section class="section koch-search-results"><div class="container"><p class="visually-hidden" data-result-count role="status" aria-live="polite">{{ total }} resultaten gevonden</p><div data-filter-loader class="d-none" aria-hidden="true"></div><div id="filter-results">{% include 'partials/archive-results.twig' %}</div><button type="button" class="btn btn-primary{{ next_link ? '' : ' d-none' }}" data-load-more>Laad meer</button><noscript>{% if next_link %}<a href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</noscript></div></section>
+<section class="koch-search-hero">
+    <div class="container">
+        <h1>Zoeken</h1>
+        <form role="search" method="get" action="{{ archive_base|wp_url }}"{% if ajax_enabled %} data-filter-form{% endif %} data-post-type="site" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="more">
+            <input type="hidden" name="archive_key" value="site">
+            <input type="hidden" name="configured_archive" value="1">
+            <label for="koch-search" class="visually-hidden">Zoek op een trefwoord</label>
+            <div class="position-relative">
+                <input id="koch-search" class="form-control" type="search" name="s" value="{{ search_term|e('html_attr') }}" placeholder="Zoek op een trefwoord" data-filter-search data-filter-name="s" data-filter-url-sync-input="true" data-filter-url-sync-enabled="true" data-filter-url-sync-mode="query" data-filter-url-keep-empty data-filter-url-base="{{ archive_base }}">
+                <button type="submit" aria-label="Zoeken"><img src="{{ theme.link }}/images/figma/koch-search.svg" width="24" height="24" alt=""></button>
+            </div>
+        </form>
+    </div>
+</section>
+<section class="section koch-search-results">
+    <div class="container">
+        <p class="visually-hidden" data-result-count role="status" aria-live="polite">{% if not search_pending %}{{ total }} {{ total == 1 ? 'resultaat gevonden' : 'resultaten gevonden' }}{% endif %}</p>
+        <div data-filter-loader class="d-none" aria-hidden="true"></div>
+        <div id="filter-results">{% include 'partials/archive-results.twig' %}</div>
+        <button type="button" class="btn btn-primary mt-4{{ next_link ? '' : ' d-none' }}" data-load-more>Laad meer</button>
+        <noscript>{% if next_link %}<a href="{{ next_link|wp_url }}">Volgende pagina</a>{% endif %}</noscript>
+    </div>
+</section>

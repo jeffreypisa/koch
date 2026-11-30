@@ -8,7 +8,7 @@ $_SERVER['SERVER_NAME']=wp_parse_url(home_url(),PHP_URL_HOST);
 register_post_type('blanco_present_test',['public'=>true,'has_archive'=>true]);
 $archive_config=static function($config,$key){return $key==='blanco_present_test'?['post_type'=>'blanco_present_test','title'=>'Fixture','per_page'=>12,'load'=>'more','search'=>true,'sort'=>true,'filters'=>[]]:$config;};
 add_filter('blanco_archive_config',$archive_config,10,2);
-$checks=0;$id=0;$website=0;$old=(int)get_option('blanco_content_id');
+$checks=0;$id=0;$website=0;$cards=[];$old=(int)get_option('blanco_content_id');
 $check=static function($value,$label)use(&$checks){if(!$value)throw new RuntimeException($label);$checks++;};
 $document=static function($html){$dom=new DOMDocument();@$dom->loadHTML('<?xml encoding="UTF-8">'.$html);return new DOMXPath($dom);};
 try{
@@ -22,23 +22,23 @@ try{
  $check(Sections::design('tekst',['background'=>'javascript:bad'])['background']==='transparent','Invalid background cannot become an attribute');
  $check(Sections::columns([1,2])===2&&Sections::columns([1,2,3,4])===3,'Deliberate pair fills its row; larger collection retains columns');
  $check(Sections::prepare([['acf_fc_layout'=>'tekst','tekst'=>'<p><br></p>']])===[],'Empty rich-text strip removed');
- $check(Sections::prepare([['acf_fc_layout'=>'kaarten','titel'=>'Empty','items'=>[]]])===[],'Empty cards removed including heading');
+ $check(Sections::prepare([['acf_fc_layout'=>'collectie','titel'=>'Empty','berichttype'=>'blanco_present_test','selectie'=>'manual','geselecteerd'=>[]]])===[],'Empty collection removed including heading');
  $check(Sections::prepare([['acf_fc_layout'=>'accordion','titel'=>'Empty','items'=>[]]])===[],'Empty accordion removed');
- $check(Sections::prepare([['acf_fc_layout'=>'galerij','titel'=>'Empty','afbeeldingen'=>[99999999]]])===[],'Missing gallery images do not leave an empty strip');
  $check(Sections::prepare([['acf_fc_layout'=>'../../base']])===[],'Unknown/path-traversal layout rejected');
  $rows=Sections::prepare([['acf_fc_layout'=>'tekst_beeld','titel'=>'Text without image','tekst'=>'<p>Body</p>']]);
  $check(!str_contains($rows[0]['html'],'col-lg-6')&&str_contains($rows[0]['html'],'col-lg-8'),'Missing image leaves a text layout without empty half-column');
  $html=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'tekst','titel'=>'First'],['acf_fc_layout'=>'tekst','tekst'=>'<p><br></p>'],['acf_fc_layout'=>'tekst','titel'=>'Second']]]);
  $check(substr_count($html,'<section ')===2,'Empty strip does not interrupt real adjacency');
  $check(substr_count($html,'data-section-surface="body"')===2,'Both transparent strips expose same effective page surface');
- $html=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'tekst','titel'=>'Media','_design'=>['overlay'=>true]],['acf_fc_layout'=>'cta','titel'=>'Different']]]);
+ $html=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'tekst','titel'=>'Media','_design'=>['overlay'=>true]],['acf_fc_layout'=>'tekst','titel'=>'Different','_design'=>['background'=>'primary']]]]);
  $check(str_contains($html,'data-section-background-media')&&str_contains($html,'data-section-surface="primary"'),'Interrupted and different surfaces reach markup');
  $item=['titel'=>'Card','tekst'=>'Body','link'=>['url'=>home_url('/'),'title'=>'Home']];
- $html=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'kaarten','titel'=>'Pair','items'=>[$item,$item]]]]);
+ for($i=1;$i<=2;$i++)$cards[]=wp_insert_post(['post_type'=>'blanco_present_test','post_title'=>"Fixture card $i",'post_status'=>'publish']);
+ $html=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'collectie','titel'=>'Pair','berichttype'=>'blanco_present_test','selectie'=>'manual','geselecteerd'=>$cards]]]);
  $check(str_contains($html,'row-cols-xl-2'),'Pair renders two columns');
  $check(str_contains($html,'data-card-surface="auto"'),'Cards receive surrounding-surface contract');
- $onlyAction=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'cta','link'=>$item['link']]]]);
- $check(str_contains($onlyAction,'btn-light')&&!str_contains($onlyAction,'section-intro'),'Action-only CTA has a light button and no empty text column');
+ $onlyAction=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'koch_cta','link'=>$item['link']]]]);
+ $check(str_contains($onlyAction,'koch-text-link')&&!str_contains($onlyAction,'koch-cta-image')&&!str_contains($onlyAction,'<h2'),'Action-only CTA renders a link without an empty heading or image column');
  $html=Components::swiper([$item,$item],['arrows'=>false,'dots'=>false]);
  $check(!str_contains($html,'slider-controls')&&!str_contains($html,'swiper-pagination'),'All controls off renders no empty controls or pagination');
  $html=Components::swiper([$item,$item],['arrows'=>'desktop','dots'=>'mobile']);
@@ -65,5 +65,6 @@ try{
  echo "Blanco presentation: $checks independent checks passed.\n";
 }finally{
  remove_filter('blanco_archive_config',$archive_config,10);
+ foreach($cards as $card)if($card)wp_delete_post($card,true);
  if($id)wp_delete_post($id,true);if($website)wp_delete_post($website,true);if($old)update_option('blanco_content_id',$old,false);else delete_option('blanco_content_id');
 }

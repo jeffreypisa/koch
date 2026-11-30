@@ -57,6 +57,9 @@ final class Archive {
             if (($definition['source']??'')==='taxonomy') {
                 if (!taxonomy_exists($name)) continue;
                 $definition['options']=Components_Filter::get_options_from_taxonomy($name);
+            } elseif (isset($definition['acf_choices']) && function_exists('acf_get_field')) {
+                $choices=acf_get_field($definition['acf_choices'])['choices']??[];
+                $definition['options']=array_flip($choices);
             }
             $type=$definition['type']??'select';
             $raw=$input[$name]??'';
@@ -83,7 +86,9 @@ final class Archive {
         ]);
         // Full-text search still searches ACF, while explicit title/date sorting remains available.
         if ($s!=='' && $sort!=='relevance') $args['blanco_search_explicit_order']=true;
-        $query=new \WP_Query($args);$counts=[];
+        $searchPending = $key==='site' && $s==='';
+        $query = $searchPending ? new \WP_Query() : new \WP_Query($args);
+        $counts=[];
         foreach ($filters as $field=>$definition) $counts[$field]=Components_Filter::get_option_counts($filters,$field,array_diff_key($args,array_flip(['tax_query','meta_query','date_query','paged','posts_per_page'])));
         $params=['archive_key'=>$key,'s'=>$s,'sort'=>$sort];
         foreach ($filters as $field=>$definition) {
@@ -101,9 +106,9 @@ final class Archive {
             'website_content'=>$website,
             'archive_key'=>$key,'archive_config'=>$config,'archive_base'=>self::base($key),'ajax_enabled'=>Theme::config()['modules']['archive_filters'],
             'archive_title'=>$title,
-            'filters'=>$filters,'filter_values'=>$input,'search_term'=>$s,'sort_value'=>$sort,
-            'posts'=>Timber::get_posts($query),'total'=>$query->found_posts,'max_num_pages'=>$query->max_num_pages,
-            'current_page'=>$page,'option_counts'=>$counts,'next_link'=>$next,'previous_link'=>$previous,
+            'filters'=>$filters,'filter_values'=>$input,'search_term'=>$s,'search_pending'=>$searchPending,'sort_value'=>$sort,
+            'posts'=>$searchPending ? [] : Timber::get_posts($query),'total'=>$query->found_posts,'max_num_pages'=>$query->max_num_pages,
+            'current_page'=>$page,'option_counts'=>$counts,'next_link'=>$next,'previous_link'=>$searchPending ? '' : $previous,
             'load_mode'=>$config['load'],
         ];
     }

@@ -1,0 +1,15 @@
+{% set portrait = image(post.thumbnail, {
+  size:'koch-portret',
+  eager:true,
+  sizes:'(min-width: 992px) 336px, (min-width: 768px) 42vw, (min-width: 360px) 288px, calc(100vw - 72px)'
+}) %}
+<header class="section koch-team-profile" {{ section_attributes(hero_design)|raw }}>
+  <div class="container">
+    <div>
+      <h1 class="mb-0">{{ post.title }}</h1>
+      {% if single_meta %}{% include 'partials/article-meta.twig' %}{% endif %}
+      {% include 'partials/koch-team-details.twig' with {member:post} only %}
+    </div>
+    {% if portrait %}<div class="koch-team-profile-portrait">{{ portrait|raw }}</div>{% endif %}
+  </div>
+</header>

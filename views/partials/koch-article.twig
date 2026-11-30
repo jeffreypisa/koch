@@ -1,15 +1,49 @@
 <article class="koch-article">
 {% if post.thumbnail %}<div class="koch-article-hero">{{ image(post.thumbnail,{size:'koch-page-banner',eager:true,sizes:'100vw'})|raw }}</div>{% endif %}
 {% set intro = post.post_excerpt|striptags|trim %}
-<section class="section"><div class="container"><div class="koch-article-body">
+{% set content = post.content|trim %}
+{% set first_section = sections|first %}
+{% if not content and first_section.acf_fc_layout == 'tekst' and not first_section.titel and not first_section.anker and not first_section.link.url %}
+    {% set content = first_section.tekst|trim %}
+    {% set sections = sections|slice(1) %}
+{% endif %}
+{% set intro_paragraph = '' %}
+{% if not intro and (content starts with '<p>' or content starts with '<p ') %}
+    {% set paragraphs = content|split('</p>', 2) %}
+    {% if paragraphs|length == 2 and paragraphs[0]|striptags|trim is not empty %}
+        {% set intro_paragraph = paragraphs[0] ~ '</p>' %}
+        {% set content = paragraphs[1]|trim %}
+    {% endif %}
+{% endif %}
+{% set download = function('get_field','download',post.id) %}
+<section class="section koch-article-content"><div class="container"><div class="koch-article-body">
     <header>
         <p class="koch-article-meta"><span>{{ post.meta('publicatiesoort')|default(post.type.labels.singular_name) }}</span> | <time datetime="{{ post.date('c')|e('html_attr') }}">{{ post.date('j F Y') }}</time></p>
         <h1>{{ post.title }}</h1>
-        {% if intro %}<p class="lead">{{ intro }}</p>{% endif %}
+        {% if intro or intro_paragraph %}
+            <div class="lead koch-article-intro">
+                {% if intro %}<p>{{ intro }}</p>{% else %}{{ intro_paragraph|raw }}{% endif %}
+            </div>
+        {% endif %}
     </header>
-    <div class="rich-text{{ intro ? '' : ' koch-article-body-intro' }}">{{ post.content|raw }}</div>
+    {% if content %}<div class="rich-text">{{ content|raw }}</div>{% endif %}
+    {% if download.url %}<div class="mt-4">{{ button({url:download.url,title:'Download de whitepaper'})|raw }}</div>{% endif %}
 </div></div></section>
-{% set download=function('get_field','download',post.id) %}{% if download.url %}<div class="koch-article-download"><div class="container"><div class="koch-article-body pb-5">{{ button({url:download.url,title:'Download de whitepaper'})|raw }}</div></div></div>{% endif %}
 {% include 'sections.twig' %}
-{% if related_items %}<section class="section koch-related"><div class="container"><div class="koch-archive-inner"><p class="koch-label">Meer informatie</p><h2 class="mb-4">Lees meer</h2><div class="row g-4">{% for item in related_items %}<div class="col-md-4">{% include 'card.twig' with {koch_card_text:true} %}</div>{% endfor %}</div></div></div></section>{% endif %}
+{% if related_items %}
+<section class="section koch-related">
+    <div class="container">
+        <p class="koch-label">Meer informatie</p>
+        <h2 class="mb-4">Lees meer</h2>
+        <div class="d-grid gap-4">
+            {% for item in related_items %}
+                {% set related_post = get_post(item.ID) %}
+                {% if related_post %}
+                    {% include 'partials/koch-archive-card.twig' with {item:related_post, archive_key:'koch_kennis', related_card:true} only %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
 </article>

@@ -80,7 +80,12 @@
 						</nav>
 
 						{% if koch_takeover %}{% for item in header_items %}{% if item.link_stijl|default(item.meta('link_stijl')|default('link')) == 'btn-primary' %}<a class="btn btn-primary btn-sm d-none d-md-inline-flex d-lg-none" href="{{ item.link|wp_url }}"{% if item.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>{% endif %}{% endfor %}{% endif %}
-						<a class="koch-header-search d-lg-none" href="{{ site.url }}/?s=" aria-label="Zoeken op de website"><img src="{{ function('get_template_directory_uri') }}/images/menu/search.svg" width="15" height="15" alt=""></a>
+						<a class="koch-header-search d-lg-none" href="{{ site.url }}/?s=" aria-label="Zoeken op de website">
+							<picture class="d-block">
+								{% if koch_takeover %}<source media="(min-width: 768px) and (max-width: 991.98px)" srcset="{{ function('get_template_directory_uri') }}/images/menu/tablet-search.svg" width="18" height="19">{% endif %}
+								<img class="d-block" src="{{ function('get_template_directory_uri') }}/images/menu/search.svg" width="15" height="15" alt="">
+							</picture>
+						</a>
 						<button class="btn btn-sm {{ takeover_button_class }} header-takeover-toggle{{ koch_takeover ? ' koch-menu-toggle' : '' }}" type="button" data-takeover-toggle data-takeover-button-variant="{{ takeover_button_variant }}" data-takeover-button-class-light="{{ takeover_button_class_on_light_header }}" data-takeover-button-class-dark="{{ takeover_button_class_on_dark_header }}" data-takeover-button-active-class-light="{{ takeover_button_active_class_on_light_header }}" data-takeover-button-active-class-dark="{{ takeover_button_active_class_on_dark_header }}" data-label-open="{{ 'Menu'|pll|e('html_attr') }}" data-label-close="{{ 'Sluiten'|pll|e('html_attr') }}" aria-expanded="false" aria-controls="header-takeover-menu">
 							{{ 'Menu'|pll }}
 						</button>

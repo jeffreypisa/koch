@@ -367,11 +367,97 @@ Gelezen op 31 oktober 2026. Homepage 1:2856; rechtsgebied 1:3498; kleuren 29:226
 
 <p>In het mobiele uitklapmenu blijven de rechtsgebiediconen op hun plek. Aanwijzen en toetsenbordfocus laten de scheidingslijn van de hele rij vollopen.</p>
 
-<p>De mobiele cijfers en bijbehorende scheidingslijnen delen de kantlijn van de hero en de lopende tekst. De tijdlijnjaren schuiven binnen diezelfde marge onder het schermbrede kleurvlak. Lange CTA-koppen kunnen afbreken op smalle schermen. Ook de navigatie en de rechtsgebiedenweergave zonder JavaScript volgen de mobiele kantlijn.</p>
+<p>De mobiele cijfers en bijbehorende scheidingslijnen delen de kantlijn van de hero en de lopende tekst. De tijdlijnjaren schuiven over een schermbrede horizontale lijn door het midden van de markeringen. Lange CTA-koppen kunnen afbreken op smalle schermen. Ook de navigatie en de rechtsgebiedenweergave zonder JavaScript volgen de mobiele kantlijn.</p>
 
 <p>De overzichtspagina Rechtsgebieden gebruikt in WordPress dezelfde strook ‘Uitgelicht rechtsgebied’ als de homepage, met Onroerend goed als eerste actieve tab op desktop. Op mobiel gebruikt de strook de bestaande uitklapbare lijst.</p>
 
 <p>De hover- en focuscirkel rond Zoeken in de desktop-topbar is 28 px. Het vergrootglas behoudt zijn positie en de link behoudt zijn klikvlak. Diagrammen op verdiepingspagina’s krijgen hun eigen SVG-verhouding mee vanuit de beeldhelper.</p>
+
+<h2 id="openingsanimatiehomepage—29november2026">Openingsanimatie homepage — 29 november 2026</h2>
+
+<p>Op gebruikersverzoek schuiven het label, de titel en de introductie van onderaf binnen, per zichtbare tekstregel. De tekst houdt tijdens de animatie dezelfde regelafbreking en positie. De foto wordt van rechts naar links onthuld, zoomt tijdens de opening licht in en keert geleidelijk terug naar de oorspronkelijke uitsnede. Vanaf tablet verschijnt het schermbrede grijze actievlak van onderaf, ook achter de foto. De links faden in op hun vaste plek. Zonder JavaScript of met verminderde beweging verschijnt de hero direct.</p>
+
+<h2 id="heroentakeovermenu—29november2026">Hero en takeovermenu — 29 november 2026</h2>
+
+<p>De eerste homefoto begint 9% ingezoomd en zoomt tijdens de onthulling rustig uit tot de normale uitsnede. De takeover gebruikt bij ‘Over ons’ 160 ms aanwijstijd voor ‘Onze rechtsgebieden’. De fotovoorvertoning wisselt zodra de muis 220 ms stilstaat op een link onder ‘Over ons’. Toetsenbordfocus kiest de foto direct. De sluitknop gebruikt dezelfde dunne lijn als de hamburger en de rechtsgebiediconen blijven op hun plek.</p>
+
+<p>Vanaf tablet wordt de geselecteerde tegel van links naar rechts gevuld. Achtergrond, tekst en tegelicoon wisselen op dezelfde rand van kleur. De grote rechterkolom verloopt in 460 ms naar de nieuwe kleur. Bij verminderde beweging verschijnt de gekozen kleur direct.</p>
+
+<p>De linkrijen in de takeover komen op dezelfde manier binnen als in de rechtsgebiedtabs. Tekst, scheidingslijn en eventuele pijl schuiven per rij vanaf 36 px omhoog terwijl het klikvlak blijft staan. Toetsenbordfocus maakt de link direct volledig zichtbaar.</p>
+
+<p>Veelgestelde vragen gebruiken per FAQ-strook één open antwoord tegelijk. In de footer blijft de linktekst wit bij aanwijzen en toetsenbordfocus.</p>
+
+<p>Een andere rechtsgebiedtegel reageert na 100 ms stilstand van de muis. Bij het openen van een submenu schuift ook de dikke markering van de actieve link mee met de tekst en de scheidingslijn.</p>
+
+<p>De teamkaarten tonen de opgeslagen functietitel. Kaarten en het functiefilter gebruiken dezelfde ACF-keuzes, inclusief de specifiekere titels van de bestaande teamkaarten.</p>
+
+<p>De teamkaart volgt Figma-component <code>27:20429</code> met Scope One 22/33 px, Source Sans Pro 16 px en een schaduw van 0/3,3/3,3 px op 10% zwart. De body gebruikt 19 px binnenruimte boven en aan de zijkanten en 25 px onder. <code>koch-team-card</code> koppelt het fotovlak van 315:207 aan de maat 945 × 621 en de gedeelde image-helper. Per lokaal Figma-portret is de eigen kaartuitsnede uit het Figma-masker afgeleid. Tablet en mobiel gebruiken hetzelfde kaartontwerp in het bestaande Bootstrap-raster.</p>
+
+<p>Op de teamdetailpagina staan de naam en beschikbare contactgegevens in één strook met de uitgelichte afbeelding. Vanaf het tabletbreakpoint staat het portret rechts, met een maximale breedte van 336 px. Op mobiel staat het onder de gegevens en is het maximaal 288 px breed. De bestaande beeldrol <code>koch-portret</code> (3:4, 900 × 1200) gebruikt dezelfde cropketen als de rest van de site. Deze detailindeling volgt de feedback op de bestaande profielpagina.</p>
+
+<p>Bij het wisselen tussen FAQ-antwoorden bewegen de hoogte en de dekking van beide antwoorden tegelijk, met dezelfde overgang van 300 ms. De native accordion werkt ook zonder JavaScript en bij verminderde beweging.</p>
+
+<h2 id="overzichtenenportretstrook—1.25.3">Overzichten en portretstrook — 1.25.3</h2>
+
+<p>Ons team en Veelgestelde vragen gebruiken op desktop 76 px van de hero tot de filters en 48 px van de filters tot de resultaten, afgeleid uit de aangeleverde teamuitsnede. Kennisoverzicht volgt Figma 1:4004 met 45 px tot het filterlabel, een lijn onder het label, compacte categorieknoppen met de originele statusiconen en 54 px onder de knoppen. Het actieve label ‘Alle categorieën’ toont hetzelfde groene icoon met wit kruisje als de andere actieve categorieën. Op mobiel hebben de drie filtergroepen 32 px onderruimte.</p>
+
+<p>De kennishero gebruikt op tablet en desktop de bestaande WordPress-foto met de ruimere, links gespiegelde compositie uit Figma. Op mobiel volgt de foto de bestaande pagina-introductiecrop. De kenniskaarten delen de randloze afwerking en de schaduw van de teamkaarten. De gepubliceerde artikelen, beeldkeuzes, publicatielabels en beschikbare categorieën komen uit WordPress. De vier ingestelde rechtsgebieden hebben ‘Alle categorieën’ als terugzetoptie. ‘Algemeen’ verschijnt zodra die term beschikbaar is.</p>
+
+<p>De foto in de portretstrook verschijnt van rechts naar links zodra 30% van het fotovlak zichtbaar is en de browser de foto heeft geladen. Een schuivend kader en een gelijke beweging in tegengestelde richting houden de foto op haar plek. De lijnen en het achterliggende kleurvlak staan direct in beeld. Bij verminderde beweging en zonder JavaScript is de foto volledig zichtbaar.</p>
+
+<p>Sinds 1.25.24 wacht de portretonthulling ook zolang het tabblad op de achtergrond staat.</p>
+
+<p>Vanaf 2.0.1 wacht de animatie in Safari ook op een gekozen afbeeldingsbron. WebKit kan de luie afbeelding al als compleet melden vóór de browser een bron heeft gekozen.</p>
+
+<p>Vanaf 2.0.2 begint het portret op 110% rond het midden van het beeld. Het zoomt terug naar de normale uitsnede terwijl het masker naar links opent. Bij verminderde beweging staat het portret meteen op de normale grootte.</p>
+
+<h2 id="gerelateerdeartikelen">Gerelateerde artikelen</h2>
+
+<p>De kop en de kaarten van ‘Lees meer’ delen vanaf 1.25.6 het inhoudsraster van het artikel. De eerste kaart lijnt links uit met de tekst en foto erboven. De kaartgroep gebruikt dezelfde buitenmaat van maximaal 996 px als de artikelinhoud. Op mobiel stapelen de kaarten binnen dezelfde contentmarge. De kaarten staan 24 px uit elkaar.</p>
+
+<p>Vanaf 1.25.5 hergebruikt ‘Lees meer’ de kenniskaart. Het artikelframe 1:1357 toont het witte vlak, de publicatielabels op de foto en de titeltypografie van de kenniskaart. De subtiele schaduw komt uit de teamkaart 27:20429.</p>
+
+<p>Bij hover en toetsenbordfocus krijgt ‘Lees meer’ in de gerelateerde kaarten dezelfde rechtsgebiedkleur als de kaarttitel. De pijl en onderstreping volgen de tekstkleur.</p>
+
+<h2 id="kennisartikelen—1.25.8">Kennisartikelen — 1.25.8</h2>
+
+<p>In artikelframe 1:1357 omvatten de twee scheidingslijnen de titel én introductie. De WordPress-samenvatting krijgt voorrang. Als die leeg is, verhuist een bestaande eerste tekstalinea met opmaak naar de introductie. De onderste lijn verschijnt tussen de introductie en de lopende tekst. Op desktop begint de artikelinhoud 75 px onder de hero. De lopende tekst en het onderschrift volgen 16/28 px. De tussentitel heeft diezelfde maat in Source Sans Pro Semibold. Een ingevulde whitepaper-download staat direct na de artikelinhoud in hetzelfde raster.</p>
+
+<h2 id="headerentakeoveroptablet">Header en takeover op tablet</h2>
+
+<p>De staande tabletframes 205:7225, 205:7614 en 205:7520 tonen een witte header van 116 px, het logo op 64 px van links en de compacte offerteknop, zoekknop en sluitknop rechts. Die volgorde, maten en tableticonen gelden bij 768–991 px. De twee iconen hebben afzonderlijke klikvlakken van 28 × 44 px.</p>
+
+<p>Op tablet openen de hoofdmenulinks hun paneel bij klik, tik of toetsenbordactivatie. Pijltjestoetsen blijven beschikbaar op de tegels. ‘Hoofdmenu’ staat in een eigen rasterrij boven de tegels en zet de focus terug op ‘Onze rechtsgebieden’. De desktopweergave behoudt de bestaande hoverinteractie.</p>
+
+<h2 id="footertakeoverenteasers—1.25.10">Footer, takeover en teasers — 1.25.10</h2>
+
+<p>Op tablet staan het footerlogo en de ondertekst gecentreerd boven drie gelijke menukolommen, met 40 px tussen de twee rijen. In het takeover-menu delen de onderste linkrij en de hoofdmenu-items hun linkerrand. Als een teasertitel van kleur verandert bij hover of focus, volgt de tekstlink diezelfde kleur, inclusief pijl en onderstreping.</p>
+
+<p>Het headerlogo lijnt vanaf tablet uit op of binnen de verticale ontwerplijn. De minimale afstand op desktop is 36 px. Op mobiel eindigen het hamburgericoon en het sluitkruis beide op de rechter contentmarge van 36 px. De Terug-rijen en de links in de mobiele actiebalk doen mee in de gespreide entree. Op desktop gebruiken Hoofdmenu, Over ons en de rechtsgebieden dezelfde rijhoogte, afgestemd op de beschikbare vensterhoogte. Lange submenus blijven bereikbaar via scrollen.</p>
+
+<p>Voor de mobiele footer volgt de actiestrook Figma 213:6053 met logo en knop naast elkaar en circa 31 px van de actiestrook tot de linkkolommen. De actuele contact- en juridische links komen uit WordPress. Op het mobiele Kennisoverzicht volgt de titel na het fotovlak met 32 px bovenruimte. De cijferstrook volgt de rijhoogte van circa 85 px uit Figma 228:6034.</p>
+
+<h2 id="zoeken">Zoeken</h2>
+
+<p>Figma 1:1129 gebruikt een zoekveld van 996 × 52 px, een resultatenlijst op dezelfde inhoudskantlijn en beeldvakken van 94 × 103 px met 31 px tussen de rijen op desktop. De resultaten behouden de twee tekstniveaus en het originele zoekicoon. De miniaturen gebruiken de uitgelichte afbeelding, dezelfde bron als de hero en de rechtsgebiedtabs. De gedeelde beeldhelper levert het WordPress-beeld met zijn afmetingen en bronformaten. De vorm snijdt het beeld centraal uit. Zonder afbeelding blijft het grijze beeldvak uit Figma staan. Deze opbouw geldt ook voor AJAX-resultaten.</p>
+
+<h2 id="strokennamentabkleurenenbeheer">Strokennamen, tabkleuren en beheer</h2>
+
+<p>De actieve tint van elke rechtsgebiedtab schuift bij hover omhoog vanaf de onderrand. De geselecteerde tab behoudt de tint. Op mobiel gebruikt het geopende rechtsgebied wit op beide groentinten en grijs op koraal en geel. De bijbehorende kleur loopt door in het label bij gerelateerde artikelen. Reviewregels verschijnen na elkaar met een masker, met de oorspronkelijke tekst in de documentstroom.</p>
+
+<h2 id="strokeneninteractie—2.0.0">Stroken en interactie — 2.0.0</h2>
+
+<p>Het citaat naast ‘Alles begint met uw verhaal’ gebruikt dezelfde regelanimatie als Klantervaring. Na de laatste regel verschijnen achtereenvolgens de naam en de reviewbron. De fotostrook start op 106% en volgt de muis binnen 24 px horizontaal en 2,2% van de strookhoogte verticaal. Bij aanwijzen van de link zoomt de foto tot 114,5%. Tekst, link en kader houden hun positie. Aanraakschermen en verminderde beweging tonen een statische foto.</p>
+
+<p>De 17 gebruikte strooktypen staan op de private Stroken-pagina. Call to action, Contact, Galerij, Kaarten en Rechtsgebieden hadden alleen daar een voorbeeld. Hun strookdefinities en templates zijn verwijderd. De bestaande Collectie, Korte foto met actie, Kantoorlocaties en Uitgelicht rechtsgebied blijven beschikbaar.</p>
+
+<p>Pagina’s, kennisartikelen en teamleden gebruiken Stroken in het beheer. De gewone editor is op die bewerkschermen weggehaald. De groep Hero beheert tekst, de uitgelichte afbeelding levert het beeld. De homepage behoudt een apart ingestelde Home hero afbeeldingenslider. Stroken toont alle 22 in dit project beschikbare typen alfabetisch in een private WordPress-voorbeeldpagina. De tekst in de footeractiebalk en de tekst onder het logo zijn apart invoerbaar.</p>
+
+<h2 id="zoekstarten404-inhoud—1.25.19–1.25.20">Zoekstart en 404-inhoud — 1.25.19–1.25.20</h2>
+
+<p>Het zoekveld opent zonder resultaten. Na invoer toont de zoekpagina de passende resultaten of de melding voor een zoekterm zonder treffers. Het wissen van de invoer herstelt de lege start.</p>
+
+<p>Figma-frame 1:1101 gebruikt de kop ‘Je bent beland op een pagina die niet bestaat.’ en de link ‘Ga terug naar de homepage’. De foutpagina en Website-inhoud gebruiken dezelfde standaardteksten. Een ingevulde toelichting verschijnt onder de titel.</p>
 
 </body>
 </html>

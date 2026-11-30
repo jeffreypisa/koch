@@ -2,7 +2,8 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync('assets/js/scripts/bars.js', 'utf8').replace('export function bars', 'function bars');
+const source = fs.readFileSync('assets/js/scripts/bars.js', 'utf8').replace(/^import .*;$/m, '').replace('export function bars', 'function bars');
+const swipe = fs.readFileSync('assets/js/plugins/horizontalSwipe.js', 'utf8').replace(/^export /gm, '');
 function fixture({ automatic = true, reduced = false, count = 2 } = {}) {
     const listeners = {};
     const buttons = {};
@@ -10,7 +11,7 @@ function fixture({ automatic = true, reduced = false, count = 2 } = {}) {
         hidden: true, dataset: { playLabel: 'Afspelen', pauseLabel: 'Pauzeren' }, attrs: {},
         setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(k, fn) { this[k] = fn; }
     };
-    const inner = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } };
+    const inner = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(k, fn) { this[k] = fn; } };
     const element = {
         dataset: { autoplay: automatic ? '1' : '0', interval: '5000' },
         querySelectorAll: () => Array(count).fill({}),
@@ -24,7 +25,7 @@ function fixture({ automatic = true, reduced = false, count = 2 } = {}) {
         constructor(el, config) { this.config = config; slider = this; this.playing = false; this.previous = 0; this.nextCount = 0; }
         cycle() { this.playing = true; } pause() { this.playing = false; } prev() { this.previous++; } next() { this.nextCount++; }
     }
-    vm.runInNewContext(source + '\nbars();', { document, window: { bootstrap: { Carousel }, matchMedia: () => motion } });
+    vm.runInNewContext(swipe + '\n' + source + '\nbars();', { document, window: { bootstrap: { Carousel }, matchMedia: () => motion } });
     return { slider, listeners, buttons, inner, motion, document };
 }
 const f = fixture();
@@ -50,4 +51,18 @@ assert.equal(fixture({ reduced: true }).slider.playing, false);
 assert.equal(fixture({ automatic: false }).slider.playing, false);
 assert.equal(fixture({ automatic: false }).buttons.pause.hidden, true);
 assert.equal(fixture({ count: 1 }).slider, undefined);
+const swipeFixture = fixture();
+const wheel = (timeStamp, deltaX, deltaY) => {
+    const event = { timeStamp, deltaX, deltaY, deltaMode: 0, cancelable: true, preventDefault() { this.defaultPrevented = true; } };
+    swipeFixture.inner.wheel(event);
+    return event.defaultPrevented;
+};
+assert.equal(wheel(100, 0, 60), undefined);
+assert.equal(wheel(110, 12, 3), true);
+assert.equal(wheel(120, 18, 3), true);
+assert.equal(wheel(130, 50, 3), true);
+assert.equal(swipeFixture.slider.nextCount, 1);
+assert.equal(swipeFixture.slider.playing, false);
+assert.equal(wheel(400, -40, 3), true);
+assert.equal(swipeFixture.slider.previous, 1);
 console.log('PASS: topbar manual controls, autoplay, persistent pause, focus, hover, visibility and reduced-motion behavior.');

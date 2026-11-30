@@ -1,0 +1,6 @@
+{% set role = function('get_field_object', 'field_koch_team_functie', member.id) %}
+{% set email = function('get_field', 'email', member.id) %}
+{% set phone = function('get_field', 'telefoon', member.id) %}
+{% if role.value %}<p class="koch-team-role">{{ role.choices[role.value]|default(role.value) }}</p>{% endif %}
+{% if email %}<a class="koch-card-contact" href="mailto:{{ email|e('html_attr') }}">{{ email }}</a>{% endif %}
+{% if phone %}<a class="koch-card-contact" href="tel:{{ phone|replace({' ':'','–':'','-':''})|e('html_attr') }}">{{ phone }}</a>{% endif %}

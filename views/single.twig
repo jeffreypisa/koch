@@ -1,7 +1,13 @@
 {% extends 'base.twig' %}
 {% block content %}{% if post.type.name == 'koch_kennis' and not post.password_required %}{% include 'partials/koch-article.twig' %}{% else %}{% if modules.inpage_nav and not post.password_required %}<div class="container inpage-nav-section" data-inpage-nav-section data-inpage-headings="{{ inpage_settings.headings }}"><div class="row"><aside class="col-lg-3 py-4">{{ inpage_nav({title:inpage_settings.title})|raw }}</aside><div class="col-lg-9 inpage-nav-content" data-inpage-nav-content>{% endif %}<article>
-{% include 'partials/page-hero.twig' %}
-{% set media=image(post.thumbnail,{size:'blanco-wide',eager:true}) %}{% if media or post.content %}<section class="section section-article" {{ section_attributes(section_design('article'))|raw }}><div class="container">{{ media|raw }}{% if post.content %}<div class="rich-text{{ media ? ' mt-4' : '' }}">{{ post.content|raw }}</div>{% endif %}</div></section>{% endif %}
+{% set team_profile = post.type.name == 'koch_team' and not post.password_required and not hero_design.hidden %}
+{% if team_profile %}
+  {% include 'partials/koch-team-profile.twig' %}
+{% else %}
+  {% include 'partials/page-hero.twig' %}
+{% endif %}
+{% set media = team_profile ? '' : image(post.thumbnail, {size:'blanco-wide', eager:true}) %}
+{% if media or post.content %}<section class="section section-article" {{ section_attributes(section_design('article'))|raw }}><div class="container">{{ media|raw }}{% if post.content %}<div class="rich-text{{ media ? ' mt-4' : '' }}">{{ post.content|raw }}</div>{% endif %}</div></section>{% endif %}
 {% include 'sections.twig' %}
 {% if related_items %}<section class="section" {{ section_attributes(section_design('article'))|raw }}><div class="container"><h2 class="mb-4">{{ website_content.gerelateerde_titel|default('Lees ook') }}</h2><div class="row collection">{% for item in related_items %}<div class="col-md-6 col-lg-4">{% include 'card.twig' %}</div>{% endfor %}</div></div></section>{% endif %}{% if bottom_sections %}{% include 'sections.twig' with {sections:bottom_sections} %}{% endif %}</article>{% if modules.inpage_nav and not post.password_required %}</div></div></div>{% endif %}{% endif %}{% endblock %}
 

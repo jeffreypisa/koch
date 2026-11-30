@@ -1,6 +1,9 @@
+{% set accordion_name = accordion_name|default(function('wp_unique_id', 'koch-faq-section-')) %}
 {% for item in items %}
-<details class="koch-faq-item" data-faq-area="{{ item.rechtsgebied|default('') }}"{% if loop.first %} open{% endif %}>
+<details class="koch-faq-item" name="{{ accordion_name }}" data-faq-area="{{ item.rechtsgebied|default('') }}"{% if loop.first %} open{% endif %}>
     <summary>{{ item.titel }}</summary>
-    <div class="rich-text">{{ item.tekst|raw }}</div>
+    <div class="koch-faq-answer">
+        <div class="rich-text">{{ item.tekst|raw }}</div>
+    </div>
 </details>
 {% endfor %}

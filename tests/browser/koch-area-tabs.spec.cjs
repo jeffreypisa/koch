@@ -31,6 +31,8 @@ test('Koch area tabs switch all content, stay full width and never clip links',a
             await expect(panel).toBeVisible();
             const heading=panel.locator('.koch-mobile-area-heading');
             const headingColor=await heading.evaluate(el=>getComputedStyle(el).color);
+            expect(headingColor).toBe(['onroerend-goed','erfrecht'].includes(slug)
+                ? 'rgb(255, 255, 255)' : 'rgb(80, 84, 86)');
             await expect(heading.locator('.koch-mobile-area-icon')).toHaveCSS('background-color',headingColor);
             await expect(heading.locator('.koch-mobile-area-chevron')).toHaveCSS('background-color',headingColor);
             await expect(panel.locator('li a .koch-mobile-area-chevron').first()).toHaveCSS('mask-image',/koch-mobile-subject-chevron\.svg/);
@@ -49,7 +51,15 @@ test('Koch area tabs switch all content, stay full width and never clip links',a
     const tablist=group.getByRole('tablist');
     const selected=group.getByRole('tab',{selected:true});
     const selectedLabel=selected.locator('.koch-area-tab-label');
+    const unselected=group.getByRole('tab',{name:'Familierecht'});
+    await expect(unselected).toHaveCSS('background-size','100% 0px');
+    await unselected.hover();
+    await expect(unselected).toHaveCSS('background-position','50% 100%');
+    await expect(unselected).toHaveCSS('background-size','100% 100%');
+    await expect(unselected).toHaveAttribute('aria-selected','false');
     await selected.hover();
+    await expect(unselected).toHaveCSS('background-size','100% 0px');
+    await expect(selected).toHaveCSS('background-size','100% 100%');
     await expect(selectedLabel).toHaveCSS('background-image','none');
     await page.mouse.move(0,0);
     await page.keyboard.press('Tab');

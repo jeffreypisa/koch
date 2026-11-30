@@ -7,6 +7,13 @@ $checks=0;$attachment=0;$page=0;
 $check=static function($condition,$label)use(&$checks){if(!$condition)throw new RuntimeException($label);$checks++;};
 try {
  $check(realpath(get_template_directory())===realpath(dirname(__DIR__)),'Geteste themamap is actief');
+ global $wpdb;
+ $duplicateGroups = $wpdb->get_col(
+     "SELECT post_name FROM {$wpdb->posts}
+      WHERE post_type = 'acf-field-group' AND post_status NOT IN ('trash', 'auto-draft') AND post_name <> ''
+      GROUP BY post_name HAVING COUNT(*) > 1 ORDER BY post_name"
+ );
+ $check($duplicateGroups === [] && $wpdb->last_error === '', 'Dubbele ACF-veldgroepsleutels: ' . implode(', ', $duplicateGroups));
  $field=acf_get_field('field_blanco_stroken');
  $check($field && !array_diff(Blanco\Theme::config()['sections'],array_column($field['layouts'],'name')),'Configured section schema available');
  $check(Components::button(null)===''&&Components::image(null)===''&&Components::swiper([])==='','Empty components render nothing');
@@ -35,22 +42,19 @@ try {
  $sections=[
   ['acf_fc_layout'=>'tekst','titel'=>'Text','tekst'=>'<p>Body</p>'],
   ['acf_fc_layout'=>'tekst_beeld','titel'=>'Media','tekst'=>'<p>Body</p>','afbeelding'=>$attachment],
-  ['acf_fc_layout'=>'kaarten','titel'=>'Grid','weergave'=>'grid','items'=>[$item]],
-  ['acf_fc_layout'=>'kaarten','titel'=>'Slider','weergave'=>'slider','items'=>[$item,$item,$item,$item]],
-  ['acf_fc_layout'=>'kaarten','titel'=>'Independent slider','weergave'=>'slider','items'=>[$item]],
   ['acf_fc_layout'=>'accordion','titel'=>'Questions','items'=>[['titel'=>'Question','tekst'=>'<p>Answer</p>']]],
-  ['acf_fc_layout'=>'galerij','titel'=>'Gallery','afbeeldingen'=>[$attachment]],
-  ['acf_fc_layout'=>'cta','titel'=>'Action','tekst'=>'<p>Body</p>','link'=>$item['link']],
+  ['acf_fc_layout'=>'koch_cta','titel'=>'Action','link'=>$item['link']],
  ];
  $html=Timber::compile('sections.twig',['sections'=>$sections]);
- foreach(['tekst','tekst_beeld','kaarten','accordion','galerij','cta']as$layout)$check(str_contains($html,'section-'.$layout),'Render '.$layout);
+ foreach(['tekst','tekst_beeld','accordion','koch_cta']as$layout)$check(str_contains($html,'section-'.$layout),'Render '.$layout);
+ $html.=Components::swiper([$item,$item,$item,$item]).Components::swiper([$item]);
  $check(substr_count($html,'data-swiper-id=')===2,'Independent sliders');
  preg_match_all('/\bid="([^"]+)"/',$html,$ids);$check(count($ids[1])===count(array_unique($ids[1])),'Unique component IDs');
  $check(str_contains($html,'srcset=')&&str_contains($html,'width=')&&str_contains($html,'alt='),'Responsive image attributes');
  $page=wp_insert_post(['post_type'=>'page','post_status'=>'draft','post_title'=>'Blanco temporary render fixture','post_content'=>'<p>Fixture body</p>']);
  $context=Timber::context();$context['post']=Timber::get_post($page);$context['sections']=$sections;
  foreach(['page.twig','single.twig']as$template){$render=Timber::compile($template,$context);$check(substr_count($render,'<h1')===1&&str_contains($render,'</html>'),'Full '.$template);}
- $check(str_contains(Timber::compile('404.twig',Timber::context()),esc_html(Blanco\WebsiteContent::data()['niet_gevonden_titel'] ?: 'Pagina niet gevonden')),'404 template');
+ $check(str_contains(Timber::compile('404.twig',Timber::context()),esc_html(Blanco\WebsiteContent::data()['niet_gevonden_titel'] ?: Blanco\WebsiteContent::NOT_FOUND_TITLE)),'404 template');
  $items=[['id'=>90001,'title'=>'Parent','link'=>home_url('/'),'classes'=>[],'children'=>[['id'=>90002,'title'=>'Child','link'=>home_url('/'),'classes'=>[],'children'=>[],'menu_item_parent'=>90001]]]];
  foreach(['mega_dropdown'=>'data-dropdown-panel','normal'=>'data-bs-toggle="dropdown"','takeover'=>'data-takeover-menu']as$mode=>$marker){
   $ctx=array_merge($context,['header_menu_mode'=>$mode,'header_menu'=>['items'=>$items],'takeover_primary_menu'=>['items'=>$items],'takeover_secondary_menus'=>[]]);

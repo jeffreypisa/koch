@@ -2,6 +2,140 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 2.0.2 — 2026-11-30
+
+- Laat het portret tijdens de onthulling vanuit een lichte zoom teruglopen naar de normale uitsnede.
+
+## 2.0.1 — 2026-11-30
+
+- Herstel de portretonthulling van rechts naar links in Safari wanneer de luie afbeelding nog geen bron heeft.
+
+## 2.0.0 — 2026-11-30
+
+- Verwijder de vijf ongebruikte strooktypen uit ACF, templates en styling. Behoud de 17 actieve stroken en gedeelde componenten.
+
+## 1.26.0 — 2026-11-30
+
+- Voeg horizontale trackpadgebaren toe aan de Koch-sliders, animeer het citaat met bronvermelding, versterk de foto-interactie en ruim vijf ongebruikte strooktypen op.
+
+## 1.25.24 — 2026-11-29
+
+- Herstel de onthulling van het portret van rechts naar links na een tabbladwissel en houd de foto op haar plek.
+
+## 1.25.23 — 2026-11-29
+
+- Houd FAQ-knoppen op hun plek en voorkom onnodig herladen bij het verlaten van het zoekveld
+
+## 1.25.22 — 2026-11-29
+
+- Gebruik bij het actieve label Alle categorieën hetzelfde groene icoon met wit kruisje als bij de andere kennisfilters.
+
+## 1.25.21 — 2026-11-29
+
+- Toon een gevuld groen bolletje bij Alle categorieën in het ongefilterde kennisoverzicht.
+
+## 1.25.20 — 2026-11-29
+
+- Gebruik dezelfde 404-tekst uit Figma in Website-inhoud en op de foutpagina
+
+## 1.25.19 — 2026-11-29
+
+- Start portretanimaties op zichtbare hoogte, synchroniseer FAQ-overgangen en toon zoekresultaten na invoer
+
+## 1.25.18 — 2026-11-29
+
+- Signaleer dubbele ACF-veldgroepen bij de basiscontrole
+
+## 1.25.17 — 2026-11-29
+
+- Onthul portretten van rechts naar links met een schuivend masker zonder verplaatsing van het beeld
+
+## 1.25.16 — 2026-11-29
+
+- Voorkom onnodige header- en knopupdates tijdens scrollen
+
+## 1.25.15 — 2026-11-29
+
+- Registreer Kennisartikelen, Teamleden en Rechtsgebieden rechtstreeks in het Koch-thema
+
+## 1.25.14 — 2026-11-29
+
+- Maak teamdetailpagina’s compacter met een portret naast de naam en contactgegevens
+
+## 1.25.13 — 2026-11-29
+
+- Herstel zoek- en rechtsgebiedfoto’s via Uitgelichte afbeelding en verfijn strokenbeheer, footer, reviews en tabkleuren
+
+## 1.25.12 — 2026-11-29
+
+- Gebruik uitgelichte afbeeldingen en hoofdafbeeldingen in de zoekresultaten en stem de zoekpagina af op Figma
+
+## 1.25.11 — 2026-11-29
+
+- Stabiliseer het takeover-menu op korte vensters en werk mobiele header, footer, tijdlijn en portretonthulling af
+
+## 1.25.10 — 2026-11-29
+
+- Centreer de tabletfooter, lijn de onderste takeover-links uit en geef teaserlinks dezelfde hoverkleur als hun titel.
+
+## 1.25.9 — 2026-11-29
+
+- Stem de tabletheader af op Figma en houd het takeover-menu bruikbaar zonder hover of overlappende terugknop.
+
+## 1.25.8 — 2026-11-29
+
+- Laat de artikellijn na de introductie vallen en stem de detailpagina af op het Figma-artikelframe.
+
+## 1.25.7 — 2026-11-29
+
+- Laat ‘Lees meer’ in gerelateerde kenniskaarten meekleuren met de kaarttitel bij hover en toetsenbordfocus.
+
+## 1.25.6 — 2026-11-29
+
+- Lijn de kop en gerelateerde kaarten uit op het inhoudsraster van het kennisartikel.
+
+## 1.25.5 — 2026-11-29
+
+- Gebruik bij gerelateerde kennisartikelen de randloze kenniskaart met de schaduw van de teamkaart en Figma-publicatielabels.
+
+## 1.25.4 — 2026-11-29
+
+- Lijn de kop en kaarten van gerelateerde kennisartikelen uit op de gedeelde kantlijnen.
+
+## 1.25.3 — 2026-11-29
+
+- Stem de witruimte van de filters af op Ons team, Veelgestelde vragen en Kennisoverzicht.
+- Volg het Figma-ontwerp voor de kennishero, categoriebediening en kaarten.
+- Onthul portretten van rechts naar links terwijl de foto op haar plek blijft.
+
+## 1.25.2 — 2026-11-29
+
+- Laat FAQ-antwoorden rustig open- en dichtschuiven met behoud van de native accordion.
+
+## 1.25.1 — 2026-11-29
+
+- Stem het teamkaartraster af op Figma met gemeten typografie, contactregels, rustschaduw en een eigen beeldverhouding.
+
+## 1.25.0 — 2026-11-29
+
+- Toon specifieke functietitels op de teamkaarten en gebruik dezelfde ACF-keuzes voor het functiefilter.
+
+## 1.24.27 — 2026-11-29
+
+- Verkort de hoververtraging op de rechtsgebiedtegels en laat de actieve submenu-onderstreping met de link inschuiven.
+
+## 1.24.26 — 2026-11-29
+
+- Groepeer de Koch-FAQ als accordion met één open antwoord en houd alle footerlinkteksten wit bij hover en focus.
+
+## 1.24.25 — 2026-11-29
+
+- Laat de eerste hero-foto uitzoomen en verfijn de takeover met aanwijstijd voor fotowissels, een dunner kruis, schuivende tegelkleuren, een zachte fade rechts en gefaseerd inschuivende submenu-links.
+
+## 1.24.24 — 2026-11-29
+
+- Animeer de Koch-homepage met tekstregels op hun vaste positie, een zichtbare fotozoom en een schermbreed grijs actievlak achter de foto.
+
 ## 1.24.23 — 2026-11-25
 
 - Verklein de zoekhover in de topbar en borg de beeldverhouding van SVG-grafieken

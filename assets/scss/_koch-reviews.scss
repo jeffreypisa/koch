@@ -24,9 +24,6 @@
    padding-top:1.25rem;
   }
 
-  .quoted::before {content:'“';}
-  .quoted::after {content:'”';}
-
   .koch-review-quote + .koch-review-quote {margin-top:2rem;}
 
   @include media-breakpoint-down(md) {

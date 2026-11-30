@@ -11,12 +11,12 @@
         {% if section.tekst %}
             <div class="col-lg-6 koch-quote-text">
                 <figure class="mb-0">
-                    <blockquote>{{ section.tekst }}</blockquote>
+                    <blockquote data-review-reveal-text><span>{{ section.tekst }}</span></blockquote>
                     {% if section.bron %}
                         {% set credit = section.bron|split(' — ', 2) %}
                         <figcaption>
                             <span class="d-block fw-semibold">{{ credit[0] }}</span>
-                            {% if credit[1] %}<span>{{ credit[1] }}</span>{% endif %}
+                            {% if credit[1] %}<span class="d-block">{{ credit[1] }}</span>{% endif %}
                         </figcaption>
                     {% endif %}
                 </figure>
