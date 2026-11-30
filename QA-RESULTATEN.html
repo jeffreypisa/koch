@@ -643,6 +643,94 @@
 
 <p>Dezelfde pagina is in macOS WebKit gemeten op 1446 × 856 px met WordPress-beheerbalk en op 390 × 844 px zonder beheerbalk. Bij 10% zichtbaarheid wacht het masker. Tijdens de onthulling is rechts zichtbaar terwijl links nog afgedekt is. De horizontale fotopositie blijft op alle meetpunten gelijk. Acht Chrome-regressies, de weergave zonder JavaScript, de login, beheerredirect, 404, lege zoekresultaten en alle 78 basiscontroles slaagden. CodeKit bouwde zonder fouten.</p>
 
+<h2 id="uitzoomendportret—2.0.2">Uitzoomend portret — 2.0.2</h2>
+
+<p>Op Over ons zoomt het portret tijdens de onthulling van 110% naar 100%. In macOS WebKit is de tussenstand gemeten terwijl rechts al zichtbaar is en links nog afgedekt. Het beeldcentrum bleef op alle meetpunten op dezelfde plek, op 1446 × 856 px met beheerbalk en op 390 × 844 px. Bij verminderde beweging en zonder JavaScript staat het portret direct op normale grootte.</p>
+
+<p>CodeKit bouwde zonder fouten. Acht Chrome-regressies op desktop en mobiel slaagden, waaronder portret, submenu’s, slidergrenzen en 404. Login, anonieme beheerredirect en lege zoekresultaten zijn rechtstreeks gecontroleerd. De 78 basiscontroles en de releasecontrole tegen de startcommit <code>b6940db</code> slaagden.</p>
+
+<h2 id="tekstmetbeeldenstrokenopschoning—3.0.0">Tekst met beeld en strokenopschoning — 3.0.0</h2>
+
+<p>36 grafiekrijen op 18 pagina’s zijn omgezet naar Tekst met beeld. De staafafbeeldingen kregen links, de ringafbeeldingen rechts. Beide gebruiken de oorspronkelijke mediabestanden. Bovenregel, kop, tekst, link, bijschrift en strookvolgorde zijn vóór opslag vergeleken. Collectie is uit de private Stroken-pagina en Ons team gehaald. De gelijktijdige synchronisatie behield de bestaande ACF-groepssleutel, het groeps-ID en de ID’s van alle overgebleven velden. Achtergebleven verwijzingen naar verwijderde velden zijn opgeruimd.</p>
+
+<p>De bewerkschermen van Stroken en Woning kopen tonen 14 beschikbare typen, de opgeslagen beeldposities en het bijschrift. Stroken toont 16 voorbeelden, waaronder Tekst met beeld in meerdere opstellingen. Op Woning kopen is op 390, 768, 1024 en 1440 px vergeleken met de vorige weergave. Bestands-URL’s, altteksten en bijschriften zijn identiek. De grafieken behouden hun posities en afmetingen binnen één pixel. Ons team toont 14 teamkaarten en Kennisoverzicht toont de kenniskaarten. Ook login, anonieme beheerredirect, 404 en lege zoekresultaten zijn gecontroleerd.</p>
+
+<p>De volledige Chrome-reeks slaagde met 130 tests en tien niet-toepasselijke scenario’s. De 78 basiscontroles slaagden en de tijdelijke fixtures zijn opgeruimd.</p>
+
+<h2 id="reviewnamenbeeldvlakencijfers—3.0.2">Reviewnamen, beeldvlak en cijfers — 3.0.2</h2>
+
+<p>De reviewnaam heeft groen bij hover, selectie en zichtbare toetsenbordfocus. Bij Erfpacht is het lichtgrijze vlak vanaf het midden tot de rechter schermrand gemeten. Tekst met beeld schildert dit vlak op desktop wanneer de afbeelding rechts van de tekst staat.</p>
+
+<p>De cijferstrook op Over ons is vergeleken met Figma 28:21358 en 228:6034. Op 1440 px meet de strook 523 px hoog. De scheidingslijn loopt vanaf x810 tot de rechter kantlijn bij x1320, op y260 binnen de strook. Ook op 768 en 1024 px sluit de lijn aan. Op 390 px zijn alle drie de scheidingslijnen zichtbaar. Het cijferlettertype volgt de mobiele en desktopreferentie. De labels staan dichter bij de waarden, met behoud van de website-inhoud en de telanimatie.</p>
+
+<p>Na de afwerking slaagden 20 gerichte Chrome-tests op desktop en mobiel en alle 78 basiscontroles. CodeKit bouwde zonder fouten, met bestaande Sass-waarschuwingen.</p>
+
+<h2 id="acf-veldnamen—3.0.1">ACF-veldnamen — 3.0.1</h2>
+
+<p>In lokaal WordPress zijn de drie bestaande ACF-veldgroepen gesynchroniseerd. Veldsleutels, veld-ID’s en opgeslagen inhoud zijn vergeleken. Elke groepssleutel komt één keer voor.</p>
+
+<p>Chrome toont Label, Titel, Introductie en Primaire knop zonder veldhulp onder Hero op Stroken en Woning kopen. Label is ook gecontroleerd in de stroken en bij de overzichtsintroducties in Website-inhoud. Login, beheerredirect, 404 en lege zoekresultaten gaven de verwachte uitkomst. Negen browsercontroles voor menu’s en slidergrenzen slaagden op desktop en mobiel. De mobiele beheerbalktest is op desktop overgeslagen. Alle 78 basiscontroles en de releasecontrole tegen HEAD slaagden.</p>
+
+<h2 id="mediabijschriftbijtekstmetbeeld—3.0.3">Mediabijschrift bij Tekst met beeld — 3.0.3</h2>
+
+<p>De 18 ingevulde strookbijschriften verwezen naar dezelfde afbeelding en hadden dezelfde tekst. In lokaal WordPress staat die tekst nu één keer bij het mediabestand. De bestaande ACF-strokenveldgroep is gesynchroniseerd met behoud van de overige veld-ID’s en zonder dubbele groepssleutels.</p>
+
+<p>Chrome bevestigde het bijschrift in het mediabewerkscherm, de afwezigheid van het losse veld op Stroken en Woning kopen en dezelfde bijschrifttekst bij Verdeling woning op 390 en 1440 px. De grafieken, submenu’s en slidergrenzen slaagden in 11 browsercontroles. De mobiele beheerbalkproef is op desktop overgeslagen. Login, beheerredirect, 404, lege zoekresultaten, alle 78 basiscontroles en de releasecontrole tegen HEAD slaagden.</p>
+
+<h2 id="decoratievelijnenenbannerzoom—3.1.3">Decoratieve lijnen en bannerzoom — 3.1.3</h2>
+
+<p>Op de lokale homepage in Chrome komt de linker kaderlijn één strook tegelijk in beweging. Bij verschillende strookhoogtes, de horizontale lijn en de SVG-boog is 950 CSS-pixels per seconde gemeten. De boog wacht buiten beeld en blijft na terugscrollen zichtbaar. Ook 390 px mobiel, verminderde beweging en de weergave zonder JavaScript zijn gecontroleerd. Bij de Erfrecht-banner bleef de fotoschaal gelijk tijdens een korte hover over de link en zoomde de foto in na 160 ms aanhoudende hover.</p>
+
+<p>De 78 basiscontroles en de releasecontrole tegen HEAD slaagden. De volledige Chrome-reeks op desktop en mobiel gaf 130 geslaagde tests en tien niet-toepasselijke scenario’s. Submenu’s en slidergrenzen zijn gecontroleerd. De tijdelijke fixtures zijn opgeruimd. Login, beheerredirect, 404 en lege zoekresultaten gaven de verwachte HTTP-status en weergave. Chrome meldde bij de login een JavaScript-fout in WordPress’ <code>user-profile.min.js</code> bij het opvragen van <code>serialize</code>.</p>
+
+<h2 id="hoverenopkomstvanhettakeovermenu—3.1.1en3.1.4">Hover en opkomst van het takeovermenu — 3.1.1 en 3.1.4</h2>
+
+<p>Op koch.test gecontroleerd in Chrome op 1440, 850 en 390 px. Bij ‘Over ons’ wisselt de foto bij muishover op desktop en keert de foto van ‘Over Koch’ terug zodra de muis de sublink verlaat. De vier rechtsgebiedtegels behouden hun klikvlakken terwijl iconen en labels op desktop en tablet binnenkomen. Ook wisselen tussen submenu’s, toetsenbordfocus, Escape en verminderde beweging zijn gecontroleerd.</p>
+
+<p>De volledige browserreeks voor de hoverwijziging gaf 129 geslaagde controles, tien overgeslagen en één fout door een ontbrekend Playwright-tracebestand. De herhaling voor beide menuwijzigingen slaagde met 23 geslaagde controles en vijf schermspecifieke skips, inclusief de eerder afgebroken desktopproef, de drie menuvarianten en slidergrenzen. De fixtures zijn opgeruimd. Alle 78 basiscontroles en de releasecontrole tegen HEAD slaagden. De lokale login geeft 200, anoniem beheer verwijst naar login, de ontbrekende pagina geeft 404 en zoeken zonder resultaten toont de lege-resultaatmelding.</p>
+
+<h2 id="cta-regelanimatieenbannerparallax—3.1.5en3.1.6">CTA-regelanimatie en bannerparallax — 3.1.5 en 3.1.6</h2>
+
+<p>In Chrome op koch.test verschijnen beide titelregels van de gele CTA achter elkaar op 1440 en 390 px. De link begint 60 ms na het einde van de laatste regel in te faden. Titel en link zijn ook zonder JavaScript direct bruikbaar. Op desktop reageren de Erfrecht-foto en zijn spiegelbeeld gelijk op scrollen. Muisbeweging verplaatst de foto niet en het tekstvlak houdt zijn positie binnen de banner. Op 390 px en bij verminderde beweging staat de parallax uit.</p>
+
+<p>Acht gerichte Chrome-tests voor CTA, fotobanner, quote en herocarrousel slaagden op desktop en mobiel. De browserfixtures zijn opgeruimd. Aanvullend gecontroleerd zijn het Erfrecht-submenu, Escape met focusherstel, het rondlopen van de herocarrousel, login, de anonieme beheerredirect, 404 en lege zoekresultaten. Alle 78 basiscontroles en de releasecontrole tegen HEAD slaagden. CodeKit bouwde zonder fouten met bestaande Sass-waarschuwingen.</p>
+
+<h2 id="fotobannerzonderhoverzoom—3.1.8">Fotobanner zonder hoverzoom — 3.1.8</h2>
+
+<p>In Chrome behoudt de Erfrecht-foto bij hover dezelfde grootte. Bij 180 px scrollen verschuift het beeld 14,3 px op 1440 × 1000, 19,8 px op 1440 × 720 en 10,3 px op 768 × 860. Foto en spiegelbeeld bewegen gelijk en sluiten op elkaar aan. De boven- en onderrand blijven bedekt aan beide uiteinden van de parallax. Op 390 px en bij verminderde beweging staat de parallax uit.</p>
+
+<p>Zes gerichte browsertests voor fotobanner, CTA en herocarrousel slaagden op desktop en mobiel. Ook het Erfrecht-submenu, Escape met focusherstel, login, anonieme beheerredirect, 404 en lege zoekresultaten zijn gecontroleerd. De browserfixtures zijn opgeruimd. Alle 78 basiscontroles slaagden en CodeKit bouwde zonder fouten, met bestaande Sass-waarschuwingen.</p>
+
+<h2 id="scrollprestatiesfotobanner—3.1.10">Scrollprestaties fotobanner — 3.1.10</h2>
+
+<p>Een vergelijking met gesimuleerde muiswielbeweging in Chrome op 1920 × 1080 en 2× pixeldichtheid gaf over drie proeven twee frame-intervallen boven 25 ms bij twee bewegende lagen en nul bij één gezamenlijke laag. Het 95e percentiel bleef in beide varianten rond 16,8 ms. Deze meting geldt voor de lokale testmachine.</p>
+
+<p>Op 768, 1440 en 390 px zijn beelddekking, vaste fotogrootte bij hover en de mobiele weergave gecontroleerd. De parallax verplaatste de foto op 1440 × 1000 14,3 px per 180 px scroll vanuit het midden. Zes gerichte Chrome-tests voor banner, CTA en herocarrousel en alle 78 basiscontroles slaagden. Ook verminderde beweging, het Erfrecht-submenu, Escape met focusherstel, login, anonieme beheerredirect, 404 en lege zoekresultaten zijn gecontroleerd. De browserfixtures zijn opgeruimd.</p>
+
+<h2 id="lijnenbijhersteldescrollpositie—3.1.7">Lijnen bij herstelde scrollpositie — 3.1.7</h2>
+
+<p>In Chrome gecontroleerd op de lokale homepage bij herladen midden in de quotestrook, terugnavigeren en rechtstreeks openen op een anker. De kaderlijn en de boog beginnen bij de bovenrand van de herstelde viewport, het bovenliggende horizontale lijnstuk blijft zichtbaar en de herolijn speelt niet af. Op 390 px is ook de herstelde scrollpositie en afwezigheid van horizontale overloop bevestigd.</p>
+
+<p>De 19 gerichte browserproeven voor herladen, lijnen, hero, banner, quote, submenu’s, slidergrenzen, AJAX en 404 slaagden. De desktopspecifieke herlaadproef is op mobiel overgeslagen. De fixtures zijn opgeruimd. Login, anonieme beheerredirect en lege zoekresultaten gaven de verwachte uitkomst. De 78 basiscontroles en de releasecontrole tegen HEAD slaagden.</p>
+
+<h2 id="lijneninvoorbijgescroldestroken—3.1.9">Lijnen in voorbijgescrolde stroken — 3.1.9</h2>
+
+<p>In Chrome is op de homepage met één snelle wielsprong over de quotestrook gescrold en daarna terug. De verticale en horizontale lijnen en de boog waren bij terugkeer volledig zichtbaar. De browserregressie voor dezelfde sprong en de proef voor een herstelde scrollpositie slaagden.</p>
+
+<p>Achttien gerichte browsertests voor lijnen, hero, submenu’s, slidergrenzen, AJAX en 404 slaagden. Twee desktopspecifieke lijnproeven zijn op mobiel overgeslagen. De fixtures zijn opgeruimd. Login, anonieme beheerredirect en lege zoekresultaten gaven de verwachte uitkomst. De 78 basiscontroles en de releasecontrole tegen HEAD slaagden.</p>
+
+<h2 id="gedeeldeaccordionopmaak—3.1.13">Gedeelde accordionopmaak — 3.1.13</h2>
+
+<p>Stroken, Woning kopen en Veelgestelde vragen gebruiken de Koch-vraagregels en -iconen. In Chrome gecontroleerd op 1440 en 390 px, met JavaScript en zonder JavaScript. De eerste vraag staat open en sluit zodra de volgende opent. Zoeken en filteren blijven beschikbaar op Veelgestelde vragen, inclusief de lege AJAX-uitkomst. Login, de anonieme beheerredirect, 404 en lege zoekresultaten gaven de verwachte uitkomst.</p>
+
+<p>Tien gerichte browserproeven voor FAQ-afstanden, AJAX-filtering, submenu’s en slidergrenzen slaagden. De fixtures zijn opgeruimd. Alle 78 basiscontroles en de releasecontrole tegen HEAD slaagden.</p>
+
+<h2 id="onderlijnformulierstroken—3.1.14">Onderlijn formulierstroken — 3.1.14</h2>
+
+<p>Op Stroken, Home, Contact, Kennisoverzicht en Woning kopen heeft de formulierstrook in Chrome een onderlijn van 1 px op desktop en mobiel. De proef met opeenvolgende formulierstroken en een citaat toont één lijn per gedeelde grens. Het citaat behoudt zijn onderlijn. Op tablet zonder JavaScript geven Stroken, Home en Contact dezelfde schermbrede onderlijn.</p>
+
+<p>Tien gerichte browsertests, inclusief submenu’s en slidergrenzen, en alle 78 basiscontroles slaagden. De fixtures zijn opgeruimd. Login, anonieme beheerredirect, 404 en lege zoekresultaten gaven de verwachte uitkomst. CodeKit compileerde de hoofdstylesheet zonder fouten, met één Sass-waarschuwing. De releasecontrole tegen HEAD slaagde.</p>
+
 </body>
 </html>
 

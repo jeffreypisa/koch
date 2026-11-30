@@ -2,6 +2,153 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
+      "version": "3.1.16",
+      "date": "2026-11-30",
+      "changes": [
+        "Laat Tekst naast grote foto op alle pagina’s zonder boven- en onderpadding aansluiten op aangrenzende stroken."
+      ]
+    },
+    {
+      "version": "3.1.15",
+      "date": "2026-11-30",
+      "changes": [
+        "Maak de ruimte tussen een afsluitende lijst en de knop in een tekststrook gelijk aan de ruimte boven de lijst."
+      ]
+    },
+    {
+      "version": "3.1.14",
+      "date": "2026-11-30",
+      "changes": [
+        "Geef iedere formulierstrook een onderlijn en voorkom dubbele lijnen aan de grens met de volgende strook."
+      ]
+    },
+    {
+      "version": "3.1.13",
+      "date": "2026-11-30",
+      "changes": [
+        "Toon elke accordionstrook in de Koch FAQ-opmaak, ook op de voorbeeldpagina Stroken."
+      ]
+    },
+    {
+      "version": "3.1.12",
+      "date": "2026-11-30",
+      "changes": [
+        "Lijn een korte foto met actie uit op het grijze beeldvlak van de direct volgende Tekst en beeld-strook."
+      ]
+    },
+    {
+      "version": "3.1.11",
+      "date": "2026-11-30",
+      "changes": [
+        "Verwijder de losse strooknamen boven de voorbeelden op de demopagina Stroken."
+      ]
+    },
+    {
+      "version": "3.1.10",
+      "date": "2026-11-30",
+      "changes": [
+        "Animeer foto en spiegelbeeld van de fotobanner op één laag voor vloeiender scrollen."
+      ]
+    },
+    {
+      "version": "3.1.9",
+      "date": "2026-11-30",
+      "changes": [
+        "Toon de lijnen van voorbijgescrolde stroken volledig bij terugscrollen."
+      ]
+    },
+    {
+      "version": "3.1.8",
+      "date": "2026-11-30",
+      "changes": [
+        "Verwijder de hoverzoom van fotobanners en maak de verticale scrollparallax duidelijker."
+      ]
+    },
+    {
+      "version": "3.1.7",
+      "date": "2026-11-30",
+      "changes": [
+        "Teken decoratieve lijnen vanaf de herstelde scrollpositie."
+      ]
+    },
+    {
+      "version": "3.1.6",
+      "date": "2026-11-30",
+      "changes": [
+        "Vervang het volgen van de muis op fotobanners door subtiele verticale scrollparallax."
+      ]
+    },
+    {
+      "version": "3.1.5",
+      "date": "2026-11-30",
+      "changes": [
+        "Laat de titel van de gele CTA-strook regel voor regel verschijnen en fade de link daarna in."
+      ]
+    },
+    {
+      "version": "3.1.4",
+      "date": "2026-11-30",
+      "changes": [
+        "Laat de iconen en labels van de rechtsgebiedtegels vloeiend en kort na elkaar binnenkomen."
+      ]
+    },
+    {
+      "version": "3.1.3",
+      "date": "2026-11-30",
+      "changes": [
+        "Teken decoratieve lijnen op constante snelheid en vertraag het inzoomen van bannerfoto’s bij hover."
+      ]
+    },
+    {
+      "version": "3.1.2",
+      "date": "2026-11-30",
+      "changes": [
+        "Laat alleen de linker kaderlijn bewegen en teken zichtbare stroken achter elkaar."
+      ]
+    },
+    {
+      "version": "3.1.1",
+      "date": "2026-11-30",
+      "changes": [
+        "Toon de hoverstijl van sublinks onder Over ons tijdelijk en herstel de eerste menufoto zodra de muis de link verlaat."
+      ]
+    },
+    {
+      "version": "3.1.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Animeer doorlopende decoratieve lijnen en de halve cirkel zodra ze in beeld komen."
+      ]
+    },
+    {
+      "version": "3.0.3",
+      "date": "2026-11-30",
+      "changes": [
+        "Beheer het bijschrift van Tekst met beeld bij de afbeelding in de mediabibliotheek."
+      ]
+    },
+    {
+      "version": "3.0.2",
+      "date": "2026-11-30",
+      "changes": [
+        "Verfijn reviewnamen, het lichte vlak achter afbeeldingen rechts en de uitlijning van de cijferstrook volgens Figma."
+      ]
+    },
+    {
+      "version": "3.0.1",
+      "date": "2026-11-30",
+      "changes": [
+        "Gebruik Label en Primaire knop als ACF-veldnamen, vereenvoudig de Hero-titel en verwijder dubbele veldhulp."
+      ]
+    },
+    {
+      "version": "3.0.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Verwijder Collectie en breng de grafiekstroken samen in Tekst met beeld met beeldpositie en bijschrift."
+      ]
+    },
+    {
       "version": "2.0.2",
       "date": "2026-11-30",
       "changes": [

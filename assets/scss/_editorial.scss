@@ -1,10 +1,12 @@
+$editorial-block-spacing:1.25rem;
+
 .rich-text {
  max-width:75ch;overflow-wrap:break-word;
  > :first-child {margin-top:0;}
  > :last-child {margin-bottom:0;}
  :is(h2,h3,h4,h5,h6) {margin-top:2rem;margin-bottom:.75rem;}
  :is(h2,h3,h4,h5,h6) + :is(h2,h3,h4,h5,h6) {margin-top:1rem;}
- p,ul,ol,dl {margin-bottom:1.25rem;}
+ p,ul,ol,dl {margin-bottom:$editorial-block-spacing;}
  ul,ol {padding-inline-start:1.5rem;}
  li + li {margin-top:.5rem;}
  li > :is(ul,ol) {margin-block:.5rem;}
@@ -18,6 +20,9 @@
 .section-intro > :last-child,.accordion-body > :last-child {margin-bottom:0;}
 .section-intro > * + * {margin-top:1rem;}
 .section-intro > .rich-text > :last-child {margin-bottom:0;}
+.section-tekst .section-intro > .rich-text:has(> :is(ul,ol):last-child) + .btn {
+ margin-top:$editorial-block-spacing;
+}
 
 .section-intro > :is(h1,h2,h3,h4,h5,h6),.section-hero h1:last-child {margin-bottom:0;}
 main [id] {scroll-margin-top:calc(var(--header-sticky-offset,0px) + 1.5rem);}

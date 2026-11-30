@@ -3,6 +3,72 @@ const fs=require('node:fs');
 const {statePath}=require('./paths.cjs');
 const {chooseArea}=require('./koch-menu-helpers.cjs');
 
+test('Koch lines continue from the restored viewport on reload', async ({page,isMobile}) => {
+    test.skip(isMobile, 'The decorative rail and arc are desktop artwork.');
+    const home = new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href;
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(home);
+    const section = page.locator('.section-koch_quote:has(.koch-quote-shape)').first();
+    const position = await section.evaluate(element => Math.round(scrollY + element.getBoundingClientRect().top + 210));
+    await page.evaluate(y => window.scrollTo({top:y,behavior:'instant'}), position);
+    await page.addInitScript(() => {
+        window.heroRailStarted = false;
+        new MutationObserver(records => {
+            window.heroRailStarted ||= records.some(record => record.target.matches('.koch-home-hero'));
+        }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-koch-rail-draw']});
+    });
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(position);
+    await expect(section.locator('.koch-quote-shape')).toHaveAttribute('data-koch-line-draw','playing');
+    const restored = await section.evaluate(element => {
+        const rail = getComputedStyle(element,'::after');
+        const curve = getComputedStyle(element.querySelector('.koch-quote-curve path'));
+        return {
+            railDelay:parseFloat(rail.getPropertyValue('--koch-rail-delay')),
+            railTop:element.getBoundingClientRect().top + element.clientTop + parseFloat(rail.top),
+            curveDelay:parseFloat(curve.animationDelay),
+            horizontalStart:parseFloat(getComputedStyle(element,'::before').getPropertyValue('--koch-line-above')),
+            heroStarted:window.heroRailStarted,
+        };
+    });
+    expect(restored.heroStarted).toBe(false);
+    expect(Math.abs(restored.railDelay * 950 - restored.railTop)).toBeLessThan(2);
+    expect(restored.curveDelay).toBeLessThan(0);
+    expect(restored.horizontalStart).toBeGreaterThan(0);
+    expect(restored.horizontalStart).toBeLessThan(100);
+    await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+    expect(await page.locator('.koch-home-hero').evaluate(element => getComputedStyle(element,'::after').clipPath)).toBe('none');
+});
+
+test('Koch lines stay fully drawn after a scroll jump skips their strip', async ({page,isMobile}) => {
+    test.skip(isMobile, 'The decorative rail and arc are desktop artwork.');
+    const home = new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href;
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(home);
+    const section = page.locator('.section-koch_quote:has(.koch-quote-shape)').first();
+    const shape = section.locator('.koch-quote-shape');
+    await expect(section).not.toBeInViewport();
+    await expect(section).toHaveAttribute('data-koch-rail-draw','waiting');
+    await expect(shape).toHaveAttribute('data-koch-line-draw','waiting');
+    await section.evaluate(element => {
+        window.scrollTo({top:Math.ceil(scrollY + element.getBoundingClientRect().bottom + 60),behavior:'instant'});
+    });
+    await expect.poll(() => section.evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThan(0);
+    await expect(section).not.toHaveAttribute('data-koch-rail-draw',/./);
+    await expect(section).not.toHaveAttribute('data-koch-line-draw',/./);
+    await expect(shape).not.toHaveAttribute('data-koch-line-draw',/./);
+    await section.evaluate(async element => {
+        element.scrollIntoView({block:'center',behavior:'instant'});
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const lines = await section.evaluate(element => ({
+        vertical:getComputedStyle(element,'::after').clipPath,
+        horizontal:getComputedStyle(element,'::before').clipPath,
+        curve:getComputedStyle(element.querySelector('.koch-quote-curve path')).strokeDasharray,
+    }));
+    expect(lines).toEqual({vertical:'none',horizontal:'none',curve:'none'});
+});
+
 test('Koch quote reveals its lines before the name and review source', async ({page}) => {
     const home = new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href;
     await page.emulateMedia({reducedMotion:'no-preference'});
@@ -38,29 +104,73 @@ test('Koch quote reveals its lines before the name and review source', async ({p
     await expect(quote.locator('.koch-hero-reveal-line')).toHaveCount(0);
 });
 
-test('Koch photo banner follows the pointer and zooms further on link hover', async ({page,isMobile}) => {
+test('Koch CTA reveals the title lines before fading the link', async ({page}) => {
+    const home = new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href;
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(home);
+    const cta = page.locator('.koch-cta-copy').filter({hasText:'Vandaag aandacht'});
+    await cta.evaluate(element => element.scrollIntoView({block:'center',behavior:'instant'}));
+    const timing = await cta.evaluate(async element => {
+        const title = element.querySelector('h2');
+        const link = element.querySelector('a');
+        if (!title.querySelector('.koch-hero-reveal-line')) {
+            await new Promise(resolve => {
+                const observer = new MutationObserver(() => { observer.disconnect(); resolve(); });
+                observer.observe(title, {childList:true});
+            });
+        }
+        const lines = [...title.querySelectorAll('.koch-hero-reveal-line > span')];
+        const last = lines.at(-1).getAnimations()[0].effect.getTiming();
+        const fade = link.getAnimations()[0].effect;
+        return {count:lines.length, titleEnd:last.delay + last.duration, delay:fade.getTiming().delay,
+            opacity:fade.getKeyframes().map(frame => frame.opacity)};
+    });
+    expect(timing.count).toBeGreaterThan(0);
+    expect(timing.delay).toBeGreaterThan(timing.titleEnd);
+    expect(timing.opacity).toEqual(['0','1']);
+    await expect(cta.locator('a')).toHaveCSS('opacity','1');
+    await expect(cta.locator('.koch-hero-reveal-line')).toHaveCount(0);
+});
+
+test('Koch photo banner follows the scroll at a fixed size, including on link hover', async ({page,isMobile}) => {
     const home = new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href;
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto(home);
     const banner = page.locator('.koch-photo-banner.has-image').first();
-    const photo = banner.locator(':scope > img');
+    const media = banner.locator('.koch-banner-media');
+    const photo = media.locator(':scope > img');
     await banner.evaluate(element => element.scrollIntoView({block:'center',behavior:'instant'}));
     if (isMobile) {
-        await expect(photo).toHaveCSS('transform','none');
+        await expect(media).toHaveCSS('transform','none');
         return;
     }
     const viewport = await banner.boundingBox();
     const copy = banner.locator('.koch-banner-copy');
     const initial = await copy.boundingBox();
-    await expect(photo).toHaveCSS('transform','matrix(1.06, 0, 0, 1.06, 0, 0)');
+    await expect(media).toHaveCSS('animation-name','koch-banner-parallax');
+    const initialPhoto = await photo.boundingBox();
+    const initialTransform = await media.evaluate(element => getComputedStyle(element).transform);
     await page.mouse.move(viewport.x+viewport.width*.95,viewport.y+viewport.height*.75);
-    await expect.poll(()=>photo.evaluate(element => parseFloat(getComputedStyle(element).translate))).toBeGreaterThan(18);
+    await expect(media).toHaveCSS('transform',initialTransform);
     expect(await copy.boundingBox()).toEqual(initial);
     await copy.locator('a').hover();
-    await expect(photo).toHaveCSS('transform','matrix(1.145, 0, 0, 1.145, 0, 0)');
-    await page.emulateMedia({reducedMotion:'reduce'});
+    const hoveredPhoto = await photo.boundingBox();
+    expect(hoveredPhoto.width).toBeCloseTo(initialPhoto.width);
+    expect(hoveredPhoto.height).toBeCloseTo(initialPhoto.height);
+    expect(await photo.evaluate(element => element.getAnimations().some(animation => animation instanceof CSSTransition))).toBe(false);
+    await banner.evaluate(element => element.scrollIntoView({block:'center',behavior:'instant'}));
+    const photoOffset = () => media.evaluate(element => element.getBoundingClientRect().top - element.parentElement.getBoundingClientRect().top);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const centeredOffset = await photoOffset();
+    await page.evaluate(() => window.scrollBy({top:180,behavior:'instant'}));
+    await expect.poll(photoOffset).toBeGreaterThan(centeredOffset + 10);
+    await expect(photo).toHaveCSS('animation-name','none');
+    const reflection = media.locator('.koch-banner-reflection');
+    await expect(reflection).toHaveCSS('animation-name','none');
+    expect((await reflection.boundingBox()).y).toBeCloseTo((await photo.boundingBox()).y);
     await expect(photo).toHaveCSS('transform','none');
-    await expect(photo).toHaveCSS('translate','none');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(media).toHaveCSS('transform','none');
 });
 
 test('takeover subject rows rise in sequence while their links stay in place', async ({page}, testInfo) => {
@@ -80,7 +190,16 @@ test('takeover subject rows rise in sequence while their links stay in place', a
         const content = menu.querySelector('.koch-takeover-content');
         const tiles = [...menu.querySelectorAll('.koch-menu-area')].map(tile => ({
             frame: Boolean(effect(tile)),
-            parts: [...tile.children].map(effect),
+            parts: [...tile.children].map(part => {
+                const { effect } = part.getAnimations()[0];
+                const start = effect.getKeyframes()[0];
+                return {
+                    delay: effect.getTiming().delay,
+                    duration: effect.getTiming().duration,
+                    opacity: start.opacity,
+                    transform: start.transform,
+                };
+            }),
         }));
         menu.querySelector('[data-koch-area="erfrecht"]').focus();
         const panel = menu.querySelector('[data-koch-panel="erfrecht"]');
@@ -112,7 +231,7 @@ test('takeover subject rows rise in sequence while their links stay in place', a
     expect(animation.tiles).toHaveLength(4);
     animation.tiles.forEach((tile, index) => {
         expect(tile.frame).toBe(false);
-        expect(tile.parts).toEqual(Array(2).fill({delay: 35 + index * 55, moves: false}));
+        expect(tile.parts).toEqual(Array(2).fill({delay: 20 + index * 45, duration: 520, opacity: '0.34', transform: 'translateY(10px)'}));
     });
     expect(animation.rows.length).toBeGreaterThan(1);
     animation.rows.forEach((row, index) => {
@@ -126,6 +245,7 @@ test('takeover subject rows rise in sequence while their links stay in place', a
     const menu=page.locator('[data-koch-menu]');
     const tile=menu.locator('[data-koch-area="onroerend-goed"]');
     const text=tile.locator('span').last();
+    await expect(text).toHaveCSS('transform','none');
     const initialTop=(await text.boundingBox()).y;
     await tile.hover();
     await expect(menu).toHaveAttribute('data-active-area','onroerend-goed');
@@ -456,8 +576,8 @@ test('Koch About uses the hero fade and draws the Contactgegevens underline',asy
     await page.goto(new URL('/',JSON.parse(fs.readFileSync(statePath)).pages.long).href);
     await page.locator('[data-takeover-open="about"]').click();
     const menu=page.locator('[data-koch-menu]');
-    const active=menu.locator('[data-koch-about-panel] .is-preview-active');
-    const underline=await active.evaluate(row=>{
+    const firstLink=menu.getByRole('link',{name:'Over Koch',exact:true});
+    const underline=await firstLink.evaluate(row=>{
         const animation=row.getAnimations().find(item=>'--koch-menu-row-rise' in item.effect.getKeyframes()[0]);
         animation.pause();
         animation.currentTime=0;
@@ -474,7 +594,7 @@ test('Koch About uses the hero fade and draws the Contactgegevens underline',asy
     });
     expect(underline.anchorBackground).toBe('none');
     expect(underline.lineBackground).toMatch(/^linear-gradient/);
-    expect(underline.size).toBe('100% 2px');
+    expect(underline.size).toBe('0px 2px');
     expect(underline.offset).toBe('matrix(1, 0, 0, 1, 0, 36)');
     expect(underline.offset).toBe(underline.labelOffset);
     const current=menu.locator('[data-koch-preview-current] img');

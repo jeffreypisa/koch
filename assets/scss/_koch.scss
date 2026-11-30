@@ -76,7 +76,7 @@
  .section-koch_banner {padding:0;}
  .section-koch_banner>.container {max-width:none;padding:0;border:0;}
  .koch-photo-banner {position:relative;overflow:hidden;}
- .koch-photo-banner>img {display:block;width:100%;max-height:none;object-fit:cover;}
+ .koch-banner-media>img {display:block;width:100%;max-height:none;object-fit:cover;}
  .koch-banner-copy {
   position:relative;
   padding:1.5rem 36px 2rem;
@@ -92,16 +92,14 @@
    --koch-banner-photo-inset:27.5%;
    min-height:clamp(27.5rem, 49.1vw, 44.25rem);
   }
-  .koch-photo-banner.has-image>img,
+  .koch-banner-media {position:absolute;inset:0;overflow:hidden;}
+  .koch-banner-media>img,
   .koch-banner-reflection {
    position:absolute;
    inset-block:0;
    left:var(--koch-banner-photo-inset);
    height:100%;
   }
-  // Scale both sides around the mirrored seam.
-  .koch-photo-banner.has-image > img,
-  .koch-banner-reflection > img {transform-origin:left center;}
   .koch-banner-reflection {
    width:100%;
    transform:scaleX(-1);
@@ -158,14 +156,12 @@
    pointer-events:none;
    z-index:-1;
   }
-  .koch-quote-shape::before {
-   content:'';
+  .koch-quote-curve {
    position:absolute;
    top:50%;
    left:50%;
    width:var(--koch-curve-height);
-   aspect-ratio:708.525/743.824;
-   background:url('../images/figma/koch-quote-curve.svg') no-repeat center / contain;
+   height:auto;
    transform:translate(-50%, -50%) rotate(-90deg);
   }
   .koch-quote-shape::after {
@@ -175,6 +171,8 @@
    inset-inline-end:100%;
    width:50vw;
    border-block:1px solid var(--koch-ink);
+   border-block-start-width:var(--koch-strip-top-rule-width, 1px);
+   --koch-line-animation: koch-draw-across;
   }
  }
  .section-koch_locaties {background:#f3f3f3;}

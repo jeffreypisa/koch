@@ -5,7 +5,7 @@ use Timber\Timber;
 final class Sections {
     public function __construct() {
         add_filter('timber/twig',static function($twig){
-            foreach(['section_attributes'=>'attributes','section_rows'=>'prepare','section_design'=>'design','collection_columns'=>'columns'] as $name=>$method)$twig->addFunction(new \Twig\TwigFunction($name,[self::class,$method]));
+            foreach(['section_attributes'=>'attributes','section_rows'=>'prepare','section_design'=>'design'] as $name=>$method)$twig->addFunction(new \Twig\TwigFunction($name,[self::class,$method]));
             return $twig;
         });
         add_filter('timber/context',static function($context){$context['hero_design']=self::design('hero');return $context;});
@@ -31,7 +31,6 @@ final class Sections {
         $value['surface']=$background==='transparent'?$page:$background;
         $value['interrupted']=!empty($value['background_media'])||!empty($value['overlay']);
         $value['gap_pixels']=['compact'=>16,'standard'=>24,'roomy'=>40][$value['gap']??'standard']??24;
-        $value['columns']=max(1,min(6,(int)($value['columns']??3)));
         if(!in_array($value['card_surface']??'',array_merge($surfaces,['auto','transparent']),true))$value['card_surface']='auto';
         return $value;
     }
@@ -40,11 +39,6 @@ final class Sections {
         if($design['interrupted'])$html.=' data-section-background-media';
         if(!$design['spacing'])$html.=' data-section-spacing="none"';
         return $html.' style="--collection-gap:'.(int)$design['gap_pixels'].'px"';
-    }
-    public static function columns($items,int $columns=3): int {
-        $count=is_countable($items)?count($items):0;
-        // A deliberate pair fills its row; an incomplete last row in a larger set does not stretch.
-        return $count===2&&$columns===3?2:max(1,min(6,$columns));
     }
     public static function meaningful(string $html): bool {
         return trim(html_entity_decode(wp_strip_all_tags($html),ENT_QUOTES|ENT_HTML5,'UTF-8')," \t\n\r\0\x0B\xc2\xa0")!=='' || preg_match('/<(?:img|iframe|video|audio|table)\b/i',$html)===1;
@@ -68,10 +62,6 @@ final class Sections {
             if(!is_string($type)||!preg_match('/^[a-z0-9_]+$/D',$type)||!is_file(get_template_directory().'/views/sections/'.$type.'.twig'))continue;
             $design=self::design($type,(array)($row['_design']??[]));
             $row['design']=$design;
-            if($type==='collectie'){
-                $row['items']=Content::collection($row);
-                if(!$row['items']&&($row['leeg']??'hide')!=='message')continue;
-            }
             if($type==='accordion'){
                 $row['items']=self::visible_items($row);
                 if(!$row['items'])continue;

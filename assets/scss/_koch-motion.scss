@@ -8,6 +8,31 @@
  .koch .card:hover,.koch .koch-location:hover {z-index:1;box-shadow:0 16px 36px #3b3f401f,0 3px 8px #3b3f400f;}
 }
 @media (prefers-reduced-motion:no-preference) {
+ [data-koch-line-draw] {
+  &::before, &::after {
+   animation:var(--koch-line-animation, none) linear;
+  }
+  &::before {
+   animation-duration:var(--koch-line-before-duration, .85s);
+   --koch-line-above:var(--koch-line-before-above, 0%);
+  }
+  &::after {
+   animation-duration:var(--koch-line-after-duration, .85s);
+   --koch-line-above:var(--koch-line-after-above, 0%);
+  }
+  @include media-breakpoint-up(lg) {
+   > .koch-quote-curve path {
+    animation:koch-draw-curve var(--koch-curve-duration, 1.35s) linear var(--koch-curve-delay, 0s);
+   }
+  }
+  &[data-koch-line-draw="waiting"] {
+   &::before, &::after, > .koch-quote-curve path {animation-play-state:paused;}
+  }
+ }
+ [data-koch-rail-draw]::after {
+  animation:koch-draw-rail var(--koch-rail-duration, .65s) linear var(--koch-rail-delay, 0s);
+ }
+ [data-koch-rail-draw="waiting"]::after {animation-play-state:paused;}
  .koch-takeover {transition:opacity .32s ease,visibility .32s ease;}
  .koch-takeover:before,.koch-takeover .koch-menu-details {transition:background-color .46s ease;}
  .koch .koch-area-nav a {@include koch-hover-transition(background-size,color);}
@@ -18,11 +43,25 @@
   .koch .card:hover>.overflow-hidden img,.koch .koch-location:hover>.overflow-hidden img {transform:scale(1.035);}
  }
 }
+@keyframes koch-draw-rail {
+ // Keep the right border visible throughout the left border's reveal.
+ from {clip-path:polygon(0 0, 100% 0, 100% 100%, calc(100% - 1px) 100%, calc(100% - 1px) 0, 0 0);}
+ to {clip-path:polygon(0 0, 100% 0, 100% 100%, calc(100% - 1px) 100%, calc(100% - 1px) 100%, 0 100%);}
+}
+@keyframes koch-draw-across {
+ // Preserve any horizontal stroke above the initial viewport.
+ from {clip-path:polygon(0 0, 100% 0, 100% var(--koch-line-above), 0 var(--koch-line-above), 0 100%, 0 100%);}
+ to {clip-path:polygon(0 0, 100% 0, 100% var(--koch-line-above), 100% var(--koch-line-above), 100% 100%, 0 100%);}
+}
+@keyframes koch-draw-curve {
+ from {stroke-dasharray:1;stroke-dashoffset:1;}
+ to {stroke-dasharray:1;stroke-dashoffset:0;}
+}
 .koch-hero-image-reveal {height:100%;overflow:hidden;}
 .koch-portrait-frame,.koch-portrait-mask {overflow:hidden;}
 
-[data-hero-reveal-text],[data-review-reveal-text] {position:relative;}
-.koch-hero-text.is-revealing,[data-review-reveal-text] > .is-revealing {opacity:0;}
+[data-hero-reveal-text],[data-review-reveal-text],[data-koch-cta-reveal] {position:relative;}
+.koch-hero-text.is-revealing,:is([data-review-reveal-text],[data-koch-cta-reveal]) > .is-revealing {opacity:0;}
 .koch-hero-reveal-line {
  position:absolute;
  inset-inline:0;

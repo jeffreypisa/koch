@@ -17,6 +17,20 @@ De desktoplink ‘Leer ons kennen’ in de hero volgt Figma 5:3228 met Source Sa
 
 ## Beelden en opbouw
 
+In een Tekst-strook gebruikt de knop na een afsluitende lijst dezelfde tussenruimte als de tekstblokken erboven.
+
+De strook Tekst naast grote foto sluit boven en onder direct aan op aangrenzende stroken. De tekstruimte zit binnen het gekleurde vlak.
+
+Vanaf 992 px deelt een korte foto met actie direct boven een Tekst en beeld-strook met beeld rechts de middenlijn op 50% met het grijze beeldvlak. De uitsnede van de actiefoto behoudt de verhouding 732:229.
+
+Doorlopende decoratieve lijnen tekenen zich één keer wanneer hun hero of strook in beeld komt. De linker kaderlijn loopt van boven naar beneden en beweegt per strook om de beurt, zodat de delen als één lijn lezen. De rechter kaderlijn is direct zichtbaar. Horizontale lijnen lopen van links naar rechts en de halve cirkel volgt het oorspronkelijke SVG-pad. De snelheid is 950 CSS-pixels per seconde. Bij verminderde beweging en zonder JavaScript zijn alle lijnen meteen volledig zichtbaar.
+
+Bij openen op een anker of herstel van een scrollpositie zijn de lijndelen boven de viewport al getekend. Doorlopende lijnen tekenen vanaf de bovenrand verder.
+
+Bij snel omlaag scrollen blijven de lijnen van gepasseerde stroken afgetekend, ook bij een sprong over meerdere stroken.
+
+De fotobanner verschuift tijdens het scrollen van −5% naar +5% van de beeldhoogte. Eén CSS-transform beweegt de gezamenlijke laag met foto en spiegelbeeld, vanaf halverwege binnenkomst tot halverwege vertrek. Extra beeldhoogte houdt de banner gevuld over de volledige beweging. De foto houdt een vaste grootte, ook bij hover op de link. Het glasvlak en de tekst volgen de normale paginaopbouw. De parallax geldt vanaf het `md`-breakpoint in browsers met ondersteuning voor scrollgestuurde CSS-animaties en staat uit bij verminderde beweging. De titel van de korte CTA gebruikt de bestaande regelanimatie. De link fadet in zodra de laatste titelregel is verschenen.
+
 Originele Figma-assets worden lokaal gedownload en foto's in de eigen mediabibliotheek geïmporteerd. Geen demo-media. Hoofdbeeld: koch-hero, 709:541, geregistreerd 1400×1068. Foto-/paginastrip koch-banner 2:1, 1800×900; portret koch-portret 3:4, 900×1200; locatie/kaarten blanco-card 3:2. Alle foto's via de bestaande image-helper en cropketen. Logo's behouden hun SVG-geometrie. Mobiele vertaling stapelt beeld en tekst; geen apart mobiel Figma-frame aangetroffen in de aangeleverde pagina.
 
 Gedeelde Sections-keten en bestaande menu-/filter-/slider-/galerijtechniek behouden. Nieuwe stroken zijn inhoudsvelden, Twig en noodzakelijke SCSS. De homepage heeft geen verzonnen nieuwsartikelen of recensies. Tijdelijke Figma-teksten worden vervangen door beschrijvende concepttekst; formele inhoud blijft vóór productie te beoordelen.
@@ -295,7 +309,7 @@ Horizontale scheidingen horen bij de geïllustreerde stroken van rechtsgebiedpag
 
 De homepage-tabs centreren de rechtsgebiednamen zonder pijlen volgens Figma 121:7757. De onderwerplinks gebruiken de gedraaide originele chevron uit 1:3088. De overzichtslink gebruikt de horizontale Figma-pijl uit 1:3108.
 
-In ‘Over ons’ loopt het halftransparante vlak op desktop over de menufoto tot aan de rechter rasterlijn (Figma 95:11596 en 95:11688). De preview gebruikt eerst de uitgelichte afbeelding van een openbare bestemmingspagina, daarna haar hero-afbeelding en ten slotte de bestaande menufoto. Alleen bij hover of toetsenbordfocus op desktop vraagt de browser een extra foto op. De bestaande beeldrol 382:461 en responsive beeldhelper blijven leidend.
+In ‘Over ons’ loopt het halftransparante vlak op desktop over de menufoto tot aan de rechter rasterlijn (Figma 95:11596 en 95:11688). De preview gebruikt eerst de uitgelichte afbeelding van een openbare bestemmingspagina, daarna haar hero-afbeelding en ten slotte de bestaande menufoto. Op desktop toont het submenu standaard de foto van de eerste sublink en laadt het andere foto’s bij muishover. De bestaande beeldrol 382:461 en responsive beeldhelper blijven leidend.
 
 De ronde strook gebruikt de reviewtekst, naam en bron van Figma 28:21517, 28:21516 en 28:21515. Het citaat staat in de bestaande WordPress-inhoudsvelden naast de inleiding en link.
 
@@ -317,7 +331,7 @@ De desktop-FAQ volgt Figma 117:5937 met een doorlopende lijn onder de hero, rech
 
 ## Over ons-menu, geschiedenis en collecties
 
-Op desktop openen de twee tekstopeners in de header hun bestaande takeoverpaneel nadat de muis 250 ms stilstaat. ‘Over ons’ begint met de foto van ‘Over Koch’. De submenu’s gebruiken Source Sans Pro Regular op 16 px en de hoofdnavigatie Source Sans Pro Light. Actieve links zijn wit. Inactieve links houden meer contrast dan de 20% witte Figma-lagen 95:11602 en 95:11609.
+Op desktop openen de twee tekstopeners in de header hun bestaande takeoverpaneel nadat de muis 250 ms stilstaat. ‘Over ons’ begint met de foto van ‘Over Koch’. De submenu’s gebruiken Source Sans Pro Regular op 16 px en de hoofdnavigatie Source Sans Pro Light. Sublinks lichten op bij muishover en hebben een zichtbare toetsenbordfocus. De neutrale linkkleur houdt meer contrast dan de 20% witte Figma-lagen 95:11602 en 95:11609.
 
 Geschiedenis 117:6578 en mobiel 228:6214 gebruiken Scope One voor de titels en Source Sans Pro voor de jaartallen. De actieve kaart blijft in het midden en de jaarkeuze volgt de slider. De onderkanten van de tekstvlakken lijnen uit. Op desktop kan een vierde titelregel naar boven uitgroeien binnen de kaart. De pijlen zijn de oorspronkelijke Figma-assets en liggen midden op de onderbroken verticale lijnen.
 
@@ -344,6 +358,8 @@ De mobiele homepage volgt voor de horizontale uitlijning Figma 155:6435, 166:686
 Contact (1:1893) heeft één horizontale lijn onder de hero en één tussen het formulier en de locaties. De desktoplijnen blijven bij de buitenmaat uitgelijnd en de binnenste lijnen volgen de locatiekaarten tot de grijze achtergrond. De standaard paginahero deelt de onderlijn. Mobiel blijven de horizontale scheidingen zichtbaar zonder het verticale desktopraster. Home en Zoeken volgen hun eigen hero-opbouw.
 
 De desktopovergangen rond het formulier volgen Contact, Home (1:2856), Over ons (1:1710), het kennisarchief (1:4004) en de rechtsgebiedframes (1:3498 en 1:3759). De horizontale scheiding tussen rechtsgebiedonderwerpen volgt de stroken, ongeacht het beeldformaat. Kennis- en teamkaarten delen de dunne neutrale omranding. In een kennisartikel (1:1357) volgen beide lijnen rond de titel het artikelraster. Op de 404 (1:1101) lopen de twee horizontale lijnen in wit over groen en in grijs door op het tekstvlak.
+
+Elke formulierstrook sluit op alle schermformaten af met een schermbrede lijn van 1 px. Bij een gedeelde strookgrens tekent de formulierstrook die lijn één keer.
 
 Voor mobiele pagina’s zonder eigen Figma-frame volgen de lijnen de gedeelde mobiele kantlijn en de getoonde mobiele componenten. Zie docs/FIGMA-PAGINAS.md voor de koppeling van pagina’s en frames.
 
@@ -373,7 +389,7 @@ Op gebruikersverzoek schuiven het label, de titel en de introductie van onderaf 
 
 ## Hero en takeovermenu — 29 november 2026
 
-De eerste homefoto begint 9% ingezoomd en zoomt tijdens de onthulling rustig uit tot de normale uitsnede. De takeover gebruikt bij ‘Over ons’ 160 ms aanwijstijd voor ‘Onze rechtsgebieden’. De fotovoorvertoning wisselt zodra de muis 220 ms stilstaat op een link onder ‘Over ons’. Toetsenbordfocus kiest de foto direct. De sluitknop gebruikt dezelfde dunne lijn als de hamburger en de rechtsgebiediconen blijven op hun plek.
+De eerste homefoto begint 9% ingezoomd en zoomt tijdens de onthulling rustig uit tot de normale uitsnede. De takeover gebruikt bij ‘Over ons’ 160 ms aanwijstijd voor ‘Onze rechtsgebieden’. De fotovoorvertoning wisselt zodra de muis 220 ms stilstaat op een link onder ‘Over ons’. Zodra de muis de link verlaat, keert de eerste foto terug. De sluitknop gebruikt dezelfde dunne lijn als de hamburger en de rechtsgebiediconen blijven op hun plek.
 
 Vanaf tablet wordt de geselecteerde tegel van links naar rechts gevuld. Achtergrond, tekst en tegelicoon wisselen op dezelfde rand van kleur. De grote rechterkolom verloopt in 460 ms naar de nieuwe kleur. Bij verminderde beweging verschijnt de gekozen kleur direct.
 
@@ -445,6 +461,10 @@ Het citaat naast ‘Alles begint met uw verhaal’ gebruikt dezelfde regelanimat
 
 De 17 gebruikte strooktypen staan op de private Stroken-pagina. Call to action, Contact, Galerij, Kaarten en Rechtsgebieden hadden alleen daar een voorbeeld. Hun strookdefinities en templates zijn verwijderd. De bestaande Collectie, Korte foto met actie, Kantoorlocaties en Uitgelicht rechtsgebied blijven beschikbaar.
 
+Vanaf 3.0.0 toont Stroken 14 typen. Tekst met beeld geeft afbeeldingen een optioneel bijschrift en een positie links of rechts op desktop. Standaard volgt de bestaande opstelling van het thema. De twee Figma-grafieken gebruiken deze strook met de oorspronkelijke SVG’s en hun bestaande posities. De team- en kennisoverzichten gebruiken hun eigen archieftemplates.
+
+Sinds 3.0.2 kleurt de reviewnaam bij aanwijzen, toetsenbordfocus of selectie. Bij een afbeelding rechts begint het lichtgrijze vlak van Tekst met beeld halverwege de strook. Op Over ons schuift het cijferblok naar het Figma-raster en sluit de horizontale scheiding aan op de rechter kantlijn. De mobiele versie behoudt de volgorde cijfers, daarna tekst, met de Scope One-cijfers uit het mobiele frame.
+
 Pagina’s, kennisartikelen en teamleden gebruiken Stroken in het beheer. De gewone editor is op die bewerkschermen weggehaald. De groep Hero beheert tekst, de uitgelichte afbeelding levert het beeld. De homepage behoudt een apart ingestelde Home hero afbeeldingenslider. Stroken toont alle 22 in dit project beschikbare typen alfabetisch in een private WordPress-voorbeeldpagina. De tekst in de footeractiebalk en de tekst onder het logo zijn apart invoerbaar.
 
 ## Zoekstart en 404-inhoud — 1.25.19–1.25.20
@@ -452,3 +472,7 @@ Pagina’s, kennisartikelen en teamleden gebruiken Stroken in het beheer. De gew
 Het zoekveld opent zonder resultaten. Na invoer toont de zoekpagina de passende resultaten of de melding voor een zoekterm zonder treffers. Het wissen van de invoer herstelt de lege start.
 
 Figma-frame 1:1101 gebruikt de kop ‘Je bent beland op een pagina die niet bestaat.’ en de link ‘Ga terug naar de homepage’. De foutpagina en Website-inhoud gebruiken dezelfde standaardteksten. Een ingevulde toelichting verschijnt onder de titel.
+
+## Opkomst rechtsgebieden in het menu
+
+Op tablet en desktop komen het icoon en label van elke tegel samen op met een zachte fade en 10 px beweging. De vier tegels beginnen kort na elkaar. Het raster en de klikvlakken blijven op hun plek. Bij toetsenbordfocus is de betreffende tegel direct volledig zichtbaar. Bij verminderde beweging verschijnt het hele raster direct.

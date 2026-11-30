@@ -1,6 +1,6 @@
 .koch {
  .koch-page-hero .koch-label,
- &:not(.area-algemeen) :is(.section-tekst_beeld,.koch-circle-copy,.koch-graph,.koch-facts-copy,.koch-faq) .koch-label {
+ &:not(.area-algemeen) :is(.section-tekst_beeld,.koch-circle-copy,.koch-media-figure-row,.koch-facts-copy,.koch-faq) .koch-label {
   color:var(--koch-accent-label,var(--koch-accent));
  }
  &.koch-area-page.area-ondernemingsrecht .koch-illustration.order-lg-1 img[src$='.svg'] {transform:scaleX(-1);}
@@ -17,17 +17,71 @@
   .koch-form-content {max-width:25.5rem;}
  }
  .koch-page-hero.has-image>.container {padding-inline:0;}
- .koch-facts {min-height:323px;}
- .koch-facts-copy .rich-text {max-width:432px;line-height:1.875;}
- .koch-facts-values>div {padding:1.5rem 0;border-bottom:1px solid #999;}
- .koch-facts-values>div:nth-last-child(-n+2) {border-bottom:0;}
- .koch-facts-values dd {font-size:clamp(2.5rem,5.5vw,5rem);line-height:1.2;white-space:nowrap;}
- .koch-facts-values dt {color:var(--koch-accent);}
- .koch-graph figure {max-width:528px;margin-inline:auto;}
- .koch-graph img {width:auto;height:auto;max-width:100%;max-height:none;}
- .section-koch_grafiek_ring figure {max-width:340px;}
- .koch-graph figcaption {margin-top:2rem;font-size:.875rem;}
- .section-koch_grafiek_ring {border-top:1px solid #aaa;}
+ .koch-facts {
+  --koch-facts-ink:#5a5b62;
+ }
+ .koch-facts-copy .rich-text {
+  max-width:30.4375rem;
+  font-weight:300;
+  line-height:1.75;
+  > p:first-child {font-weight:400;}
+ }
+ .koch-facts-values {
+  > div {
+   display:flex;
+   flex-direction:column-reverse;
+   padding-block:1.25rem;
+   border-block-end:1px solid var(--koch-facts-ink);
+  }
+  > :last-child {border-block-end:0;}
+  dd {
+   margin:0;
+   color:var(--koch-facts-ink);
+   font-size:clamp(2.5rem,5.56vw,5rem);
+   font-weight:300;
+   line-height:1.2;
+   overflow-wrap:anywhere;
+  }
+  dt {color:var(--koch-accent);font-size:1rem;font-weight:600;line-height:1.375;text-transform:uppercase;}
+ }
+ @include media-breakpoint-up(md) {
+  .koch-facts-values > :nth-child(odd):nth-last-child(-n+2) {border-block-end:0;}
+ }
+ @include media-breakpoint-between(md, lg) {
+  .section-koch_cijfers > .container {padding-inline:0;}
+  .koch-facts {
+   --bs-gutter-x:0;
+  }
+  .koch-facts-copy {padding-inline:var(--koch-content-padding);}
+  .koch-facts-values {padding-inline-start:var(--koch-content-padding);}
+ }
+ @include media-breakpoint-up(lg) {
+  .section-tekst_beeld:has(.koch-text-image-right) {
+   background-image:linear-gradient(to right, transparent 50%, #fbfbfb 50%);
+  }
+  .section-koch_cijfers {
+   padding-block-end:5.75rem;
+   > .container {padding-inline:0;}
+  }
+  .koch-facts {
+   --bs-gutter-x:0;
+   --bs-gutter-y:0;
+  }
+  .koch-facts-copy {padding-inline:min(7vw,6.3125rem) .75rem;}
+  .koch-facts-values {
+   padding-inline-start:min(6.25vw,5.625rem);
+   > div {padding-block:clamp(2.75rem,5vw,4.5rem) 2.875rem;}
+   > :nth-child(-n+2) {padding-block-start:1rem;}
+   > :nth-child(odd) {width:44.7%;}
+   > :nth-child(even) {width:55.3%;}
+   > :nth-child(odd):nth-last-child(-n+2), > :last-child {padding-block-end:0;}
+   dd {line-height:.95;}
+  }
+ }
+ .koch-media-figure-row figure {width:max-content;max-width:min(100%,528px);margin-inline:auto;}
+ .koch-media-figure-row img {width:auto;height:auto;max-width:100%;max-height:none;}
+ .koch-media-figure-row figcaption {margin-top:2rem;font-size:.875rem;}
+ .section-tekst_beeld:has(.koch-media-figure-row) + .section-tekst_beeld:has(.koch-media-figure-row) {border-block-start:1px solid #aaa;}
  .section-koch_geschiedenis {background:#f3f3f3;overflow:hidden;padding-top:54px;padding-bottom:0;}
  .section-koch_geschiedenis>.container {padding-inline:36px;}
  .koch-history .swiper-initialized .swiper-slide {opacity:.3;transition:opacity .5s ease;}
@@ -226,6 +280,7 @@
   }
  }
  .koch-faq {max-width:1024px;margin-inline:auto;}
+ .section-koch_tekst_foto[data-section-spacing='none'] {padding-block:0;}
  .section-koch_tekst_foto>.container {max-width:none;padding:0;border:0;}
  .koch-text-photo {background:#6b7070;color:white;}
  .koch-text-photo-copy {padding:5rem max(36px,calc((100vw - 1050px)/2));padding-right:5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
@@ -340,15 +395,23 @@
   .koch-map-markers:before {top:6.7%;}
   .koch-map-markers:after {top:65.5%;}
   .koch-page-hero .lead,.koch-article-body .lead {font-size:16px;line-height:24px;}
-  .koch-facts {--bs-gutter-x:0;--bs-gutter-y:1.75rem;min-height:0;}
+  .koch-facts {--bs-gutter-x:0;--bs-gutter-y:1.75rem;}
+  .koch-facts-copy {order:2;}
+  .koch-facts-copy .rich-text {line-height:1.5;}
+  .koch-facts-values {
+   order:1;
+   margin-inline:0;
+   padding-inline:0;
+   > div {width:100%;padding-block:.9375rem;}
+   > :not(:last-child) {border-block-end:1px solid color-mix(in srgb,var(--koch-accent) 62%,white);}
+   dd {font:400 2.25rem/2rem $headings-font-family;}
+   dt {font-size:.875rem;font-weight:700;line-height:1.375rem;}
+  }
   .koch-text-photo-copy {padding:3rem var(--koch-mobile-content-gutter);}
   .koch-text-photo-image img {height:auto;}
-  .koch-facts-values>div {border-bottom:1px solid var(--koch-accent)!important;padding:.625rem 0;}
   .koch-page-hero.has-image .koch-page-hero-copy {padding-inline:var(--koch-mobile-content-gutter);}
-  .koch-facts-values>div:last-child {border-bottom:0!important;}
-  .koch-facts-values dd {font-size:32px;white-space:normal;overflow-wrap:anywhere;}
-  .koch-graph {--bs-gutter-y:2rem;}
-  .koch-graph figure {max-width:100%;}
+  .koch-media-figure-row {--bs-gutter-y:2rem;}
+  .koch-media-figure-row figure {max-width:100%;}
   .section-koch_geschiedenis {background:#fff;padding-top:2rem;}
   .koch-history .section-intro {max-width:none;margin-inline:0;text-align:left!important;border-bottom:1px solid #aaa;padding-bottom:1rem;margin-bottom:1.5rem!important;}
   .koch-history .swiper-shell:has(.swiper-initialized)::before {
@@ -421,11 +484,10 @@
 }
 
 .koch.koch-topic-page {
- .section-koch_tekst_foto[data-section-spacing='none'] {padding-block:0;}
  .koch-text-photo {background:#6c6f70;}
  .koch-text-photo-copy .koch-label {color:inherit;}
- .koch-graph h2 {color:$black;}
- .koch-graph figcaption {font-size:1rem;line-height:1.75;}
+ .koch-media-figure-row h2 {color:$black;}
+ .koch-media-figure-row figcaption {font-size:1rem;line-height:1.75;}
  .koch-portrait-copy .koch-label {color:var(--koch-ink);}
  .koch-faq h2 {font-size:var(--koch-display-font-size);line-height:var(--koch-display-line-height);}
  .koch-faq-item summary {font-size:1.375rem;line-height:1.75rem;}

@@ -28,7 +28,6 @@ final class Pages {
         });
         add_filter('blanco_section_context',static function($context,$row,$index){
             $id = get_queried_object_id();
-            $context['koch_faq_design']=is_page('veelgestelde-vragen')||Site::area($id)!=='algemeen';
             if ($row['acf_fc_layout'] === 'accordion' && is_page('veelgestelde-vragen') && get_post_status($id) === 'publish' && !get_post_field('post_password', $id)) {
                 $source = self::faqSection($id);
                 if ($source && $source['index'] === $index) {

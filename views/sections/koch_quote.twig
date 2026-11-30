@@ -1,7 +1,11 @@
 {% if koch_review %}
     {% include 'sections/koch_review.twig' %}
 {% else %}
-    <div class="koch-quote-shape" aria-hidden="true"></div>
+    <div class="koch-quote-shape" aria-hidden="true">
+        <svg class="koch-quote-curve" width="708.525" height="743.824" viewBox="0 0 708.525 743.824" fill="none">
+            <path d="M708.025 0V389.562C708.025 584.939 549.64 743.324 354.263 743.324C158.885 743.324 0.5 584.939 0.5 389.562V0" stroke="#505456" pathLength="1"/>
+        </svg>
+    </div>
     <div class="row gx-0 gy-4 gy-lg-0 align-items-center koch-quote-row">
         <div class="col-lg-6 koch-circle-copy">
             {% if section.label %}<p class="koch-label">{{ section.label }}</p>{% endif %}

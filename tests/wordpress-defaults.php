@@ -19,7 +19,7 @@ try {
  $check(post_type_supports('blanco_defaults_test','editor'),'Classic content editing support retained');
  $check(!comments_open($id) && !pings_open($id),'Comments and pings closed despite existing open status');
  $check(!post_type_supports('blanco_defaults_test','comments') && !post_type_supports('blanco_defaults_test','trackbacks'),'Comment editor controls removed');
- $check(isset(Content::types()['blanco_defaults_test']) && count(Content::collection(['berichttype'=>'blanco_defaults_test']))===1,'Site-owned types and collection queries retained');
+ $check(isset(Content::types()['blanco_defaults_test']) && get_post($id)->post_status==='publish','Site-owned public types remain available');
  $check(apply_filters('comments_array',[(object)['comment_content'=>'hidden']],$id)===[],'Existing comments never rendered');
  $routes=rest_get_server()->get_routes();
  $check(!isset($routes['/wp/v2/posts']) && !isset($routes['/wp/v2/comments']),'REST post and comment collections unavailable');

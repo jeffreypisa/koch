@@ -2,6 +2,90 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 3.1.16 — 2026-11-30
+
+- Laat Tekst naast grote foto op alle pagina’s zonder boven- en onderpadding aansluiten op aangrenzende stroken.
+
+## 3.1.15 — 2026-11-30
+
+- Maak de ruimte tussen een afsluitende lijst en de knop in een tekststrook gelijk aan de ruimte boven de lijst.
+
+## 3.1.14 — 2026-11-30
+
+- Geef iedere formulierstrook een onderlijn en voorkom dubbele lijnen aan de grens met de volgende strook.
+
+## 3.1.13 — 2026-11-30
+
+- Toon elke accordionstrook in de Koch FAQ-opmaak, ook op de voorbeeldpagina Stroken.
+
+## 3.1.12 — 2026-11-30
+
+- Lijn een korte foto met actie uit op het grijze beeldvlak van de direct volgende Tekst en beeld-strook.
+
+## 3.1.11 — 2026-11-30
+
+- Verwijder de losse strooknamen boven de voorbeelden op de demopagina Stroken.
+
+## 3.1.10 — 2026-11-30
+
+- Animeer foto en spiegelbeeld van de fotobanner op één laag voor vloeiender scrollen.
+
+## 3.1.9 — 2026-11-30
+
+- Toon de lijnen van voorbijgescrolde stroken volledig bij terugscrollen.
+
+## 3.1.8 — 2026-11-30
+
+- Verwijder de hoverzoom van fotobanners en maak de verticale scrollparallax duidelijker.
+
+## 3.1.7 — 2026-11-30
+
+- Teken decoratieve lijnen vanaf de herstelde scrollpositie.
+
+## 3.1.6 — 2026-11-30
+
+- Vervang het volgen van de muis op fotobanners door subtiele verticale scrollparallax.
+
+## 3.1.5 — 2026-11-30
+
+- Laat de titel van de gele CTA-strook regel voor regel verschijnen en fade de link daarna in.
+
+## 3.1.4 — 2026-11-30
+
+- Laat de iconen en labels van de rechtsgebiedtegels vloeiend en kort na elkaar binnenkomen.
+
+## 3.1.3 — 2026-11-30
+
+- Teken decoratieve lijnen op constante snelheid en vertraag het inzoomen van bannerfoto’s bij hover.
+
+## 3.1.2 — 2026-11-30
+
+- Laat alleen de linker kaderlijn bewegen en teken zichtbare stroken achter elkaar.
+
+## 3.1.1 — 2026-11-30
+
+- Toon de hoverstijl van sublinks onder Over ons tijdelijk en herstel de eerste menufoto zodra de muis de link verlaat.
+
+## 3.1.0 — 2026-11-30
+
+- Animeer doorlopende decoratieve lijnen en de halve cirkel zodra ze in beeld komen.
+
+## 3.0.3 — 2026-11-30
+
+- Beheer het bijschrift van Tekst met beeld bij de afbeelding in de mediabibliotheek.
+
+## 3.0.2 — 2026-11-30
+
+- Verfijn reviewnamen, het lichte vlak achter afbeeldingen rechts en de uitlijning van de cijferstrook volgens Figma.
+
+## 3.0.1 — 2026-11-30
+
+- Gebruik Label en Primaire knop als ACF-veldnamen, vereenvoudig de Hero-titel en verwijder dubbele veldhulp.
+
+## 3.0.0 — 2026-11-30
+
+- Verwijder Collectie en breng de grafiekstroken samen in Tekst met beeld met beeldpositie en bijschrift.
+
 ## 2.0.2 — 2026-11-30
 
 - Laat het portret tijdens de onthulling vanuit een lichte zoom teruglopen naar de normale uitsnede.

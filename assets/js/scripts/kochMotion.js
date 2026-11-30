@@ -116,27 +116,195 @@ function wipeMenuTile(tile) {
     return reset;
 }
 
+function drawDecorativeLines(preference) {
+    if (preference.matches || !('IntersectionObserver' in window)) return;
+
+    const pixelsPerSecond = 950;
+    let startScroll = window.scrollY;
+    let furthestScroll = startScroll;
+    const startEdge = () => startScroll - window.scrollY;
+    const setDuration = (target, property, distance) => {
+        if (distance > 0) target.style.setProperty(property, `${distance / pixelsPerSecond}s`);
+    };
+    const pseudoTop = (target, bounds, style) => bounds.top + target.clientTop + (parseFloat(style.top) || 0);
+    const prepareRail = (target, bounds, style) => {
+        const height = parseFloat(style.height);
+        const passed = Math.max(0, startEdge() - pseudoTop(target, bounds, style));
+        if (bounds.height && passed >= height) return false;
+        setDuration(target, '--koch-rail-duration', height);
+        target.style.setProperty('--koch-rail-delay', `${-passed / pixelsPerSecond}s`);
+        return true;
+    };
+    const prepareLine = (target, bounds) => {
+        const edge = startEdge();
+        const curve = target.querySelector(':scope > .koch-quote-curve path');
+        if (curve) {
+            const matrix = curve.getScreenCTM();
+            if (!bounds.height || !matrix) return true;
+            const length = curve.getTotalLength();
+            const yAt = distance => {
+                const point = curve.getPointAtLength(distance);
+                return matrix.b * point.x + matrix.d * point.y + matrix.f;
+            };
+            if (edge >= yAt(length)) return false;
+            // The rotated path runs from the top of the strip to the bottom.
+            let passed = 0;
+            if (edge > yAt(0)) {
+                let end = length;
+                while (end - passed > .25) {
+                    const middle = (passed + end) / 2;
+                    if (yAt(middle) < edge) passed = middle;
+                    else end = middle;
+                }
+            }
+            const scale = Math.hypot(matrix.a, matrix.b);
+            setDuration(target, '--koch-curve-duration', length * scale);
+            target.style.setProperty('--koch-curve-delay', `${-passed * scale / pixelsPerSecond}s`);
+            return true;
+        }
+
+        let pending = false;
+        for (const side of ['before', 'after']) {
+            const style = getComputedStyle(target, `::${side}`);
+            if (style.content !== '""' || !style.getPropertyValue('--koch-line-animation')) continue;
+            const height = parseFloat(style.height);
+            const passed = edge - pseudoTop(target, bounds, style);
+            const percent = bounds.height && height > 0 ? Math.min(100, Math.max(0, passed / height * 100)) : 0;
+            target.style.setProperty(`--koch-line-${side}-above`, `${percent}%`);
+            setDuration(target, `--koch-line-${side}-duration`, parseFloat(style.width));
+            pending ||= percent < 100;
+        }
+        return pending;
+    };
+    const visibleRails = new Set();
+    const unpassedLines = new Set();
+    let railPlaying = false;
+    let scrollFrame = 0;
+    const hasPassed = (bounds, edge) => bounds.height > 0 && bounds.bottom <= edge;
+    const finishDrawing = target => {
+        unpassedLines.delete(target);
+        visibleRails.delete(target);
+        observer.unobserve(target);
+        delete target.dataset.kochRailDraw;
+        delete target.dataset.kochLineDraw;
+    };
+    const finishPassedLines = () => {
+        scrollFrame = 0;
+        const edge = furthestScroll - window.scrollY;
+        const passed = [...unpassedLines].filter(target => hasPassed(target.getBoundingClientRect(), edge));
+        passed.forEach(finishDrawing);
+    };
+    const rememberScroll = () => {
+        if (window.scrollY <= furthestScroll) return;
+        furthestScroll = window.scrollY;
+        if (!scrollFrame) scrollFrame = requestAnimationFrame(finishPassedLines);
+    };
+    const unobserveWhenStarted = target => {
+        if (target.dataset.kochLineDraw !== 'waiting' && target.dataset.kochRailDraw !== 'waiting') {
+            observer.unobserve(target);
+        }
+    };
+    const playNextRail = () => {
+        if (railPlaying || preference.matches) return;
+        for (const target of visibleRails) {
+            visibleRails.delete(target);
+            if (!prepareRail(target, target.getBoundingClientRect(), getComputedStyle(target, '::after'))) {
+                delete target.dataset.kochRailDraw;
+                unobserveWhenStarted(target);
+                continue;
+            }
+            target.dataset.kochRailDraw = 'playing';
+            unobserveWhenStarted(target);
+            railPlaying = true;
+            const animation = target.getAnimations({ subtree: true }).find(effect =>
+                effect.animationName === 'koch-draw-rail' && effect.effect.target === target);
+            Promise.resolve(animation?.finished).catch(() => {}).then(() => {
+                delete target.dataset.kochRailDraw;
+                railPlaying = false;
+                playNextRail();
+            });
+            break;
+        }
+    };
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (!unpassedLines.has(target)) return;
+            // A fast jump can skip a stroke without ever producing an intersection.
+            if (isIntersecting && furthestScroll > window.scrollY
+                && hasPassed(target.getBoundingClientRect(), furthestScroll - window.scrollY)) {
+                finishDrawing(target);
+                return;
+            }
+            if (target.dataset.kochRailDraw === 'waiting') {
+                if (isIntersecting) visibleRails.add(target);
+                else visibleRails.delete(target);
+            }
+            if (isIntersecting && target.dataset.kochLineDraw === 'waiting') {
+                if (prepareLine(target, target.getBoundingClientRect())) target.dataset.kochLineDraw = 'playing';
+                else delete target.dataset.kochLineDraw;
+                unobserveWhenStarted(target);
+            }
+        });
+        playNextRail();
+    });
+    const targets = document.querySelectorAll('.koch :is(.section, .koch-home-hero, .koch-page-hero, .koch-area-nav, .koch-area-feature, .koch-search-hero, .koch-error, .koch-portrait, .koch-quote-shape)');
+    targets.forEach(target => {
+        const bounds = target.getBoundingClientRect();
+        if (bounds.height && bounds.bottom <= 0) return;
+        const rail = getComputedStyle(target, '::after');
+        const hasRail = rail.content === '""' && rail.getPropertyValue('--koch-line-rail')
+            && rail.borderLeftColor !== 'rgba(0, 0, 0, 0)' && prepareRail(target, bounds, rail);
+        if (prepareLine(target, bounds)) target.dataset.kochLineDraw = 'waiting';
+        if (hasRail) target.dataset.kochRailDraw = 'waiting';
+        if (!target.hasAttribute('data-koch-line-draw') && !hasRail) return;
+        unpassedLines.add(target);
+        observer.observe(target);
+    });
+
+    window.addEventListener('scroll', rememberScroll, { passive: true });
+    const resumeDrawing = event => {
+        if (!event.persisted) return;
+        requestAnimationFrame(() => {
+            startScroll = window.scrollY;
+            furthestScroll = Math.max(furthestScroll, startScroll);
+            for (const target of unpassedLines) {
+                const bounds = target.getBoundingClientRect();
+                if (hasPassed(bounds, furthestScroll - startScroll)) {
+                    finishDrawing(target);
+                    continue;
+                }
+                if (target.dataset.kochRailDraw === 'waiting' && !prepareRail(target, bounds, getComputedStyle(target, '::after'))) {
+                    visibleRails.delete(target);
+                    delete target.dataset.kochRailDraw;
+                }
+                if (target.dataset.kochLineDraw === 'waiting' && !prepareLine(target, bounds)) {
+                    delete target.dataset.kochLineDraw;
+                }
+                unobserveWhenStarted(target);
+            }
+        });
+    };
+    window.addEventListener('pageshow', resumeDrawing);
+    preference.addEventListener('change', () => {
+        window.removeEventListener('pageshow', resumeDrawing);
+        window.removeEventListener('scroll', rememberScroll);
+        cancelAnimationFrame(scrollFrame);
+        observer.disconnect();
+        unpassedLines.forEach(finishDrawing);
+    }, { once: true });
+}
+
 // Optional enhancements leave the underlying content available without motion.
 export function kochMotion() {
     if (!document.body.classList.contains('koch') || !Element.prototype.animate) return;
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const bannerPointer = matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    document.querySelectorAll('.koch-photo-banner.has-image').forEach(banner => {
-        const reset = () => {
-            banner.style.removeProperty('--koch-banner-x');
-            banner.style.removeProperty('--koch-banner-y');
-        };
-        banner.addEventListener('pointermove', event => {
-            if (!bannerPointer.matches || event.pointerType !== 'mouse') return;
-            const {left, top, width, height} = banner.getBoundingClientRect();
-            const x = (event.clientX - left) / width - .5;
-            const y = (event.clientY - top) / height - .5;
-            banner.style.setProperty('--koch-banner-x', `${x * 48}px`);
-            banner.style.setProperty('--koch-banner-y', `${y * height * .044}px`);
-        });
-        banner.addEventListener('pointerleave', reset);
-        bannerPointer.addEventListener('change', reset);
-    });
+    const drawAfterRestore = () => requestAnimationFrame(() => drawDecorativeLines(preference));
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (document.readyState !== 'complete' && (location.hash || ['reload', 'back_forward'].includes(navigation?.type))) {
+        window.addEventListener('pageshow', drawAfterRestore, { once: true });
+    } else {
+        drawDecorativeLines(preference);
+    }
     const running = new Map();
     const seen = new WeakSet();
     const easing = 'cubic-bezier(.22,1,.36,1)';
@@ -240,19 +408,26 @@ export function kochMotion() {
             });
             fade(panel.querySelector('.koch-mobile-menu-back'), 200 + links.length * 95);
         };
-        const fadeAreas = () => {
-            const areas = menu.querySelectorAll('.koch-menu-area');
-            areas.forEach((area, index) => {
-                area.querySelectorAll(':scope > span').forEach(part => fade(part, 35 + index * 55));
+        const revealAreas = () => {
+            areaTiles.forEach((tile, index) => {
+                if (tile.matches(':focus-visible')) return;
+                for (const part of tile.children) {
+                    if (hasColumns.matches) {
+                        animate(part, [
+                            { opacity: .34, transform: 'translateY(10px)' },
+                            { opacity: 1, transform: 'translateY(0)' },
+                        ], { duration: 520, delay: 20 + index * 45, fill: 'backwards' });
+                    } else fade(part, 35 + index * 55);
+                }
             });
-            fade(menu.querySelector('[data-koch-menu-back]'), 35 + areas.length * 55);
+            fade(menu.querySelector('[data-koch-menu-back]'), 35 + areaTiles.length * 55);
         };
         menu.addEventListener('koch:mobile-menu-changed', event => {
             cancelWithin(menu);
             if (!isOpen()) return;
             const { view } = event.detail;
             if (view === 'primary') fadeRows(menu.querySelectorAll('.koch-menu-primary a'));
-            if (view === 'areas') fadeAreas();
+            if (view === 'areas') revealAreas();
             if (view === 'about' || view === 'subjects') riseMenuLinks();
         });
         menu.addEventListener('koch:section-changed', () => {
@@ -261,13 +436,13 @@ export function kochMotion() {
             cancelWithin(areas);
             if (about) cancelWithin(about);
             if (!isOpen()) return;
-            if (!areas.hidden) fadeAreas();
+            if (!areas.hidden) revealAreas();
             if (about && !about.hidden) riseMenuLinks();
         });
         menu.addEventListener('takeover:opened', () => {
             cancelWithin(menu);
             fadeRows(menu.querySelectorAll('.koch-menu-primary a'));
-            fadeAreas();
+            revealAreas();
             riseMenuLinks();
             menu.querySelectorAll('.koch-menu-actions a').forEach((link, index) => fade(link, 180 + index * 45));
         });
@@ -275,7 +450,7 @@ export function kochMotion() {
             stopWipe();
             menu.querySelectorAll('[data-koch-panel]').forEach(cancelWithin);
             if (!isOpen()) return;
-            if (tablet.matches && event.detail.slug && !event.detail.previousSlug) fadeAreas();
+            if (tablet.matches && event.detail.slug && !event.detail.previousSlug) revealAreas();
             const panel = menu.querySelector('[data-koch-panel]:not([hidden])');
             if (panel) {
                 wipeArea(event.detail.slug);
@@ -322,25 +497,31 @@ export function kochMotion() {
             });
         });
     });
-    const enterQuote = (quotes, selector) => {
-        cancelWithin(quotes);
-        const source = quotes.querySelector(selector);
+    const enterLineSequence = (group, selector) => {
+        cancelWithin(group);
+        const source = group.querySelector(selector);
         if (!source || preference.matches || document.hidden || !source.getClientRects().length) return;
-        const quote = source.parentElement;
-        const lineHeight = parseFloat(getComputedStyle(quote).lineHeight);
-        const count = Math.round(quote.getBoundingClientRect().height / lineHeight);
+        const heading = source.parentElement;
+        const lineHeight = parseFloat(getComputedStyle(heading).lineHeight);
+        const count = Math.round(heading.getBoundingClientRect().height / lineHeight);
         if (!Number.isFinite(count) || count < 1) return;
-        const width = quote.clientWidth;
-        const stopOnResize = () => { if (quote.clientWidth !== width) cancelWithin(quotes); };
+        const width = heading.clientWidth;
+        const stopOnResize = () => { if (heading.clientWidth !== width) cancelWithin(group); };
         window.addEventListener('resize', stopOnResize);
         revealTextLines(source, animate, 0, lineHeight, count).finally(() => window.removeEventListener('resize', stopOnResize));
-        if (quotes.matches('.koch-quote-text')) {
-            const creditDelay = lineRevealDuration + lineRevealDelay(count - 1) + 60;
-            quotes.querySelectorAll('figcaption > span').forEach((credit, index) => {
+        const followDelay = lineRevealDuration + lineRevealDelay(count - 1) + 60;
+        if (group.matches('.koch-quote-text')) {
+            group.querySelectorAll('figcaption > span').forEach((credit, index) => {
                 animate(credit, [
                     { opacity: 0, transform: 'translateY(12px)' },
                     { opacity: 1, transform: 'translateY(0)' },
-                ], { duration: 470, delay: creditDelay + index * 90, fill: 'backwards' });
+                ], { duration: 470, delay: followDelay + index * 90, fill: 'backwards' });
+            });
+        }
+        const link = group.querySelector(':scope > .koch-text-link');
+        if (link && !link.matches(':focus')) {
+            animate(link, [{ opacity: 0 }, { opacity: 1 }], {
+                duration: 470, delay: followDelay, fill: 'backwards',
             });
         }
     };
@@ -349,7 +530,8 @@ export function kochMotion() {
     const sectionSelector = [
         '.section:not(.section-koch_uitgelicht, .section-koch_banner, .section-koch_formulier, .section-koch_cta, .section-koch_tekst_foto, .section-koch_portret, .section-koch_locaties, .section-koch_geschiedenis) > .container > :not(.koch-quote-shape, .koch-quote-row, .koch-review, .koch-faq)',
         '.koch-quote-row .koch-circle-copy',
-        '.koch-banner-copy > *, .koch-form-content, .koch-cta-copy > *, .koch-text-photo-copy > *',
+        '.koch-banner-copy > *, .koch-form-content, .koch-text-photo-copy > *',
+        '.koch-cta-copy:not(:has(> [data-koch-cta-reveal])) > *',
         '.section-koch_portret > .container > .row > :not(.koch-portrait)',
         '.section-koch_locaties .section-intro',
         '.koch-history > .section-intro',
@@ -464,11 +646,13 @@ export function kochMotion() {
     }
     const quoteSource = '[data-review-reveal-text] > span';
     const reviewSource = `.active ${quoteSource}`;
+    const ctaSource = '[data-koch-cta-reveal] > span';
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
         entries.forEach(({ target, isIntersecting }) => {
             if (!isIntersecting) return;
             observer.unobserve(target);
-            enterQuote(target, target.matches('.koch-review-quotes') ? reviewSource : quoteSource);
+            const source = target.matches('.koch-review-quotes') ? reviewSource : quoteSource;
+            enterLineSequence(target, target.matches('.koch-cta-copy') ? ctaSource : source);
         });
     }, { threshold: 0, rootMargin: '0px 0px -64px 0px' }) : null;
     const observe = element => {
@@ -480,12 +664,13 @@ export function kochMotion() {
         if (!element.matches(cardSelector) && !element.querySelector(cardSelector)) observeStrip(element);
     });
     document.querySelectorAll(cardSelector).forEach(element => observeStrip(element));
+    document.querySelectorAll(ctaSource).forEach(source => observe(source.closest('.koch-cta-copy')));
     document.querySelectorAll('.koch-quote-text').forEach(observe);
     document.querySelectorAll('.koch-review-quotes').forEach(quotes => {
         observe(quotes);
         quotes.closest('.koch-review').addEventListener('shown.bs.tab', () => {
             observer?.unobserve(quotes);
-            enterQuote(quotes, reviewSource);
+            enterLineSequence(quotes, reviewSource);
         });
     });
     document.addEventListener('blanco:results-updated', event => {

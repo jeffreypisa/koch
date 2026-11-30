@@ -32,7 +32,7 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795982352,
+    "modified": 1796029071,
     "title": "Hero",
     "key": "group_koch_page",
     "menu_order": -10,
@@ -40,11 +40,11 @@
     "fields": [
         {
             "key": "field_koch_label",
-            "label": "Bovenregel",
+            "label": "Label",
             "name": "koch_label",
             "aria-label": "",
             "type": "text",
-            "instructions": "Inhoud voor de introductie bovenaan deze pagina.",
+            "instructions": "",
             "required": 0,
             "conditional_logic": false,
             "wrapper": {
@@ -60,7 +60,7 @@
         },
         {
             "key": "field_koch_page_titel",
-            "label": "Kop in de pagina-introductie",
+            "label": "Titel",
             "name": "koch_titel",
             "aria-label": "",
             "type": "text",
@@ -84,7 +84,7 @@
             "name": "koch_intro",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Inhoud voor de introductie bovenaan deze pagina.",
+            "instructions": "",
             "required": 0,
             "conditional_logic": false,
             "wrapper": {
@@ -100,11 +100,11 @@
         },
         {
             "key": "field_koch_link",
-            "label": "Hoofdactie",
+            "label": "Primaire knop",
             "name": "koch_link",
             "aria-label": "",
             "type": "link",
-            "instructions": "Inhoud voor de introductie bovenaan deze pagina.",
+            "instructions": "",
             "required": 0,
             "conditional_logic": false,
             "wrapper": {

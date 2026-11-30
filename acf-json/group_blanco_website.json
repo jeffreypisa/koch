@@ -18,7 +18,7 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795982352,
+    "modified": 1796029071,
     "title": "Website-inhoud",
     "key": "group_blanco_website",
     "menu_order": 0,
@@ -422,7 +422,7 @@
                 },
                 {
                     "key": "field_koch_archief_label",
-                    "label": "Bovenregel",
+                    "label": "Label",
                     "name": "label",
                     "aria-label": "",
                     "type": "text",

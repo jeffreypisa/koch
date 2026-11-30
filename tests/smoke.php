@@ -32,6 +32,8 @@ try {
  $check(str_contains($rich,'aspect-ratio:1/1')&&str_contains($rich,'<figcaption')&&str_contains($rich,'&lt;Caption fixture&gt;')&&str_contains($rich,'aria-label='),'Contained image, escaped caption and named lightbox');
  $onlyImage=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'tekst_beeld','afbeelding'=>$attachment]]]);
  $check(str_contains($onlyImage,'<img')&&!str_contains($onlyImage,'section-intro'),'Image-only strip has no empty text column');
+ $leftImage=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'tekst_beeld','titel'=>'Media','afbeelding'=>$attachment,'beeldpositie'=>'left']]]);
+ $check(str_contains($leftImage,'order-lg-1')&&str_contains($leftImage,'<figcaption>&lt;Caption fixture&gt;</figcaption>'),'Text with image retains explicit placement and escapes the media caption');
  $imageCard=Timber::compile('card.twig',['item'=>['afbeelding'=>$attachment]]);
  $check(str_contains($imageCard,'<img')&&!str_contains($imageCard,'card-body'),'Image-only card has no empty padded body');
  $landscape=Components::image($attachment,['class'=>'card-img-top']);

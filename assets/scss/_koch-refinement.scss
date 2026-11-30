@@ -90,22 +90,25 @@
  .koch-has-takeover .koch-menu-toggle:before,.koch-has-takeover .koch-menu-toggle:after {transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .26s ease;}
  .koch .header-inline-nav-link,.koch .koch-footer li a,.koch-takeover .koch-menu-primary a {@include koch-hover-transition(background-size,color);}
  .koch .fluentform .ff-el-form-control {transition:border-color .2s ease,box-shadow .2s ease;}
- @media(hover:hover) and (pointer:fine) {
+ @supports (animation-timeline: view()) and (animation-range: entry 50% exit 50%) {
   @include media-breakpoint-up(md) {
    .koch .koch-photo-banner.has-image {
-    --koch-banner-zoom:1.06;
-    > img,.koch-banner-reflection {
-     translate:var(--koch-banner-x, 0px) var(--koch-banner-y, 0px);
-     transition:translate .36s ease-out;
+    view-timeline-name:--koch-banner-view;
+    // Move the photo and its reflection in one layer, with room at both ends.
+    > .koch-banner-media {
+     inset-block-start:-6%;
+     height:112%;
+     animation:koch-banner-parallax linear both;
+     animation-timeline:--koch-banner-view;
+     animation-range:entry 50% exit 50%;
     }
-    > img,.koch-banner-reflection > img {
-     transform:scale(var(--koch-banner-zoom));
-     transition:translate .36s ease-out, transform .9s $koch-hover-easing;
-    }
-    &:has(.koch-banner-copy a:hover) {--koch-banner-zoom:1.145;}
    }
   }
  }
+}
+@keyframes koch-banner-parallax {
+ from {transform:translate3d(0,-5%,0);}
+ to {transform:translate3d(0,5%,0);}
 }
 
 // A single native primary link covers each tease; independent links stay above it.

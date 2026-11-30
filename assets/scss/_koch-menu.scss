@@ -201,8 +201,7 @@ html:has(body.koch-has-takeover) {scrollbar-gutter:stable;}
     ul {max-block-size:100%;overflow-y:auto;}
     a:focus-visible {outline-offset:-2px;}
     li > a {padding-block:1.25rem;font-weight:400;line-height:1.4375;color:#b8baba;border-bottom-color:#ffffff33;}
-    a:is(.is-preview-active,:hover,:focus-visible) {color:#fff;}
-    a.is-preview-active {background-size:100% 2px;}
+    a:is(:hover,:focus-visible) {color:#fff;}
     &::before,&::after {
      content:'';
      position:absolute;

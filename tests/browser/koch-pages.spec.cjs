@@ -185,12 +185,13 @@ test('Koch vertical lines follow the full strip and the Figma sides',async({page
     expect(await lines('.koch-error')).toMatchObject({left:white,right:ink});
 });
 
-test('Koch reviews switch with a sliding indicator and remain readable without JavaScript',async({page,browser})=>{
+test('Koch reviews switch with a sliding indicator and remain readable without JavaScript',async({page,browser,isMobile})=>{
     await page.goto(url('/'));
     const reviews=page.locator('[data-koch-review]').first();
     const tabs=reviews.getByRole('tab');
     const indicator=reviews.locator('.koch-review-indicator');
     await expect(tabs.first()).toHaveAttribute('aria-selected','true');
+    await expect(tabs.first().locator('.fw-semibold')).toHaveCSS('color','rgb(18, 128, 107)');
     await expect(reviews.getByRole('tabpanel')).toHaveCount(1);
     const quote=reviews.getByRole('tabpanel').locator('blockquote');
     await quote.scrollIntoViewIfNeeded();
@@ -201,8 +202,14 @@ test('Koch reviews switch with a sliding indicator and remain readable without J
     const initial=await indicator.boundingBox();
     const firstTab=await tabs.first().boundingBox();
     expect(firstTab.y-initial.y).toBeCloseTo(2,1);
+    if(!isMobile){
+        await tabs.nth(1).hover();
+        await expect(tabs.nth(1).locator('.fw-semibold')).toHaveCSS('color','rgb(18, 128, 107)');
+        await expect(tabs.nth(1).locator('span').last()).not.toHaveCSS('color','rgb(18, 128, 107)');
+    }
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected','true');
+    await expect(tabs.nth(1).locator('.fw-semibold')).toHaveCSS('color','rgb(18, 128, 107)');
     await expect(reviews.getByRole('tabpanel')).toHaveAttribute('id',await tabs.nth(1).getAttribute('aria-controls'));
     await expect.poll(isEntering).toBe(true);
     await expect.poll(async()=>Math.abs((await indicator.boundingBox()).x-(await tabs.nth(1).boundingBox()).x)).toBeLessThan(1);
@@ -249,6 +256,43 @@ test('Koch grey FAQ keeps strip spacing and specialist buttons have room after t
     await expect(page.locator('body')).toHaveCSS('background-color','rgb(255, 255, 255)');
 });
 
+test('Koch form strips own a single line at their bottom edge',async({page},testInfo)=>{
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const form=page.locator('.section-koch_formulier');
+    for(const path of ['/stroken/','/','/contact/','/kennisoverzicht/','/rechtsgebieden/onroerend-goed/woning-kopen/']){
+        await page.goto(url(path));
+        await expect(form).toHaveCSS('border-bottom-width','1px');
+        expect(await form.evaluate(element=>{
+            const next=element.nextElementSibling;
+            if(!next)return [];
+            return [null,'::before','::after'].filter(part=>{
+                const style=getComputedStyle(next,part);
+                return (!part || style.content!=='none') && parseFloat(style.borderTopWidth)>0;
+            });
+        })).toEqual([]);
+    }
+
+    const quote=page.locator('.section-koch_quote:has(.koch-quote-row)');
+    const topRule=locator=>locator.evaluate(element=>getComputedStyle(element,'::before').borderTopWidth);
+    const width=testInfo.project.name==='desktop'?'1px':'0px';
+    expect(await topRule(form)).toBe(width);
+    expect(await topRule(quote)).toBe(width);
+
+    // Reorder strips in the browser to exercise both shared edges without changing saved content.
+    await form.evaluate(element=>{
+        const precedingForm=document.createElement('section');
+        precedingForm.className=element.className;
+        element.before(precedingForm);
+        element.after(document.querySelector('.section-koch_quote:has(.koch-quote-row)'));
+    });
+    const forms=page.locator('.section-koch_formulier');
+    await expect(forms.first()).toHaveCSS('border-bottom-width','1px');
+    await expect(forms.last()).toHaveCSS('border-bottom-width','1px');
+    expect(await topRule(forms.last())).toBe('0px');
+    expect(await topRule(quote)).toBe('0px');
+    expect(await quote.evaluate(element=>getComputedStyle(element,'::before').borderBottomWidth)).toBe(width);
+});
+
 test('Koch topic rules align to strip boundaries and the portrait edges',async({page},testInfo)=>{
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto(url('/rechtsgebieden/onroerend-goed/woning-kopen/'));
@@ -262,7 +306,7 @@ test('Koch topic rules align to strip boundaries and the portrait edges',async({
     expect(await border('.section-koch_quote','::before','top')).toBe(desktop?'1px':'0px');
     expect(await border('.section-koch_quote','::before','bottom')).toBe(desktop?'1px':'0px');
     expect(await border('.section-koch_formulier','::before','top')).toBe(desktop?'1px':'0px');
-    expect(await border('.section-koch_grafiek_ring',null,'top')).toBe('1px');
+    expect(await border('.section-tekst_beeld:has(.koch-media-figure-row) + .section-tekst_beeld:has(.koch-media-figure-row)',null,'top')).toBe('1px');
     await expect(page.locator('.section-koch_tekst_foto')).toHaveCSS('padding-block-start','0px');
 
     const portrait=page.locator('.koch-portrait');
@@ -382,7 +426,20 @@ test('Koch history timeline follows slides, keyboard and reduced motion',async({
 test('Koch detail graphs are real responsive SVG media',async({page})=>{
     await page.goto(url('/rechtsgebieden/onroerend-goed/verdeling-woning/'));
     const viewport=page.viewportSize();
-    const graphs=page.locator('.koch-graph img');await expect(graphs).toHaveCount(2);
+    const figures=page.locator('.section-tekst_beeld .koch-media-figure-row');
+    const graphs=figures.locator('img');await expect(graphs).toHaveCount(2);
+    await expect(figures.nth(1).locator('figcaption')).not.toBeEmpty();
+    await page.setViewportSize({width:1440,height:1000});
+    await expect(page.locator('.section-tekst_beeld:has(.koch-media-figure-row)').nth(1))
+        .toHaveCSS('background-image','linear-gradient(to right, rgba(0, 0, 0, 0) 50%, rgb(251, 251, 251) 50%)');
+    await expect(page.locator('.section-tekst_beeld:has(.koch-media-figure-row)').first()).toHaveCSS('background-image','none');
+    for(const [index,side] of [[0,'left'],[1,'right']]){
+        const figure=figures.nth(index);
+        const [image,heading]=await figure.evaluate(element=>[
+            element.querySelector('img').getBoundingClientRect().left,element.querySelector('h2').getBoundingClientRect().left
+        ]);
+        expect(image<heading).toBe(side==='left');
+    }
     for(const graph of await graphs.all()){
         await graph.scrollIntoViewIfNeeded();await expect(graph).toBeVisible();
         expect(await graph.getAttribute('src')).toMatch(/\.svg(?:\?|$)/);

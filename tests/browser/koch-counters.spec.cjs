@@ -9,6 +9,21 @@ test('Koch counters enter once, retain Dutch notation and finish on reduced moti
     await page.goto(url('/over-ons/'));
     const year=page.locator('[data-koch-count]').nth(1);
     await expect(year).toHaveText('1935');
+    const geometry=await page.locator('.section-koch_cijfers').evaluate(section=>{
+        const outer=section.querySelector('.container').getBoundingClientRect();
+        const items=[...section.querySelectorAll('.koch-facts-values > div')];
+        return {
+            rail:outer.right,
+            divider:items[1].getBoundingClientRect().right,
+            borders:items.map(item=>getComputedStyle(item).borderBlockEndWidth),
+            gaps:items.map(item=>item.querySelector('dt').getBoundingClientRect().top-item.querySelector('dd').getBoundingClientRect().bottom),
+        };
+    });
+    for(const gap of geometry.gaps)expect(Math.abs(gap)).toBeLessThan(1);
+    if(page.viewportSize().width>=768){
+        expect(geometry.borders).toEqual(['1px','1px','0px','0px']);
+        expect(geometry.divider).toBeCloseTo(geometry.rail,1);
+    }else expect(geometry.borders).toEqual(['1px','1px','1px','0px']);
     await year.scrollIntoViewIfNeeded();
     await expect.poll(async()=>{const n=Number(await year.textContent());return n>0&&n<1935;}).toBe(true);
     await expect(year.locator('..').locator('.visually-hidden')).toHaveText('1935');

@@ -53,3 +53,14 @@ add_filter('blanco_header', static function ($config) {
 // Fixture lifecycle must never send mail, including registration hooks.
 add_filter('pre_wp_mail', '__return_false');
 add_action('send_headers', static function () { nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); });
+
+add_filter('blanco_section_context', static function ($context, $row) use ($blanco_e2e_state) {
+    $anchor = $row['anker'] ?? '';
+    if (!in_array($anchor,['browser-slider','browser-slider-single'],true) ||
+        get_permalink(get_queried_object_id()) !== ($blanco_e2e_state['pages']['components'] ?? null)) return $context;
+    $ids = $blanco_e2e_state['slider_cards'];
+    if ($anchor==='browser-slider-single') $ids = array_slice($ids,0,1);
+    $cards = array_map(static fn($id)=>Blanco\Content::card(get_post($id)),$ids);
+    $context['section']['tekst'] = Blanco\Components::swiper($cards);
+    return $context;
+},10,2);

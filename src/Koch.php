@@ -95,9 +95,6 @@ final class Site {
         $id=get_queried_object_id();
         $context['koch_areas']=self::areas();$context['koch_home']=is_front_page();
         $context['koch_hero']=is_singular()?['label'=>get_field('koch_label',$id),'title'=>get_field('koch_titel',$id),'intro'=>get_field('koch_intro',$id),'image'=>get_post_thumbnail_id($id),'link'=>get_field('koch_link',$id)]:[];
-        if (is_page() && get_post_meta($id, '_koch_stroken_demo', true)) {
-            $context['koch_section_labels'] = array_column(acf_get_field('field_blanco_stroken')['layouts'] ?? [], 'label', 'name');
-        }
         if ($context['koch_home'] && is_page() && !post_password_required()) {
             $context['koch_hero_images'] = self::homeHeroImages($id);
         }

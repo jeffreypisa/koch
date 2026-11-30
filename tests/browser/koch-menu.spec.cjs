@@ -267,8 +267,8 @@ test('Koch Over ons opens its own submenu and restores the area grid',async({pag
     let teamCandidates=[];
     if(testInfo.project.name==='desktop'){
         const first=panel.getByRole('link',{name:'Over Koch',exact:true});
-        await expect(first).toHaveClass(/is-preview-active/);
-        await expect(first).toHaveCSS('color','rgb(255, 255, 255)');
+        await expect(first).toHaveCSS('color','rgb(184, 186, 186)');
+        await expect(first).toHaveCSS('background-size','0px 2px');
         await expect(team).toHaveCSS('font-weight','400');
         await expect(team).toHaveCSS('color','rgb(184, 186, 186)');
         const firstId=await first.getAttribute('data-koch-about-image');
@@ -299,19 +299,25 @@ test('Koch Over ons opens its own submenu and restores the area grid',async({pag
         await page.waitForTimeout(140);
         await page.mouse.move(teamX+2,teamY);
         await page.waitForTimeout(140);
-        expect(await first.evaluate(link=>link.classList.contains('is-preview-active'))).toBe(true);
+        expect(await currentPreview.evaluate(img=>img.currentSrc)).toBe(initialPreview);
         await page.mouse.move(...await center(faq));
         await page.waitForTimeout(140);
         await page.mouse.move(...await center(contact));
-        expect(await first.evaluate(link=>link.classList.contains('is-preview-active'))).toBe(true);
-        await expect(contact).toHaveClass(/is-preview-active/);
+        expect(await currentPreview.evaluate(img=>img.currentSrc)).toBe(initialPreview);
+        await expect(contact).toHaveCSS('background-size','100% 2px');
         await expect.poll(()=>currentPreview.evaluate(img=>img.currentSrc)).not.toBe(initialPreview);
         expect(teamCandidates.some(url=>imageRequests.has(url))).toBe(false);
+        await page.mouse.move(...await center(about));
+        await expect(contact).toHaveCSS('background-size','0px 2px');
+        await expect.poll(()=>currentPreview.evaluate(img=>img.currentSrc)).toBe(initialPreview);
+        await team.hover();
+        await expect.poll(async()=>teamCandidates.includes(await currentPreview.evaluate(img=>img.currentSrc))).toBe(true);
+        await page.mouse.move(...await center(about));
+        await expect.poll(()=>currentPreview.evaluate(img=>img.currentSrc)).toBe(initialPreview);
     }
     await team.focus();
-    if(testInfo.project.name==='desktop'){
-        await expect.poll(async()=>teamCandidates.includes(await currentPreview.evaluate(img=>img.currentSrc))).toBe(true);
-    }else await expect(currentPreview).toHaveCount(0);
+    await expect(team).toBeFocused();
+    if(testInfo.project.name!=='desktop')await expect(currentPreview).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(opener).toBeFocused();
     await expect(menu).toHaveAttribute('aria-hidden','true');

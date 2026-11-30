@@ -39,6 +39,9 @@
  }
  @include media-breakpoint-up(lg) {
   .koch-cta-copy {padding-inline-start:clamp(3rem,7vw,6.25rem);gap:1.8125rem;}
+  :is(.section-koch_cta,.section-koch_banner):has(+ .section-tekst_beeld .koch-text-image-right) {
+   .koch-cta-image,.koch-cta-copy.col-md-6 {width:50%;}
+  }
  }
  .section-koch_locaties {--koch-location-split:60%;background:linear-gradient(to bottom,#fff var(--koch-location-split),#f3f3f3 var(--koch-location-split));}
  .section-koch_locaties h2 {font-size:var(--bs-h1-font-size);}
@@ -59,9 +62,6 @@
  .koch-illustration {min-height:260px;}
  .koch-illustration img {max-width:390px;max-height:300px;}
  &:not(.area-algemeen) .section-tekst_beeld .section-intro {border-inline-start:0;padding-inline-start:calc(var(--bs-gutter-x)*.5);}
- .koch-facts-values>div {display:flex;flex-direction:column-reverse;padding:1.5rem;border-bottom:1px solid #ddd;}
- .koch-facts-values dd {font-size:5rem;line-height:1.2;font-weight:300;margin-bottom:.75rem;}
- .koch-facts-values dt {color:#12806b;font-size:1rem;text-transform:uppercase;font-weight:600;}
  .koch-footer {padding:80px 0 30px;font-size:1rem;}
  .koch-footer .container {max-width:1280px;}
  .koch-footer-brand img {width:152px;}
@@ -163,7 +163,7 @@
   padding:1.5rem var(--koch-mobile-content-gutter) 2rem;
   overflow-wrap:anywhere;
  }
- .koch .koch-photo-banner>img {aspect-ratio:375/177!important;}
+ .koch .koch-banner-media>img {aspect-ratio:375/177!important;}
  .koch .koch-cta-image img {height:auto;aspect-ratio:375/177!important;}
  .koch .section-koch_locaties {background:linear-gradient(to bottom,#fafafa 80%,#f3f3f3 80%);}
  .koch .section-koch_locaties .section-intro {margin-inline:0;text-align:left!important;}
@@ -187,11 +187,6 @@
   .koch-knowledge-photo :is(picture,img) {display:block;}
   .koch-page-hero-copy {padding-block-start:2rem;}
  }
- .koch .koch-facts-copy {order:2;}
- .koch .koch-facts-values {order:1;margin-inline:0;padding-inline:0;}
- .koch .koch-facts-values>div {width:100%;padding:1rem 0;}
- .koch .koch-facts-values dd {font-size:44px;margin-bottom:.25rem;}
- .koch .koch-facts-values dt {font-size:14px;}
  .koch .koch-footer {
   padding:1.9375rem 0 1.5rem;font-size:16px;
   >.container {max-width:none;padding-inline:var(--koch-mobile-content-gutter)!important;}

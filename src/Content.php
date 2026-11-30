@@ -30,24 +30,6 @@ final class Content {
         });
     }
     public static function types(): array {return get_post_types(['public'=>true,'publicly_queryable'=>true],'objects');}
-    public static function collection(array $row): array {
-        static $cache=[]; $key=md5(wp_json_encode($row)); if(isset($cache[$key]))return $cache[$key];
-        $type=(string)($row['berichttype']??'post');
-        if(!isset(self::types()[$type])||$type==='attachment')return [];
-        $args=['post_type'=>$type,'post_status'=>'publish','has_password'=>false,'posts_per_page'=>max(1,min(100,(int)($row['aantal']??3))),'ignore_sticky_posts'=>true,'no_found_rows'=>true];
-        $sort=$row['sortering']??'date_desc';
-        $orders=['date_desc'=>['date'=>'DESC','ID'=>'DESC'],'date_asc'=>['date'=>'ASC','ID'=>'ASC'],'title_asc'=>['title'=>'ASC','ID'=>'ASC']];
-        $args['orderby']=$orders[$sort]??$orders['date_desc'];
-        if(($row['selectie']??'auto')==='manual'){
-            $ids=array_values(array_unique(array_filter(array_map('absint',(array)($row['geselecteerd']??[])))));
-            if(!$ids)return [];
-            $args['post__in']=$ids;$args['orderby']='post__in';$args['posts_per_page']=count($ids);
-        }
-        $tax=$row['taxonomie']??'';
-        if($tax&&(!is_object_in_taxonomy($type,$tax)||!get_taxonomy($tax)->public))return [];
-        if($tax&&is_object_in_taxonomy($type,$tax)&&get_taxonomy($tax)->public&&!empty($row['termen']))$args['tax_query']=[['taxonomy'=>$tax,'field'=>'term_id','terms'=>array_map('absint',(array)$row['termen'])]];
-        return $cache[$key]=array_map([self::class,'card'],get_posts($args));
-    }
     public static function card($post): array {
         $text = $post->post_excerpt ?: strip_shortcodes($post->post_content);
         if (!$text && function_exists('get_field')) {

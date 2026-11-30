@@ -3,9 +3,11 @@
 {% else %}
     {% set photo = image(section.afbeelding, {size:'koch-banner', sizes:'100vw'}) %}
     <div class="koch-photo-banner{{ photo ? ' has-image' }}">
-        {{ photo|raw }}
         {% if photo %}
-            <div class="koch-banner-reflection d-none d-md-block" aria-hidden="true">{{ photo|raw }}</div>
+            <div class="koch-banner-media">
+                {{ photo|raw }}
+                <div class="koch-banner-reflection d-none d-md-block" aria-hidden="true">{{ photo|raw }}</div>
+            </div>
         {% endif %}
         <div class="koch-banner-copy">
             {% if section.label %}<p class="koch-label">{{ section.label }}</p>{% endif %}

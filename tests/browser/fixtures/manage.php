@@ -60,8 +60,8 @@ for($i=1;$i<=7;$i++){
     $id=$record('posts',wp_insert_post(['post_type'=>'blanco_e2e','post_status'=>$i===6?'private':'publish','post_password'=>$i===7?'fixture-secret':'','post_title'=>($i<=5?'Browser public ':'Browser hidden ').$i,'post_content'=>'Browser search fixture.','post_date'=>'2026-01-01 12:00:00'],true));
     wp_set_object_terms($id,[$groups[$i<=3?'Alpha':'Beta']],'blanco_e2e_group');
     if($i<=5) {
-        $cards[]=$id;
         set_post_thumbnail($id,$images[0]);
+        $cards[]=$id;
     }
 }
 $gallery='<div class="js-lightgallery" data-lightbox-enabled="1">';
@@ -71,10 +71,10 @@ foreach($images as $imageId) {
         esc_url($url),$width,$height,esc_attr('Vergroot afbeelding: '.get_the_title($imageId)),Blanco\Components::image($imageId));
 }
 $gallery.='</div>';
-$collection=['acf_fc_layout'=>'collectie','weergave'=>'slider','selectie'=>'manual','berichttype'=>'blanco_e2e'];
+$state['slider_cards']=$cards;
 update_field('field_blanco_stroken',[
-    $collection+['titel'=>'Browser slider','geselecteerd'=>$cards],
-    $collection+['titel'=>'Browser single','geselecteerd'=>[$cards[0]]],
+    ['acf_fc_layout'=>'tekst','titel'=>'Browser slider','anker'=>'browser-slider'],
+    ['acf_fc_layout'=>'tekst','titel'=>'Browser single','anker'=>'browser-slider-single'],
     ['acf_fc_layout'=>'tekst','titel'=>'Browser gallery','tekst'=>$gallery],
     ['acf_fc_layout'=>'video','titel'=>'Browser YouTube','url'=>'https://youtu.be/cyEJX_5MPMo','poster'=>$images[0]],
     ['acf_fc_layout'=>'video','titel'=>'Browser Vimeo','url'=>'https://vimeo.com/150594088'],

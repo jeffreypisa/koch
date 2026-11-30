@@ -10,17 +10,23 @@
   border-inline: 1px solid var(--koch-ink);
   border-inline-start-color: var(--koch-line-start, var(--koch-ink));
   border-inline-end-color: var(--koch-line-end, var(--koch-ink));
+  --koch-line-rail: 1;
   pointer-events: none;
   z-index: 2;
  }
 }
 
-.koch :is(.koch-page-hero, .section-collectie, .koch-archive) {
+.koch :is(.koch-page-hero, .koch-archive) {
  border-block-end:1px solid var(--koch-ink);
 }
 
-.koch.koch-contact-page .section-koch_formulier:has(+ .section-koch_locaties) {
+.koch .section-koch_formulier {
  border-block-end:1px solid var(--koch-ink);
+}
+
+// The form owns the shared edge when the next strip also draws a top rule.
+.koch .section-koch_formulier + .section {
+ --koch-strip-top-rule-width: 0px;
 }
 
 @each $breakpoint, $width in $container-max-widths {
@@ -70,8 +76,7 @@
    border-block-start:1px solid var(--koch-ink);
   }
 
-  // Continue through the ring chart's one-pixel horizontal divider.
-  .section-koch_grafiek_ring { --koch-lines-top: -1px; }
+  .section-tekst_beeld:has(.koch-media-figure-row) + .section-tekst_beeld:has(.koch-media-figure-row) { --koch-lines-top: -1px; }
 
   // The timeline sits in front of the lines at the bottom of the history strip.
   .koch-history {
@@ -119,10 +124,14 @@
    pointer-events:none;
    z-index:2;
   }
-  .section-koch_grafiek_ring {border-block-start-color:var(--koch-ink);}
-  .section-koch_quote:has(.koch-quote-row)::before {border-block:1px solid #5a5b62;}
+  .section-tekst_beeld:has(.koch-media-figure-row) + .section-tekst_beeld:has(.koch-media-figure-row) {border-block-start-color:var(--koch-ink);}
+  .section-koch_quote:has(.koch-quote-row)::before {
+   border-block:1px solid #5a5b62;
+   border-block-start-width:var(--koch-strip-top-rule-width, 1px);
+   --koch-line-animation: koch-draw-across;
+  }
   .section-koch_quote .koch-quote-shape::after {content:none;}
-  .section-koch_formulier::before {border-block-start:1px solid #5e6264;}
+  .section-koch_formulier::before {border-block-start:var(--koch-strip-top-rule-width, 1px) solid #5e6264;}
  }
 }
 
@@ -165,6 +174,8 @@
    position:absolute;
    inset:0;
    border-block:1px solid var(--koch-ink);
+   border-block-start-width:var(--koch-strip-top-rule-width, 1px);
+   --koch-line-animation: koch-draw-across;
    pointer-events:none;
    z-index:2;
   }
@@ -198,6 +209,7 @@
   inset-inline-start:calc(-.455 * var(--koch-container-width));
   inset-inline-end:min(0px, calc((var(--koch-container-width) - 100vw) / 2));
   border-block:1px solid var(--koch-ink);
+  --koch-line-animation: koch-draw-across;
   pointer-events:none;
   z-index:1;
  }
@@ -209,6 +221,7 @@
    inset-inline-start:calc(-.5 * var(--koch-container-width));
    inset-inline-end:min(0px, calc((var(--koch-container-width) - 100vw) / 2));
    border-block:1px solid var(--koch-ink);
+   --koch-line-animation: koch-draw-across;
    pointer-events:none;
    z-index:1;
   }

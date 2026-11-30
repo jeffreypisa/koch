@@ -39,7 +39,6 @@ export function kochMenu() {
     let requestedImage = '';
     let imageTimer;
     const imageHoverDelay = 220;
-    let activeAboutLink;
     const showAboutImage = async (id = '') => {
         if (!currentImage || !defaultImage || requestedImage === id) return;
         requestedImage = id;
@@ -90,12 +89,7 @@ export function kochMenu() {
         }
         if (template && !img) requestedImage = '';
     };
-    const selectAboutLink = link => {
-        activeAboutLink?.classList.remove('is-preview-active');
-        activeAboutLink = desktop.matches ? link : undefined;
-        activeAboutLink?.classList.add('is-preview-active');
-        showAboutImage(activeAboutLink?.dataset.kochAboutImage);
-    };
+    const showFirstAboutImage = () => showAboutImage(aboutLinks[0]?.dataset.kochAboutImage);
     let hoverTimer;
     const sectionHoverDelay = 160;
     const areaHoverDelay = 100;
@@ -123,9 +117,9 @@ export function kochMenu() {
         if (!isAbout) {
             clearTimeout(imageTimer);
             stopPhotoTransition();
-            selectAboutLink();
-        } else if (changed || !activeAboutLink) {
-            selectAboutLink(aboutLinks[0]);
+            showAboutImage();
+        } else if (desktop.matches && (changed || !requestedImage)) {
+            showFirstAboutImage();
         }
         if (aboutPanel) { aboutPanel.hidden = !isAbout; aboutPanel.inert = !isAbout; }
         about?.setAttribute('aria-expanded', String(isAbout));
@@ -197,12 +191,12 @@ export function kochMenu() {
             link.addEventListener('pointermove', event => {
                 if (!desktopHover.matches || event.pointerType !== 'mouse') return;
                 clearTimeout(imageTimer);
-                imageTimer = setTimeout(() => selectAboutLink(link), imageHoverDelay);
+                imageTimer = setTimeout(() => showAboutImage(link.dataset.kochAboutImage), imageHoverDelay);
             });
-            link.addEventListener('pointerleave', () => clearTimeout(imageTimer));
-            link.addEventListener('focus', () => {
+            link.addEventListener('pointerleave', event => {
+                if (!desktopHover.matches || event.pointerType !== 'mouse') return;
                 clearTimeout(imageTimer);
-                if (desktop.matches) selectAboutLink(link);
+                if (menu.dataset.activeSection === 'about' && menu.getAttribute('aria-hidden') === 'false') showFirstAboutImage();
             });
         });
         about.addEventListener('click', event => {
@@ -264,13 +258,14 @@ export function kochMenu() {
     desktop.addEventListener('change', () => {
         cancelHover();
         clearTimeout(imageTimer);
-        selectAboutLink(menu.dataset.activeSection === 'about' && menu.getAttribute('aria-hidden') === 'false' ? aboutLinks[0] : undefined);
+        if (desktop.matches && menu.dataset.activeSection === 'about' && menu.getAttribute('aria-hidden') === 'false') showFirstAboutImage();
+        else showAboutImage();
     });
     menu.addEventListener('takeover:closed', () => {
         cancelHover();
         clearTimeout(imageTimer);
         stopPhotoTransition();
-        selectAboutLink();
+        showAboutImage();
     });
     openPrimary();
 }

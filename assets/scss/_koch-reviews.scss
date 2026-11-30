@@ -71,6 +71,7 @@
    border-top:$review-rule-width solid var(--review-accent);
    padding-top:clamp(1rem, 2vw, 1.875rem);
 
+   &:is(:hover,:focus-visible,[aria-selected="true"]) > .fw-semibold {color:$secondary;}
    &:focus-visible {outline-offset:-4px;}
    @include media-breakpoint-down(md) {text-align:start;padding-inline:.5rem;}
   }

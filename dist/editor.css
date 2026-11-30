@@ -725,6 +725,10 @@ h6, .h6 {
   margin-bottom: 0;
 }
 
+.section-tekst .section-intro > .rich-text:has(> :is(ul, ol):last-child) + .btn {
+  margin-top: 1.25rem;
+}
+
 .section-intro > :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6), .section-hero h1:last-child, .section-hero .h1:last-child {
   margin-bottom: 0;
 }

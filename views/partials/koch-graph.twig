@@ -1,4 +1,0 @@
-<div class="row g-5 align-items-center koch-graph">
-<div class="col-lg-6{{ ring ? ' order-lg-2' : '' }}"><figure class="mb-0">{{ image(section.afbeelding,{object_fit:'contain',size:'full',class:'d-block mx-auto',sizes:'(min-width: 992px) 40vw,100vw'})|raw }}{% if section.bijschrift %}<figcaption>{{ section.bijschrift|nl2br }}</figcaption>{% endif %}</figure></div>
-<div class="col-lg-6"><p class="koch-label">{{ section.label }}</p>{{ heading(section.titel)|raw }}<div class="rich-text">{{ section.tekst|raw }}</div>{{ button(section.link,'text')|raw }}</div>
-</div>

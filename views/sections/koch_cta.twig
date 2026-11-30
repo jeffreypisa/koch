@@ -2,7 +2,7 @@
 <div class="row g-0 align-items-stretch">
     {% if photo %}<div class="col-md-6 koch-cta-image">{{ photo|raw }}</div>{% endif %}
     <div class="{{ photo ? 'col-md-6' : 'col-12' }} koch-cta-copy">
-        {% if section.titel %}<h2>{{ section.titel }}</h2>{% endif %}
+        {% if section.titel %}<h2 data-koch-cta-reveal><span>{{ section.titel }}</span></h2>{% endif %}
         {{ button(section.link,'text')|raw }}
     </div>
 </div>
