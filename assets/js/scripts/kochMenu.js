@@ -36,12 +36,14 @@ export function kochMenu() {
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches) stopPhotoTransition();
     });
-    let requestedImage = '';
+    let imageRequest;
     let imageTimer;
     const imageHoverDelay = 220;
-    const showAboutImage = async (id = '') => {
-        if (!currentImage || !defaultImage || requestedImage === id) return;
-        requestedImage = id;
+    const showAboutImage = async (id = '', hoveredLink) => {
+        if (!currentImage || !defaultImage ||
+            (imageRequest?.id === id && (!imageRequest.link || imageRequest.link === hoveredLink))) return;
+        const request = { id, link: hoveredLink };
+        imageRequest = request;
         const template = desktop.matches && imageTemplates.get(id);
         if (template && !imageLoads.has(id)) {
             const img = document.importNode(template.content, true).querySelector('img');
@@ -54,7 +56,12 @@ export function kochMenu() {
             }
         }
         const img = template ? await imageLoads.get(id) : null;
-        if (requestedImage !== id) return;
+        if (imageRequest !== request) return;
+        if (hoveredLink && !hoveredLink.matches(':hover')) {
+            imageRequest = undefined;
+            return;
+        }
+        request.link = undefined;
         const fallback = defaultImage.querySelector('img');
         const previous = currentImage.querySelector('img') || fallback;
         const next = img || fallback;
@@ -87,7 +94,7 @@ export function kochMenu() {
             });
             photoAnimations = [fade, zoom];
         }
-        if (template && !img) requestedImage = '';
+        if (template && !img) imageRequest = undefined;
     };
     const showFirstAboutImage = () => showAboutImage(aboutLinks[0]?.dataset.kochAboutImage);
     let hoverTimer;
@@ -118,7 +125,7 @@ export function kochMenu() {
             clearTimeout(imageTimer);
             stopPhotoTransition();
             showAboutImage();
-        } else if (desktop.matches && (changed || !requestedImage)) {
+        } else if (desktop.matches && (changed || !imageRequest?.id)) {
             showFirstAboutImage();
         }
         if (aboutPanel) { aboutPanel.hidden = !isAbout; aboutPanel.inert = !isAbout; }
@@ -191,13 +198,17 @@ export function kochMenu() {
             link.addEventListener('pointermove', event => {
                 if (!desktopHover.matches || event.pointerType !== 'mouse') return;
                 clearTimeout(imageTimer);
-                imageTimer = setTimeout(() => showAboutImage(link.dataset.kochAboutImage), imageHoverDelay);
+                imageTimer = setTimeout(() => showAboutImage(link.dataset.kochAboutImage, link), imageHoverDelay);
             });
             link.addEventListener('pointerleave', event => {
                 if (!desktopHover.matches || event.pointerType !== 'mouse') return;
                 clearTimeout(imageTimer);
-                if (menu.dataset.activeSection === 'about' && menu.getAttribute('aria-hidden') === 'false') showFirstAboutImage();
             });
+        });
+        aboutPanel.addEventListener('pointerleave', event => {
+            if (!desktopHover.matches || event.pointerType !== 'mouse') return;
+            clearTimeout(imageTimer);
+            if (menu.dataset.activeSection === 'about' && menu.getAttribute('aria-hidden') === 'false') showFirstAboutImage();
         });
         about.addEventListener('click', event => {
             event.preventDefault(); openAbout();

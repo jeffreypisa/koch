@@ -33,6 +33,14 @@
       "oAP" : "\/.gitignore",
       "oF" : 0
     },
+    "\/.nova\/Publishing\/Staging.json" : {
+      "ft" : 524288,
+      "oA" : 0,
+      "oAP" : "\/.nova\/Publishing\/Staging.json",
+      "oF" : 0,
+      "oO" : 1,
+      "oS" : 1
+    },
     "\/.playwright-cli\/console-2026-10-31T17-13-59-105Z.log" : {
       "cB" : 0,
       "ft" : 8192,
@@ -1678,6 +1686,14 @@
       "rFN" : 0,
       "uCM" : 0
     },
+    "\/docs\/BROWSERTESTS.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/docs\/BROWSERTESTS.html",
+      "oF" : 0
+    },
     "\/docs\/BROWSERTESTS.md" : {
       "cB" : 0,
       "cS" : 0,
@@ -1791,6 +1807,14 @@
       "pME" : 1,
       "rFN" : 0,
       "uCM" : 0
+    },
+    "\/docs\/OPBOUW.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/docs\/OPBOUW.html",
+      "oF" : 0
     },
     "\/docs\/OPBOUW.md" : {
       "cB" : 0,
@@ -2120,6 +2144,16 @@
       "oA" : 1,
       "oAP" : "\/functions.php",
       "oF" : 0
+    },
+    "\/images\/favicon.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/images\/favicon.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
     },
     "\/images\/figma\/1-2856-imgPhHouseThin.svg" : {
       "ft" : 2097152,
@@ -2635,9 +2669,9 @@
     },
     "\/releases.json" : {
       "ft" : 524288,
-      "oA" : 0,
+      "oA" : 1,
       "oAP" : "\/releases.json",
-      "oF" : 0,
+      "oF" : 1,
       "oO" : 1,
       "oS" : 1
     },
@@ -3026,6 +3060,14 @@
       "hM" : 0,
       "oA" : 1,
       "oAP" : "\/tests\/browser\/paths.cjs",
+      "oF" : 0
+    },
+    "\/tests\/browser\/report.cjs" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/tests\/browser\/report.cjs",
       "oF" : 0
     },
     "\/tests\/browser\/setup.cjs" : {

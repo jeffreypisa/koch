@@ -3,6 +3,9 @@ namespace Koch;
 use Timber\Timber;
 final class Site {
     public function __construct() {
+        foreach (['wp_head', 'login_head', 'admin_head'] as $hook) {
+            add_action($hook, [$this, 'favicon']);
+        }
         // Preserve local mail suppression when the former site plugin is inactive.
         add_filter('pre_wp_mail', static fn($value) => wp_get_environment_type() === 'local' ? true : $value);
         add_filter('image_editor_output_format',static function($formats){$formats['image/png']='image/webp';return $formats;});
@@ -60,6 +63,16 @@ final class Site {
             }
             return $context;
         },10,2);
+    }
+    public function favicon(): void {
+        if (has_site_icon()) {
+            return;
+        }
+
+        printf(
+            "<link rel=\"icon\" type=\"image/svg+xml\" sizes=\"any\" href=\"%s\" />\n",
+            esc_url(get_theme_file_uri('images/favicon.svg'))
+        );
     }
     private static function reviews(array $row): array {
         [$name, $source] = array_pad(explode(' — ', (string) ($row['bron'] ?? ''), 2), 2, '');

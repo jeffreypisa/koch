@@ -1,11 +1,12 @@
 const { defineConfig } = require('@playwright/test');
+const { resultsDir, reportDir } = require('./tests/browser/paths.cjs');
 module.exports = defineConfig({
     testDir:'./tests/browser', testMatch:'**/*.spec.cjs',
     globalSetup:require.resolve('./tests/browser/setup.cjs'),
     fullyParallel:false, workers:1, retries:0,
     timeout:30000, expect:{timeout:7000},
-    outputDir:'output/playwright/results',
-    reporter:[['list'],['html',{outputFolder:'output/playwright/report',open:'never'}]],
+    outputDir:resultsDir,
+    reporter:[['list'],['html',{outputFolder:reportDir,open:'never'}]],
     use:{
         browserName:'chromium', channel:process.env.BLANCO_TEST_CHANNEL || 'chrome',
         headless:true, ignoreHTTPSErrors:true,

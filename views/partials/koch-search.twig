@@ -1,7 +1,7 @@
 <section class="koch-search-hero">
     <div class="container">
         <h1>Zoeken</h1>
-        <form role="search" method="get" action="{{ archive_base|wp_url }}"{% if ajax_enabled %} data-filter-form{% endif %} data-post-type="site" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="more">
+        <form role="search" method="get" action="{{ archive_base|wp_url }}"{% if ajax_enabled %} data-filter-form data-scroll-to-filters{% endif %} data-post-type="site" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="more">
             <input type="hidden" name="archive_key" value="site">
             <input type="hidden" name="configured_archive" value="1">
             <label for="koch-search" class="visually-hidden">Zoek op een trefwoord</label>

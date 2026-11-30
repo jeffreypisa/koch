@@ -413,15 +413,17 @@ test('Koch quote introduction fades as one group, once, and yields immediately t
     expect(await content.evaluate(el=>({opacity:getComputedStyle(el).opacity,count:el.getAnimations().length}))).toEqual({opacity:'1',count:0});
 });
 
-test('Koch FAQ rows and the entire form fade while the footer stays static',async({page})=>{
+test('Koch FAQ heading and questions fade together, as does the entire form',async({page})=>{
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto(new URL('/rechtsgebieden/onroerend-goed/woning-kopen/',JSON.parse(fs.readFileSync(statePath)).pages.long).href);
-    const faq=page.locator('.koch-faq-item').first();
+    const faq=page.locator('.section-accordion .koch-faq').first();
     const form=page.locator('.koch-form-content').first();
     await expect(faq).toHaveAttribute('data-koch-section-fade','');
     await expect(form).toHaveAttribute('data-koch-section-fade','');
     await expect(page.locator('.koch-footer [data-koch-section-fade]')).toHaveCount(0);
     await expect(faq).toHaveCSS('transform','none');
+    await expect(faq.getByRole('heading')).toBeAttached();
+    await expect(faq.locator('summary').first()).toBeAttached();
     for(const block of [faq,form]){
         await expect(block).toHaveCSS('opacity','0.06');
         await expect(block.locator('[data-koch-section-fade]')).toHaveCount(0);
@@ -430,6 +432,19 @@ test('Koch FAQ rows and the entire form fade while the footer stays static',asyn
         await block.scrollIntoViewIfNeeded();
         await expect(block).toHaveCSS('opacity','1');
     }
+    const icon = await faq.locator('summary').first().evaluate(summary => {
+        summary.style.inlineSize = '10rem';
+        const lineHeight = parseFloat(getComputedStyle(summary).lineHeight);
+        const icon = getComputedStyle(summary, '::after');
+        return {
+            wraps: summary.getBoundingClientRect().height > lineHeight,
+            startsAtFirstLine: icon.alignSelf === 'auto' && getComputedStyle(summary).alignItems === 'start',
+            center: parseFloat(icon.marginBlockStart) + parseFloat(icon.height) / 2,
+            firstLineCenter: lineHeight / 2,
+        };
+    });
+    expect(icon.wraps && icon.startsAtFirstLine).toBe(true);
+    expect(icon.center).toBeCloseTo(icon.firstLineCenter);
 });
 
 test('Koch portrait zooms out in place during its right-to-left reveal', async ({page}) => {
@@ -536,25 +551,67 @@ test('Koch portrait zooms out in place during its right-to-left reveal', async (
     await expect(portrait).toHaveCSS('transform','none');
 });
 
-test('Koch mobile menu fades in the action links and each back row', async ({page}, testInfo) => {
-    test.skip(testInfo.project.name !== 'mobile', 'The mobile back rows are touch menu controls.');
+test('Koch mobile menu staggers every visible row on each view', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'The stacked menu views are mobile controls.');
+    await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto(new URL('/', JSON.parse(fs.readFileSync(statePath)).pages.long).href);
-    await page.locator('[data-takeover-toggle]').tap();
     const menu = page.locator('[data-koch-menu]');
-    const delay = locator => locator.evaluate(element => element.getAnimations()
-        .find(animation => Number(animation.effect.getKeyframes()[0].opacity) === .28)?.effect.getTiming().delay);
-    const dossier = menu.locator('.koch-menu-dossier');
-    const quote = menu.locator('.koch-menu-actions .btn');
-    expect(await delay(dossier)).toBeLessThan(await delay(quote));
+    const toggle = page.locator('[data-takeover-toggle]');
+    const assertFade = async (view, selector) => {
+        const { rows, wrongTargets } = await menu.evaluate((element, selector) => {
+            const visible = [...element.querySelectorAll(selector)]
+                .filter(row => row.getClientRects().length)
+                .sort((a,b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+            visible.push(...[...element.querySelectorAll('.koch-menu-actions a')].filter(row => row.getClientRects().length));
+            const animations = element.getAnimations({subtree:true}).filter(animation =>
+                Number(animation.effect.getKeyframes()[0].opacity) === .08);
+            return {
+                rows: visible.map(row => animations.filter(animation => animation.effect.target === row).map(animation => {
+                    const {delay, duration} = animation.effect.getTiming();
+                    const frames = animation.effect.getKeyframes();
+                    return {
+                        delay, duration, end:frames[1].opacity,
+                        distance:frames[0]['--koch-menu-row-rise'] || frames[0].transform,
+                        divider:row.closest('.koch-menu-actions') ? null : getComputedStyle(row,'::before').transform,
+                    };
+                })),
+                wrongTargets: animations.some(animation => !visible.includes(animation.effect.target)),
+            };
+        }, selector);
+        await expect(menu).toHaveAttribute('data-mobile-view', view);
+        expect(rows.length).toBeGreaterThan(2);
+        expect(wrongTargets).toBe(false);
+        rows.forEach((row, index) => {
+            expect(row).toHaveLength(1);
+            expect(row[0]).toMatchObject({delay:200 + index * 95, duration:760, end:'1'});
+            if (row[0].divider === null) expect(row[0].distance).toBe('translateY(36px)');
+            else {
+                expect(row[0].distance).toBe('36px');
+                expect(row[0].divider).toMatch(/^matrix/);
+            }
+        });
+    };
+    const primaryRows = '.koch-menu-primary a';
+    const areaRows = '[data-koch-area], [data-koch-menu-back]';
+    const subjectRows = '[data-koch-panel] a, [data-koch-subject-back]';
+    const aboutRows = '[data-koch-about-panel] a, [data-koch-about-back]';
+    await toggle.tap();
+    await assertFade('primary', primaryRows);
     await menu.locator('[data-koch-menu-reset]').tap();
-    expect(await delay(menu.locator('[data-koch-menu-back]'))).toBeGreaterThan(0);
+    await assertFade('areas', areaRows);
     await menu.locator('[data-koch-area]').first().tap();
-    const subjectBack = menu.locator('[data-koch-panel]:not([hidden]) [data-koch-subject-back]');
-    expect(await delay(subjectBack)).toBeGreaterThan(0);
-    await subjectBack.tap();
+    await assertFade('subjects', subjectRows);
+    await menu.locator('[data-koch-panel]:not([hidden]) [data-koch-subject-back]').tap();
+    await assertFade('areas', areaRows);
     await menu.locator('[data-koch-menu-back]').tap();
+    await assertFade('primary', primaryRows);
     await menu.locator('[data-koch-menu-about]').tap();
-    expect(await delay(menu.locator('[data-koch-about-back]'))).toBeGreaterThan(0);
+    await assertFade('about', aboutRows);
+    await menu.locator('[data-koch-about-back]').tap();
+    await assertFade('primary', primaryRows);
+    await toggle.tap();
+    await toggle.tap();
+    await assertFade('primary', primaryRows);
 });
 
 test('Koch office and history cards reveal as a single block',async({page})=>{
@@ -599,11 +656,19 @@ test('Koch About uses the hero fade and draws the Contactgegevens underline',asy
     expect(underline.offset).toBe(underline.labelOffset);
     const current=menu.locator('[data-koch-preview-current] img');
     await expect(current).toBeVisible();
-    const first=await current.getAttribute('src');
+    const faq=menu.getByRole('link',{name:'Veelgestelde vragen',exact:true});
+    const faqId=await faq.getAttribute('data-koch-about-image');
+    const faqSrc=await menu.locator(`template[data-koch-preview-image="${faqId}"]`).evaluate(template=>template.content.querySelector('img').getAttribute('src'));
+    await faq.hover();
+    await expect(current).toHaveAttribute('src',faqSrc);
+    await expect(menu.locator('.koch-menu-preview-outgoing')).toHaveCount(0);
+
     const contact=menu.getByRole('link',{name:'Contactgegevens',exact:true});
     await contact.hover();
+    expect(await current.getAttribute('src')).toBe(faqSrc);
     await expect(contact).toHaveCSS('background-size','100% 2px');
-    await expect(current).not.toHaveAttribute('src',first);
+    await expect(current).not.toHaveAttribute('src',faqSrc);
+    await expect(menu.locator('.koch-menu-preview-outgoing img')).toHaveAttribute('src',faqSrc);
     const timing=await menu.locator('[data-koch-menu-preview]').evaluate(preview=>({
         fade:preview.querySelector('.koch-menu-preview-outgoing')?.getAnimations()[0]?.effect.getTiming().duration,
         zoom:preview.querySelector('[data-koch-preview-current] img').getAnimations()[0]?.effect.getTiming().duration,

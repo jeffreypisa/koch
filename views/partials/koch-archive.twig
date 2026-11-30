@@ -1,7 +1,7 @@
 {% set koch_hero=koch_archive_hero|default({title:archive_title}) %}
 {% include 'partials/koch-hero.twig' with {post:{title:koch_hero.title},koch_home:false,koch_knowledge_hero:archive_key == 'koch_kennis'} %}
 <section class="section koch-archive" data-koch-archive="{{ archive_key }}"><div class="container"><div class="koch-archive-inner">
-<form method="get" action="{{ archive_base }}"{% if ajax_enabled %} data-filter-form{% endif %} data-post-type="{{ archive_key }}" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="{{ load_mode }}">
+<form method="get" action="{{ archive_base }}"{% if ajax_enabled %} data-filter-form data-scroll-to-filters{% endif %} data-post-type="{{ archive_key }}" data-filter-url-base="{{ archive_base }}" data-current-page="{{ current_page }}" data-load-mode="{{ load_mode }}">
 <input type="hidden" name="archive_key" value="{{ archive_key }}"><input type="hidden" name="configured_archive" value="1">
 {% if archive_key == 'koch_kennis' %}
 <fieldset class="koch-category-filter" data-filter-name="rechtsgebied" data-filter-url-sync-enabled="true" data-filter-url-sync-mode="query" data-filter-url-base="{{ archive_base }}">

@@ -54,7 +54,14 @@ for(const mode of ['static','fixed','reveal']) {
             await expect.poll(()=>header.evaluate(e=>e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(-1);
         }
         await open(page,fixtureState,'empty',{scroll:mode});
-        const geometry=await page.evaluate(()=>({bottom:document.querySelector('footer').getBoundingClientRect().bottom,height:document.documentElement.scrollHeight,viewport:innerHeight,width:document.documentElement.scrollWidth,viewportWidth:innerWidth}));
+        const geometry=await page.evaluate(()=>{
+            const {scrollHeight,scrollWidth}=document.documentElement;
+            window.scrollTo(0,scrollHeight);
+            return {
+                bottom:document.querySelector('footer').getBoundingClientRect().bottom + scrollY,
+                height:scrollHeight, viewport:innerHeight, width:scrollWidth, viewportWidth:innerWidth,
+            };
+        });
         expect(Math.abs(geometry.bottom-Math.max(geometry.height,geometry.viewport))).toBeLessThanOrEqual(2);
         expect(geometry.width).toBeLessThanOrEqual(geometry.viewportWidth);
     });

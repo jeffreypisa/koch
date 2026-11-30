@@ -231,6 +231,28 @@
   .koch-footer {padding-top:3rem;}
  }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+ body.koch {
+  isolation:isolate;
+
+  // Sticky positioning keeps the footer's space in the document flow.
+  > .koch-footer {
+   position:sticky;
+   bottom:0;
+   z-index:-1;
+
+   // Blur the contents while keeping the footer background opaque at the edges.
+   &:not(:has(:focus-visible)) {
+    filter:var(--koch-footer-darken,none);
+    > .container {filter:var(--koch-footer-blur,none);}
+   }
+
+   // Let the browser scroll a keyboard-focused link into view.
+   &:has(:focus-visible) {position:relative;}
+  }
+ }
+}
 @media (prefers-reduced-motion:reduce) {.koch *, .koch *:before,.koch *:after {scroll-behavior:auto!important;transition:none!important;}}
 
 .koch .koch-page-hero-copy {border-top:6px solid var(--koch-accent);}

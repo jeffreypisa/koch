@@ -1,0 +1,11 @@
+{
+  "identifier" : "4D58E7D5-820A-41F0-94FA-E27BD157999E",
+  "ignoredFilePatterns" : [
+    "output\/**",
+    ".playwright-cli\/**",
+    "output"
+  ],
+  "remotePath" : "\/emonks.nl\/koch.emonks.nl\/public_html\/wp-content\/themes\/koch",
+  "server" : "Siteground",
+  "usesPublishing" : true
+}

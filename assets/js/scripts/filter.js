@@ -2,7 +2,7 @@ import noUiSlider from 'nouislider';
 import flatpickr from 'flatpickr/dist/flatpickr.js';
 import rangePlugin from 'flatpickr/dist/plugins/rangePlugin.js';
 
-export function filter() {
+export function filter(scrollToFilters) {
         const filterForm = document.querySelector('[data-filter-form]');
         const resultContainer = document.querySelector('#filter-results');
         const loadMoreBtn = document.querySelector('[data-load-more]');
@@ -948,6 +948,7 @@ return data;
 		if (loadMoreControl) loadMoreControl.classList.add('d-none');
                 updateBrowserUrlFromForm();
                 refreshActiveFilterChips();
+                scrollToFilters?.(filterForm);
 		fetchFilteredResults(false);
 	}, 300);
         filterForm.addEventListener('change', event => {
@@ -961,6 +962,7 @@ return data;
                         currentPage = 1;
                         if (loadMoreControl) loadMoreControl.classList.add('d-none');
                         refreshActiveFilterChips();
+                        scrollToFilters?.(filterForm);
                         fetchFilteredResults(false);
                 }, 400));
 
@@ -1053,6 +1055,7 @@ return data;
 
                         // Resultaten verversen
                         refreshActiveFilterChips();
+                        scrollToFilters?.(filterForm);
                         fetchFilteredResults(false);
                 });
         }

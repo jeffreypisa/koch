@@ -1,6 +1,6 @@
 {
   "name": "koch",
-  "version": "3.1.16",
+  "version": "3.2.9",
   "private": true,
   "description": "Maatwerk WordPress starter met Timber, ACF en CodeKit",
   "dependencies": {
@@ -15,7 +15,7 @@
   },
   "scripts": {
     "test:browser": "playwright test",
-    "test:browser:report": "playwright show-report output/playwright/report",
+    "test:browser:report": "node tests/browser/report.cjs",
     "test:browser:cleanup": "node tests/browser/setup.cjs",
     "audit:site": "node scripts/audit-site.cjs"
   }

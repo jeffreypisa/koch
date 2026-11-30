@@ -169,6 +169,7 @@ test('Koch menu keeps its painted panel on close and icon links stay undecorated
         await expect(subject).toHaveCSS('background-image','none');
     }
     await expect(subject.locator('span:not([aria-hidden])')).toHaveCSS('background-image','none');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const footerLink=page.locator('.koch-footer .koch-text-link').first();await footerLink.scrollIntoViewIfNeeded();
     if(info.project.name==='desktop')await footerLink.hover();
     else {await page.keyboard.press('Tab');await footerLink.focus();}

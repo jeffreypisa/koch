@@ -57,7 +57,9 @@ npm run test:browser -- --project=mobile
 npm run test:browser -- --grep "AJAX"
 ```
 
-Het HTML-rapport staat in output/playwright/report/index.html. Bij een fout worden screenshot, foutcontext en een trace bewaard onder output/playwright/results. Rapporten worden niet gecommit en horen niet in een themadistributie of productie-upload. Een groene run heeft geen automatische retries; een mislukte test wordt niet stilzwijgend als geslaagd weergegeven.
+Playwright bewaart het HTML-rapport, screenshots en traces per project in de tijdelijke systeemmap `blanco-browser-<projectcode>`. Open het rapport met `npm run test:browser:report`. Voeg in ieder Nova-publicatieprofiel `output/**` en `.playwright-cli/**` toe aan **Ignored Files** voor oudere testuitvoer en lokaal opgeslagen auditrapporten.
+
+Bij een All-in-One WP Migration-export met dit thema actief worden `output/`, `.playwright-cli/` en `.nova/` van dit thema uitgesloten. De gebouwde sitebestanden in `dist/` gaan mee. Een groene browsercheck heeft geen automatische retries.
 
 De browsercheck is bewust een afzonderlijke opdracht naast scripts/verify-starter.py. De bestaande GitHub-workflow draait de Node-regressies en Python-startscripttests; deze WordPress-browsercontroles draaien lokaal en vragen voor CI een eigen, bereikbare testinstallatie met ACF Pro. Een GitHub-run van alleen de bestaande Node-tests bewijst geen geslaagde browsercheck.
 

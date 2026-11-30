@@ -2,6 +2,63 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 3.2.9 — 2026-11-30
+
+- Scroll na filteren of zoeken naar de bediening van ieder AJAX-archief, met ruimte voor de zichtbare vaste header.
+
+## 3.2.8 — 2026-11-30
+
+- Toon één focusrand rond het zoekveld
+
+## 3.2.7 — 2026-11-30
+
+- Behoud de menufoto tijdens het wisselen tussen links onder Over ons.
+
+## 3.2.6 — 2026-11-30
+
+- Vervaag alleen de footerinhoud zodat de donkere achtergrond tijdens het onthullen tot aan de randen egaal blijft.
+
+## 3.2.5 — 2026-11-30
+
+- Verduister en vervaag de footer subtiel bij het onthullen en laat beide effecten verdwijnen zodra de helft zichtbaar is.
+
+## 3.2.4 — 2026-11-30
+
+- Laat de donkere footer achter de pagina vandaan komen bij het scrollen en houd de CTA in de normale scrollstroom.
+
+## 3.2.3 — 2026-11-30
+
+- Scroll bij het kiezen of wissen van een categorie op Kennis naar de filterbalk met ruimte voor de header.
+
+## 3.2.2 — 2026-11-30
+
+- Laat de FAQ-titel en vragen samen infaden en lijn de vraagiconen uit op de eerste titelregel.
+
+## 3.2.1 — 2026-11-30
+
+- Geef mobiele paginahero’s een eigen uitsnede en beperk de overlap van het afgeronde tekstvlak.
+
+## 3.2.0 — 2026-11-30
+
+- Laat bezoekers in Klantervaring naar het volgende of vorige citaat swipen met behoud van de bestaande reviewtabs.
+
+## 3.1.20 — 2026-11-30
+
+- Verbeter de mobiele ritmiek en leesbaarheid tussen de rechtsgebiedenlijst, introductie, het citaat en de foto op de homepage.
+
+## 3.1.19 — 2026-11-30
+
+- Geef de offerteknop, zoekknop en menuknop op tablet meer onderlinge ruimte.
+
+## 3.1.18 — 2026-11-30
+
+- Gebruik het schild met de K uit het Koch-logo als favicon.
+
+## 3.1.17 — 2026-11-30
+
+- Gebruik op elk mobiel menuniveau de desktopanimatie voor alle rijen en centreer het sluitkruis.
+- Bewaar browsertestbestanden buiten het thema en sluit lokale testuitvoer uit van WordPress-migraties.
+
 ## 3.1.16 — 2026-11-30
 
 - Laat Tekst naast grote foto op alle pagina’s zonder boven- en onderpadding aansluiten op aangrenzende stroken.

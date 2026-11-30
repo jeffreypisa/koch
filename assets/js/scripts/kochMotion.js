@@ -294,10 +294,45 @@ function drawDecorativeLines(preference) {
     }, { once: true });
 }
 
+function revealFooter(preference) {
+    const footer = document.querySelector('body > .koch-footer');
+    const cover = footer?.previousElementSibling;
+    if (!cover) return;
+
+    let frame = 0;
+    let lastProgress;
+    const update = () => {
+        frame = 0;
+        const viewportHeight = window.innerHeight;
+        const half = Math.min(footer.offsetHeight, viewportHeight) / 2;
+        const revealed = Math.max(0, viewportHeight - cover.getBoundingClientRect().bottom);
+        const progress = !preference.matches && half ? Math.min(1, revealed / half) : 1;
+        if (progress === lastProgress) return;
+        lastProgress = progress;
+        footer.style.setProperty('--koch-footer-darken', progress < 1 ? `brightness(${(.7 + .3 * progress).toFixed(3)})` : '');
+        footer.style.setProperty('--koch-footer-blur', progress < 1 ? `blur(${(4 * (1 - progress)).toFixed(2)}px)` : '');
+    };
+    const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    preference.addEventListener('change', schedule);
+    if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(schedule);
+        observer.observe(footer);
+        observer.observe(document.body);
+    }
+}
+
 // Optional enhancements leave the underlying content available without motion.
 export function kochMotion() {
     if (!document.body.classList.contains('koch') || !Element.prototype.animate) return;
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    revealFooter(preference);
     const drawAfterRestore = () => requestAnimationFrame(() => drawDecorativeLines(preference));
     const navigation = performance.getEntriesByType('navigation')[0];
     if (document.readyState !== 'complete' && (location.hash || ['reload', 'back_forward'].includes(navigation?.type))) {
@@ -308,6 +343,8 @@ export function kochMotion() {
     const running = new Map();
     const seen = new WeakSet();
     const easing = 'cubic-bezier(.22,1,.36,1)';
+    const menu = document.querySelector('[data-koch-menu]');
+    const hasColumns = matchMedia('(min-width:768px)');
     const animate = (element, frames, options = {}) => {
         if (!element || preference.matches || document.hidden || !element.getClientRects().length) return;
         running.get(element)?.cancel();
@@ -342,8 +379,9 @@ export function kochMotion() {
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) running.forEach(animation => animation.cancel());
     });
-    // Focusing an element always takes precedence over an entrance animation.
+    // Keep keyboard focus visible without interrupting the mobile fade on touch.
     document.addEventListener('focusin', event => {
+        if (menu?.contains(event.target) && !hasColumns.matches && !event.target.closest(':focus-visible')) return;
         running.forEach((animation, element) => {
             if (element.contains(event.target) || event.target.contains(element)) animation.cancel();
         });
@@ -357,11 +395,10 @@ export function kochMotion() {
         window.addEventListener('resize', finishOnWidthChange);
         revealHomeHero(hero, animate).finally(() => window.removeEventListener('resize', finishOnWidthChange));
     }
-    const menu = document.querySelector('[data-koch-menu]');
     if (menu) {
         const tablet = matchMedia('(min-width:768px) and (max-width:991.98px)');
-        const hasColumns = matchMedia('(min-width:768px)');
         const areaTiles = [...menu.querySelectorAll('[data-koch-area]')];
+        const areasBack = menu.querySelector('[data-koch-menu-back]');
         const canAnimateLengths = Boolean(CSS.registerProperty);
         let resetWipe;
         const stopWipe = () => {
@@ -381,56 +418,73 @@ export function kochMotion() {
             if (!element || element.closest(':focus-visible') || element.querySelector(':focus-visible')) return;
             animate(element, [{ opacity: .28 }, { opacity: 1 }], { duration: 260, delay, fill: 'backwards' });
         };
-        const fadeRows = rows => rows.forEach((row, index) => fade(row, Math.min(index * 45, 180)));
+        const primaryLinks = '.koch-menu-primary a';
+        const mobileRows = {
+            primary: primaryLinks,
+            areas: '[data-koch-area]',
+            about: '[data-koch-about-panel] a, [data-koch-about-back]',
+            subjects: '[data-koch-panel]:not([hidden]) :is(a, [data-koch-subject-back])',
+        };
+        const riseMenuRow = (row, delay) => {
+            if (row.matches(':focus-visible')) return;
+            if (!canAnimateLengths) {
+                animate(row, [{ opacity: .08 }, { opacity: 1 }], { duration: 760, delay, fill: 'backwards' });
+                return;
+            }
+            const animation = rise(row, delay, 36, true);
+            if (!animation) return;
+            const divider = row.style.getPropertyValue('--koch-menu-row-divider') || getComputedStyle(row).borderBottomColor;
+            row.style.setProperty('--koch-menu-row-divider', divider);
+            row.setAttribute('data-koch-row-rising', '');
+            const reset = () => {
+                if (running.has(row)) return;
+                row.removeAttribute('data-koch-row-rising');
+                row.style.removeProperty('--koch-menu-row-divider');
+            };
+            animation.addEventListener('finish', reset, { once: true });
+            animation.addEventListener('cancel', reset, { once: true });
+        };
+        const rowDelay = index => 200 + index * 95;
+        let mobileRevealQueued = false;
+        const revealMobileMenu = () => {
+            if (mobileRevealQueued) return;
+            mobileRevealQueued = true;
+            // Opening can also switch the active view. Read the settled view and focus once.
+            queueMicrotask(() => {
+                mobileRevealQueued = false;
+                if (!isOpen() || hasColumns.matches) return;
+                cancelWithin(menu);
+                const view = menu.dataset.mobileView;
+                const rows = [...menu.querySelectorAll(mobileRows[view] || primaryLinks)];
+                // The back button for the area list is placed last with CSS order.
+                if (view === 'areas') rows.push(areasBack);
+                const visibleRows = rows.filter(row => row?.getClientRects().length);
+                visibleRows.forEach((row, index) => riseMenuRow(row, rowDelay(index)));
+                menu.querySelectorAll('.koch-menu-actions a').forEach((link, index) => {
+                    if (!link.matches(':focus-visible')) rise(link, rowDelay(visibleRows.length + index), 36);
+                });
+            });
+        };
         const riseMenuLinks = () => {
             const panel = menu.querySelector('[data-koch-panel]:not([hidden]), [data-koch-about-panel]:not([hidden])');
             if (!panel) return;
-            const links = panel.querySelectorAll('a');
-            links.forEach((row, index) => {
-                if (row.matches(':focus-visible')) return;
-                const delay = 200 + index * 95;
-                if (!canAnimateLengths) {
-                    animate(row, [{ opacity: .08 }, { opacity: 1 }], { duration: 760, delay, fill: 'backwards' });
-                    return;
-                }
-                const animation = rise(row, delay, 36, true);
-                if (!animation) return;
-                const divider = row.style.getPropertyValue('--koch-menu-row-divider') || getComputedStyle(row).borderBottomColor;
-                row.style.setProperty('--koch-menu-row-divider', divider);
-                row.setAttribute('data-koch-row-rising', '');
-                const reset = () => {
-                    if (running.has(row)) return;
-                    row.removeAttribute('data-koch-row-rising');
-                    row.style.removeProperty('--koch-menu-row-divider');
-                };
-                animation.addEventListener('finish', reset, { once: true });
-                animation.addEventListener('cancel', reset, { once: true });
-            });
-            fade(panel.querySelector('.koch-mobile-menu-back'), 200 + links.length * 95);
+            panel.querySelectorAll('a').forEach((row, index) => riseMenuRow(row, rowDelay(index)));
         };
         const revealAreas = () => {
             areaTiles.forEach((tile, index) => {
                 if (tile.matches(':focus-visible')) return;
                 for (const part of tile.children) {
-                    if (hasColumns.matches) {
-                        animate(part, [
-                            { opacity: .34, transform: 'translateY(10px)' },
-                            { opacity: 1, transform: 'translateY(0)' },
-                        ], { duration: 520, delay: 20 + index * 45, fill: 'backwards' });
-                    } else fade(part, 35 + index * 55);
+                    animate(part, [
+                        { opacity: .34, transform: 'translateY(10px)' },
+                        { opacity: 1, transform: 'translateY(0)' },
+                    ], { duration: 520, delay: 20 + index * 45, fill: 'backwards' });
                 }
             });
-            fade(menu.querySelector('[data-koch-menu-back]'), 35 + areaTiles.length * 55);
+            fade(areasBack, 35 + areaTiles.length * 55);
         };
-        menu.addEventListener('koch:mobile-menu-changed', event => {
-            cancelWithin(menu);
-            if (!isOpen()) return;
-            const { view } = event.detail;
-            if (view === 'primary') fadeRows(menu.querySelectorAll('.koch-menu-primary a'));
-            if (view === 'areas') revealAreas();
-            if (view === 'about' || view === 'subjects') riseMenuLinks();
-        });
+        menu.addEventListener('koch:mobile-menu-changed', revealMobileMenu);
         menu.addEventListener('koch:section-changed', () => {
+            if (!hasColumns.matches) return;
             const areas = menu.querySelector('.koch-menu-areas');
             const about = menu.querySelector('[data-koch-about-panel]');
             cancelWithin(areas);
@@ -440,13 +494,17 @@ export function kochMotion() {
             if (about && !about.hidden) riseMenuLinks();
         });
         menu.addEventListener('takeover:opened', () => {
+            if (!hasColumns.matches) {
+                revealMobileMenu();
+                return;
+            }
             cancelWithin(menu);
-            fadeRows(menu.querySelectorAll('.koch-menu-primary a'));
+            menu.querySelectorAll(primaryLinks).forEach((row, index) => fade(row, Math.min(index * 45, 180)));
             revealAreas();
             riseMenuLinks();
-            menu.querySelectorAll('.koch-menu-actions a').forEach((link, index) => fade(link, 180 + index * 45));
         });
         menu.addEventListener('koch:area-changed', event => {
+            if (!hasColumns.matches) return;
             stopWipe();
             menu.querySelectorAll('[data-koch-panel]').forEach(cancelWithin);
             if (!isOpen()) return;
@@ -535,7 +593,8 @@ export function kochMotion() {
         '.section-koch_portret > .container > .row > :not(.koch-portrait)',
         '.section-koch_locaties .section-intro',
         '.koch-history > .section-intro',
-        '.section-accordion .koch-faq > .text-center, .section-accordion .koch-faq-item',
+        '.section-accordion .koch-faq:not(:has(> .koch-faq-filters))',
+        '.section-accordion .koch-faq:has(> .koch-faq-filters) .koch-faq-item',
         '.tab-pane.active .koch-area-feature-copy > *',
     ].join(', ');
     const animateStrip = content => {

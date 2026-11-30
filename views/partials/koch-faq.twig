@@ -1,6 +1,6 @@
 <div class="koch-faq" data-koch-faq>
 {% if koch_faq is defined %}
-<form class="koch-faq-filters" method="get" action="{{ koch_faq.url }}"{% if koch_faq.ajax %} data-filter-form data-filter-action="koch_faq_filter" data-filter-url-base="{{ koch_faq.url }}"{% endif %}>
+<form class="koch-faq-filters" method="get" action="{{ koch_faq.url }}"{% if koch_faq.ajax %} data-filter-form data-scroll-to-filters data-filter-action="koch_faq_filter" data-filter-url-base="{{ koch_faq.url }}"{% endif %}>
     <div class="koch-faq-search">
         <label class="visually-hidden" for="faq-vraag">Zoeken in veelgestelde vragen</label>
         <input class="form-control" type="search" id="faq-vraag" name="faq_vraag" placeholder="Zoeken" value="{{ koch_faq.query }}" maxlength="200" data-filter-search data-filter-name="faq_vraag" data-filter-url-sync-input="true">

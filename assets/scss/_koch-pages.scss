@@ -306,9 +306,9 @@
  .koch-faq-search button:focus-visible {outline:2px solid var(--koch-ink);outline-offset:-2px;}
  .koch-faq-item {border-bottom:1px solid #aaa;padding:1.5rem 0;}
  .koch-faq-item {color:var(--koch-ink);}
- .koch-faq-item summary {list-style:none;cursor:pointer;color:inherit;font-family:$headings-font-family;font-size:22px;line-height:28px;display:flex;justify-content:space-between;gap:1.5rem;align-items:center;}
+ .koch-faq-item summary {list-style:none;cursor:pointer;color:inherit;font-family:$headings-font-family;font-size:22px;line-height:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:start;overflow-wrap:anywhere;}
  .koch-faq-item summary::-webkit-details-marker {display:none;}
- .koch-faq-item summary::after {content:'';flex:0 0 24.1777px;height:24px;background:url('../images/figma/koch-faq-closed.svg') center no-repeat;}
+ .koch-faq-item summary::after {content:'';width:24.1777px;height:24px;margin-block-start:calc((1lh - 24px) / 2);background:url('../images/figma/koch-faq-closed.svg') center no-repeat;}
  .koch-faq-item[open][name] summary::after {background-image:url('../images/figma/koch-faq-open.svg');}
  .koch-faq-item summary:focus-visible {outline:2px solid var(--koch-ink);outline-offset:8px;}
  .koch-faq-item .rich-text {padding:1rem 3rem 0 0;font-size:16px;line-height:1.75;}
@@ -316,6 +316,7 @@
  .koch-search-hero>.container,.koch-search-results>.container {max-width:min(1044px, var(--koch-container-width, 1044px));padding-inline:24px;}
  .koch-search-hero h1 {margin-bottom:12px;}
  .koch-search-hero input {height:52px;padding:0 5.25rem 0 30px;border:0;border-radius:8px;font:300 16px/28px $font-family-sans-serif;}
+ .koch-search-hero input:focus {box-shadow:none;}
  .koch-search-hero input::placeholder {color:#5a5b62;}
  .koch-search-hero button {position:absolute;inset-block:0;inset-inline-end:0;width:84px;background:transparent;border:0;border-radius:0 8px 8px 0;display:grid;place-items:center;}
  .koch-search-results {background:#fbfbfb;}

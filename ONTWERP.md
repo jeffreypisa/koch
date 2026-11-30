@@ -243,6 +243,8 @@ Vanaf 1.20.3 sluit de onderkant van de actieve markering aan op de onderkant van
 
 Vanaf 1.21.0 verschijnt het actieve citaat bij het eerste zichtmoment en bij tabwissels met een korte opwaartse beweging, oplopende dekking en afnemende onscherpte. Het bestaande bewegingsbeheer annuleert de animatie bij snel wisselen, focus in het citaat of inschakelen van verminderde beweging. De hoogte van de reviewstrook volgt de bestaande tabindeling.
 
+In Klantervaring wisselt een horizontale veeg over het citaat één review per gebaar. De naam en markering volgen de actieve review. Verticaal scrollen en zoomen blijven beschikbaar. De reeks stopt bij de eerste en laatste review.
+
 ## Links, formulier, footer en strookruimte — 1.21.1
 
 De fotostrook vergroot de foto en het gespiegelde deel bij hover vanaf dezelfde naad. De onderstreping staat op de tekstlabels van links, inclusief pijllinks, en is ook zichtbaar bij toetsenbordfocus. Verminderde beweging schakelt de zoom en animatieduur uit.
@@ -353,9 +355,13 @@ Het mobiele hoofdmenu en alle submenurijen gebruiken op gebruikersverzoek Source
 
 De mobiele homepage volgt voor de horizontale uitlijning Figma 155:6435, 166:6863 en 182:8406. De tekstkantlijn van 36 px loopt door van de hero tot de locaties en het offerteformulier. Het kader van het rechtsgebiedenmenu begint op 20 px, met de icoonpositie op dezelfde kantlijn als de tekst erboven. De originele mobiele chevrons nemen de kleur van hun rij over. In het gekozen rechtsgebied neemt ook het rechtsgebiedicoon de tekstkleur over. De ingeklapte lijst toont de accentkleuren uit het ontwerp.
 
+Op mobiel volgt ‘Alles begint met uw verhaal’ na de rechtsgebiedenlijst met één strookafstand van 44 px. De introductie gebruikt de gewone H2-schaal. Een dunne turquoise lijn markeert de overgang naar het citaat, ontleend aan de mobiele reviewopbouw in 155:6435. Het citaat staat op 18/27 px met de naam en bron direct eronder. De strook eindigt met 44 px ruimte tot de schermbrede foto.
+
 ## Lijnen per paginatype
 
 Contact (1:1893) heeft één horizontale lijn onder de hero en één tussen het formulier en de locaties. De desktoplijnen blijven bij de buitenmaat uitgelijnd en de binnenste lijnen volgen de locatiekaarten tot de grijze achtergrond. De standaard paginahero deelt de onderlijn. Mobiel blijven de horizontale scheidingen zichtbaar zonder het verticale desktopraster. Home en Zoeken volgen hun eigen hero-opbouw.
+
+De gewone paginahero gebruikt onder 768 px de bestaande beeldrol `koch-hero-mobile` (375:212) via de image-helper. De foto bepaalt zelf de beeldhoogte. De afgeronde witte tekstkaart overlapt de onderste 24 px, onafhankelijk van de tekstlengte. De aparte kennishero gebruikt zijn bestaande mobiele beeldrol en stapeling.
 
 De desktopovergangen rond het formulier volgen Contact, Home (1:2856), Over ons (1:1710), het kennisarchief (1:4004) en de rechtsgebiedframes (1:3498 en 1:3759). De horizontale scheiding tussen rechtsgebiedonderwerpen volgt de stroken, ongeacht het beeldformaat. Kennis- en teamkaarten delen de dunne neutrale omranding. In een kennisartikel (1:1357) volgen beide lijnen rond de titel het artikelraster. Op de 404 (1:1101) lopen de twee horizontale lijnen in wit over groen en in grijs door op het tekstvlak.
 
@@ -395,7 +401,7 @@ Vanaf tablet wordt de geselecteerde tegel van links naar rechts gevuld. Achtergr
 
 De linkrijen in de takeover komen op dezelfde manier binnen als in de rechtsgebiedtabs. Tekst, scheidingslijn en eventuele pijl schuiven per rij vanaf 36 px omhoog terwijl het klikvlak blijft staan. Toetsenbordfocus maakt de link direct volledig zichtbaar.
 
-Veelgestelde vragen gebruiken per FAQ-strook één open antwoord tegelijk. In de footer blijft de linktekst wit bij aanwijzen en toetsenbordfocus.
+Veelgestelde vragen gebruiken per FAQ-strook één open antwoord tegelijk. Het label, de titel en de vragen faden samen in zodra de strookinhoud in beeld komt. De originele open- en dichticonen staan op de rechterkantlijn en zijn gecentreerd op de eerste titelregel, conform Figma 1:3453 en 117:5949. Bij meerregelige vraagtitels blijft dezelfde uitlijning gelden. In de footer blijft de linktekst wit bij aanwijzen en toetsenbordfocus.
 
 Een andere rechtsgebiedtegel reageert na 100 ms stilstand van de muis. Bij het openen van een submenu schuift ook de dikke markering van de actieve link mee met de tekst en de scheidingslijn.
 
@@ -435,7 +441,7 @@ In artikelframe 1:1357 omvatten de twee scheidingslijnen de titel én introducti
 
 ## Header en takeover op tablet
 
-De staande tabletframes 205:7225, 205:7614 en 205:7520 tonen een witte header van 116 px, het logo op 64 px van links en de compacte offerteknop, zoekknop en sluitknop rechts. Die volgorde, maten en tableticonen gelden bij 768–991 px. De twee iconen hebben afzonderlijke klikvlakken van 28 × 44 px.
+De staande tabletframes 205:7225, 205:7614 en 205:7520 tonen een witte header van 116 px, het logo op 64 px van links en de compacte offerteknop, zoekknop en sluitknop rechts. Die volgorde, maten en tableticonen gelden bij 768–991 px. De twee iconen hebben afzonderlijke klikvlakken van 28 × 44 px. Op gebruikersverzoek staat er 16 px tussen de drie bedieningselementen.
 
 Op tablet openen de hoofdmenulinks hun paneel bij klik, tik of toetsenbordactivatie. Pijltjestoetsen blijven beschikbaar op de tegels. ‘Hoofdmenu’ staat in een eigen rasterrij boven de tegels en zet de focus terug op ‘Onze rechtsgebieden’. De desktopweergave behoudt de bestaande hoverinteractie.
 
@@ -443,11 +449,13 @@ Op tablet openen de hoofdmenulinks hun paneel bij klik, tik of toetsenbordactiva
 
 Op tablet staan het footerlogo en de ondertekst gecentreerd boven drie gelijke menukolommen, met 40 px tussen de twee rijen. In het takeover-menu delen de onderste linkrij en de hoofdmenu-items hun linkerrand. Als een teasertitel van kleur verandert bij hover of focus, volgt de tekstlink diezelfde kleur, inclusief pijl en onderstreping.
 
-Het headerlogo lijnt vanaf tablet uit op of binnen de verticale ontwerplijn. De minimale afstand op desktop is 36 px. Op mobiel eindigen het hamburgericoon en het sluitkruis beide op de rechter contentmarge van 36 px. De Terug-rijen en de links in de mobiele actiebalk doen mee in de gespreide entree. Op desktop gebruiken Hoofdmenu, Over ons en de rechtsgebieden dezelfde rijhoogte, afgestemd op de beschikbare vensterhoogte. Lange submenus blijven bereikbaar via scrollen.
+Het headerlogo lijnt vanaf tablet uit op of binnen de verticale ontwerplijn. De minimale afstand op desktop is 36 px. Op mobiel eindigt het hamburgericoon op de rechter contentmarge van 36 px. Het sluitkruis staat midden in de ronde knop. Op elk mobiel menuniveau faden de volledige zichtbare rijen één voor één in terwijl ze omhoogkomen, met dezelfde beweging en timing als de desktop-onderwerplinks. De reeks loopt van de eerste link tot en met de Terug-rij en de links in de actiebalk. De focusrij bij toetsenbordbediening en alle rijen bij verminderde beweging zijn direct volledig zichtbaar. Op desktop gebruiken Hoofdmenu, Over ons en de rechtsgebieden dezelfde rijhoogte, afgestemd op de beschikbare vensterhoogte. Lange submenus blijven bereikbaar via scrollen.
 
 Voor de mobiele footer volgt de actiestrook Figma 213:6053 met logo en knop naast elkaar en circa 31 px van de actiestrook tot de linkkolommen. De actuele contact- en juridische links komen uit WordPress. Op het mobiele Kennisoverzicht volgt de titel na het fotovlak met 32 px bovenruimte. De cijferstrook volgt de rijhoogte van circa 85 px uit Figma 228:6034.
 
 ## Zoeken
+
+Het actieve zoekveld gebruikt één zichtbare focusrand.
 
 Figma 1:1129 gebruikt een zoekveld van 996 × 52 px, een resultatenlijst op dezelfde inhoudskantlijn en beeldvakken van 94 × 103 px met 31 px tussen de rijen op desktop. De resultaten behouden de twee tekstniveaus en het originele zoekicoon. De miniaturen gebruiken de uitgelichte afbeelding, dezelfde bron als de hero en de rechtsgebiedtabs. De gedeelde beeldhelper levert het WordPress-beeld met zijn afmetingen en bronformaten. De vorm snijdt het beeld centraal uit. Zonder afbeelding blijft het grijze beeldvak uit Figma staan. Deze opbouw geldt ook voor AJAX-resultaten.
 

@@ -2,6 +2,105 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
+      "version": "3.2.9",
+      "date": "2026-11-30",
+      "changes": [
+        "Scroll na filteren of zoeken naar de bediening van ieder AJAX-archief, met ruimte voor de zichtbare vaste header."
+      ]
+    },
+    {
+      "version": "3.2.8",
+      "date": "2026-11-30",
+      "changes": [
+        "Toon één focusrand rond het zoekveld"
+      ]
+    },
+    {
+      "version": "3.2.7",
+      "date": "2026-11-30",
+      "changes": [
+        "Behoud de menufoto tijdens het wisselen tussen links onder Over ons."
+      ]
+    },
+    {
+      "version": "3.2.6",
+      "date": "2026-11-30",
+      "changes": [
+        "Vervaag alleen de footerinhoud zodat de donkere achtergrond tijdens het onthullen tot aan de randen egaal blijft."
+      ]
+    },
+    {
+      "version": "3.2.5",
+      "date": "2026-11-30",
+      "changes": [
+        "Verduister en vervaag de footer subtiel bij het onthullen en laat beide effecten verdwijnen zodra de helft zichtbaar is."
+      ]
+    },
+    {
+      "version": "3.2.4",
+      "date": "2026-11-30",
+      "changes": [
+        "Laat de donkere footer achter de pagina vandaan komen bij het scrollen en houd de CTA in de normale scrollstroom."
+      ]
+    },
+    {
+      "version": "3.2.3",
+      "date": "2026-11-30",
+      "changes": [
+        "Scroll bij het kiezen of wissen van een categorie op Kennis naar de filterbalk met ruimte voor de header."
+      ]
+    },
+    {
+      "version": "3.2.2",
+      "date": "2026-11-30",
+      "changes": [
+        "Laat de FAQ-titel en vragen samen infaden en lijn de vraagiconen uit op de eerste titelregel."
+      ]
+    },
+    {
+      "version": "3.2.1",
+      "date": "2026-11-30",
+      "changes": [
+        "Geef mobiele paginahero’s een eigen uitsnede en beperk de overlap van het afgeronde tekstvlak."
+      ]
+    },
+    {
+      "version": "3.2.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Laat bezoekers in Klantervaring naar het volgende of vorige citaat swipen met behoud van de bestaande reviewtabs."
+      ]
+    },
+    {
+      "version": "3.1.20",
+      "date": "2026-11-30",
+      "changes": [
+        "Verbeter de mobiele ritmiek en leesbaarheid tussen de rechtsgebiedenlijst, introductie, het citaat en de foto op de homepage."
+      ]
+    },
+    {
+      "version": "3.1.19",
+      "date": "2026-11-30",
+      "changes": [
+        "Geef de offerteknop, zoekknop en menuknop op tablet meer onderlinge ruimte."
+      ]
+    },
+    {
+      "version": "3.1.18",
+      "date": "2026-11-30",
+      "changes": [
+        "Gebruik het schild met de K uit het Koch-logo als favicon."
+      ]
+    },
+    {
+      "version": "3.1.17",
+      "date": "2026-11-30",
+      "changes": [
+        "Gebruik op elk mobiel menuniveau de desktopanimatie voor alle rijen en centreer het sluitkruis.",
+        "Bewaar browsertestbestanden buiten het thema en sluit lokale testuitvoer uit van WordPress-migraties."
+      ]
+    },
+    {
       "version": "3.1.16",
       "date": "2026-11-30",
       "changes": [

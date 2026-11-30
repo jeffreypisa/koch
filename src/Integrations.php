@@ -2,6 +2,13 @@
 namespace Blanco;
 final class Integrations {
     public function __construct(){
+        add_filter('ai1wm_exclude_themes_from_export', static function (array $paths): array {
+            $theme = get_template_directory();
+            foreach (['output', '.playwright-cli', '.nova'] as $directory) {
+                $paths[] = $theme . '/' . $directory;
+            }
+            return $paths;
+        });
         foreach(['sgo_js_minify_exclude','sgo_javascript_combine_exclude'] as $hook)add_filter($hook,static fn($handles)=>array_values(array_unique(array_merge($handles,['blanco','blanco-archive','blanco-slider','blanco-gallery']))));
         add_filter('acf/load_field/key=field_blanco_archief_type',static function($field){$field['choices']=[];foreach(Content::types() as $type)if($type->name!=='attachment')$field['choices'][$type->name]=$type->labels->name;return $field;});
         add_filter('fluentform/rendering_field_data_button',static function($data){if(Theme::config()['modules']['forms']&&($data['attributes']['type']??'')==='submit')$data['attributes']['class']=trim(($data['attributes']['class']??'').' btn btn-primary');return $data;});

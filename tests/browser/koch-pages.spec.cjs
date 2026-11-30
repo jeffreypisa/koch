@@ -185,6 +185,27 @@ test('Koch vertical lines follow the full strip and the Figma sides',async({page
     expect(await lines('.koch-error')).toMatchObject({left:white,right:ink});
 });
 
+test('Koch mobile page hero uses the mobile crop with a fixed overlap',async({page,isMobile})=>{
+    test.skip(!isMobile,'Checks the mobile photo and copy geometry');
+    for (const path of ['/contact/','/rechtsgebieden/onroerend-goed/woning-kopen/']) {
+        await page.goto(url(path));
+        const hero = page.locator('.koch-page-hero');
+        await expect(hero.locator('.koch-page-hero-image picture source')).toHaveAttribute('media','(max-width: 767.98px)');
+        const measure = () => hero.evaluate(async element => {
+            const image = element.querySelector('img');
+            await image.decode();
+            const photo = image.getBoundingClientRect();
+            const copy = element.querySelector('.koch-page-hero-copy').getBoundingClientRect();
+            return {height:photo.height, ratio:photo.width/photo.height, overlap:photo.bottom-copy.top};
+        });
+        const initial = await measure();
+        expect(initial.ratio).toBeCloseTo(375/212,2);
+        expect(initial.overlap).toBeCloseTo(24,1);
+        await hero.locator('.lead').evaluate(element => { element.textContent = element.textContent.repeat(4); });
+        expect(await measure()).toEqual(initial);
+    }
+});
+
 test('Koch reviews switch with a sliding indicator and remain readable without JavaScript',async({page,browser,isMobile})=>{
     await page.goto(url('/'));
     const reviews=page.locator('[data-koch-review]').first();
@@ -223,6 +244,11 @@ test('Koch reviews switch with a sliding indicator and remain readable without J
     await expect(indicator).toHaveCSS('transition-duration','0s');
     await tabs.nth(1).click();
     expect(await isEntering()).toBe(false);
+    if (!isMobile) {
+        await quote.hover();
+        await page.mouse.wheel(70,0);
+        await expect(tabs.nth(2)).toHaveAttribute('aria-selected','true');
+    }
 
     const noJs=await browser.newContext({javaScriptEnabled:false,ignoreHTTPSErrors:true});
     try {
@@ -233,6 +259,51 @@ test('Koch reviews switch with a sliding indicator and remain readable without J
         await expect(quotes.first()).toBeVisible();
         await expect(fallback.getByRole('tablist',{name:'Reviews'})).toHaveCount(0);
     } finally { await noJs.close(); }
+});
+
+test('Koch reviews swipe one at a time and leave vertical scrolling available',async({page,context,isMobile})=>{
+    test.skip(!isMobile,'Touch gesture on a mobile viewport');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(url('/'));
+    const reviews = page.locator('[data-koch-review]').first();
+    const tabs = reviews.getByRole('tab');
+    const surface = reviews.locator('.koch-review-quotes');
+    const cdp = await context.newCDPSession(page);
+    const swipe = async (dx,dy) => {
+        const box = await surface.boundingBox();
+        const x = Math.round(box.x + box.width / 2 - dx / 2);
+        const y = Math.round(box.y + box.height / 2 - dy / 2);
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+        for (const fraction of [.25,.5,.75,1]) {
+            await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*fraction,y:y+dy*fraction}]});
+        }
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    };
+    const selected = async index => {
+        await expect(tabs.nth(index)).toHaveAttribute('aria-selected','true');
+        await expect(reviews.getByRole('tabpanel')).toHaveAttribute('id',await tabs.nth(index).getAttribute('aria-controls'));
+    };
+
+    await surface.evaluate(el=>el.scrollIntoView({block:'end'}));
+    const initialScroll = await page.evaluate(()=>window.scrollY);
+    await swipe(-25,0);
+    await selected(0);
+    await swipe(112,0);
+    await selected(0);
+    await swipe(-112,0);
+    await selected(1);
+    await swipe(-112,0);
+    await selected(2);
+    await swipe(-112,0);
+    await selected(2);
+    expect(await page.evaluate(()=>window.scrollY)).toBe(initialScroll);
+    const scroller = reviews.locator('[data-review-tabs]');
+    expect(await scroller.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
+    await swipe(112,0);
+    await selected(1);
+    await swipe(0,-112);
+    await selected(1);
+    await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(initialScroll);
 });
 
 test('Koch grey FAQ keeps strip spacing and specialist buttons have room after text',async({page})=>{
@@ -579,6 +650,48 @@ test('Koch filter spacing follows the overview designs', async ({page}) => {
     }
 });
 
+test('Koch archive controls scroll below fixed or revealed headers and to the top otherwise', async ({page}) => {
+    const {token} = JSON.parse(fs.readFileSync(statePath));
+
+    for (const [mode, fromBelow, reducedMotion, headerVisible] of [
+        ['static', false, 'reduce', false],
+        ['fixed', false, 'reduce', true],
+        ['reveal', false, 'reduce', false],
+        ['reveal', true, 'no-preference', true],
+        ['reveal', true, 'reduce', false],
+    ]) {
+        await page.emulateMedia({reducedMotion});
+        // The generic test bridge omits Koch's mobile reveal header.
+        await page.setExtraHTTPHeaders(mode === 'reveal' ? {} : {'X-Blanco-E2E': token});
+        const path = mode === 'reveal' ? '/ons-team/' : '/ons-team/?e2e_menu=takeover&e2e_scroll=' + mode;
+        await page.goto(url(path));
+        const header = page.locator('.header');
+        const form = page.locator('.koch-archive form');
+        await expect(header).toHaveAttribute('data-scroll-mode', mode);
+        if (mode === 'fixed') await expect(header).toHaveClass(/is-sticky/);
+        if (fromBelow) {
+            await page.evaluate(() => window.scrollTo(0, 900));
+            await expect(header).toHaveClass(/\bhidden\b/);
+        }
+
+        // Change the native selection without Playwright scrolling the control into view first.
+        await Promise.all([
+            page.waitForResponse(response => response.url().includes('admin-ajax.php') && response.request().postData()?.includes('blanco_filter')),
+            form.locator('select[name="functie"]').evaluate(select => {
+                select.value = 'notaris';
+                select.dispatchEvent(new Event('change', {bubbles: true}));
+            }),
+        ]);
+        await expect.poll(() => form.evaluate(element => {
+            const header = document.querySelector('.header');
+            const headerBottom = header.classList.contains('is-sticky') ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+            return Math.abs(element.getBoundingClientRect().top - headerBottom);
+        }), {message: `${mode} with ${reducedMotion}${fromBelow ? ' while scrolling up' : ''}`}).toBeLessThanOrEqual(1);
+        if (headerVisible) await expect(header).toHaveCSS('position', 'fixed');
+        expect(await header.evaluate(element => element.getBoundingClientRect().bottom > 1)).toBe(headerVisible);
+    }
+});
+
 test('Koch archive design keeps native categories, AJAX and reload scopes',async({page})=>{
     await page.goto(url('/kennisoverzicht/'));
     const archive=page.locator('.koch-archive');
@@ -599,6 +712,12 @@ test('Koch archive design keeps native categories, AJAX and reload scopes',async
     await expect(card.locator('.koch-link-arrow')).toHaveCSS('mask-image',/koch-hero-link-arrow\.svg/);
     const category=page.locator('.koch-category-filter input[value="familierecht"]');
     await category.locator('..').click();await expect(page).toHaveURL(/rechtsgebied=familierecht/);
+    await expect.poll(() => categoryOptions.evaluate(options => {
+        const filters = options.closest('fieldset');
+        const header = document.querySelector('.header');
+        const headerBottom = Math.max(0, header.getBoundingClientRect().bottom);
+        return Math.abs(filters.getBoundingClientRect().top - headerBottom);
+    })).toBeLessThanOrEqual(1);
     await expect.poll(allCategoriesIcon).toMatch(/koch-category-unselected\.svg/);
     await expect.poll(()=>page.locator('#filter-results .koch-archive-card').count()).toBe(1);
     await page.reload();await expect(category).toBeChecked();await expect(page.locator('#filter-results .koch-archive-card')).toHaveCount(1);
@@ -729,6 +848,47 @@ test('Koch team detail keeps the name, contact details and portrait together', a
     }
 });
 
+test('Koch footer stays behind the scrolling CTA and clears by halfway', async ({page}) => {
+    await page.goto(url('/'));
+    const footer = page.locator('.koch-footer');
+    const footerContent = footer.locator(':scope > .container');
+    const cta = page.locator('.koch-footer-action');
+    await expect(footer).toHaveCSS('position', 'sticky');
+
+    const reveal = fraction => footer.evaluate((element, portion) => {
+        const remainder = Math.floor(element.offsetHeight * (1 - portion));
+        window.scrollTo(0, document.documentElement.scrollHeight - innerHeight - remainder + 1);
+    }, fraction);
+    await reveal(0.125);
+    await expect(footer).toHaveCSS('filter', /^brightness\(0\.7\d+\)$/);
+    await expect(footerContent).toHaveCSS('filter', /^blur\([23]\.\d+px\)$/);
+    await expect(cta).toHaveCSS('filter', 'none');
+
+    await reveal(0.5);
+    await expect(footer).toHaveCSS('filter', 'none');
+    await expect(footerContent).toHaveCSS('filter', 'none');
+    const partialFooter = await footer.boundingBox();
+    const partialCTA = await cta.boundingBox();
+    const partialCTABottom = partialCTA.y + partialCTA.height;
+    expect(partialCTABottom).toBeGreaterThan(partialFooter.y);
+    expect(partialCTABottom).toBeLessThan(partialFooter.y + partialFooter.height);
+    expect(await cta.evaluate((element, y) => element.contains(document.elementFromPoint(10, y)), partialCTABottom - 2)).toBe(true);
+    expect(await footer.evaluate((element, y) => element.contains(document.elementFromPoint(10, y)), partialCTABottom + 2)).toBe(true);
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const finalFooter = await footer.boundingBox();
+    const finalCTA = await cta.boundingBox();
+    expect(Math.abs(finalFooter.y - partialFooter.y)).toBeLessThan(2);
+    expect(Math.abs(finalCTA.y + finalCTA.height - finalFooter.y)).toBeLessThan(2);
+
+    await reveal(0.125);
+    await expect(footer).not.toHaveCSS('filter', 'none');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(footer).toHaveCSS('position', 'static');
+    await expect(footer).toHaveCSS('filter', 'none');
+    await expect(footerContent).toHaveCSS('filter', 'none');
+});
+
 test('Koch footer link text stays white on hover and keyboard focus', async ({page}, testInfo) => {
     await page.goto(url('/'));
     const links = page.locator('.koch-footer a:visible');
@@ -736,6 +896,7 @@ test('Koch footer link text stays white on hover and keyboard focus', async ({pa
     await page.keyboard.press('Tab');
     for (const link of await links.all()) {
         await link.focus();
+        await expect(link).toBeInViewport();
         await expect(link).toHaveCSS('color','rgb(255, 255, 255)');
         if (testInfo.project.name === 'desktop') {
             await link.hover();

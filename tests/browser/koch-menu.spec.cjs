@@ -35,15 +35,18 @@ test('Koch mobile takeover follows the Figma levels, returns focus and keeps its
         const [rowBox,logoBox,toggleBox,dossierBox,quoteBox]=await Promise.all(
             [row,logo,toggle,dossier,quote].map(locator=>locator.boundingBox())
         );
-        const iconInset = await toggle.evaluate(el => {
-            const inset = pseudo => parseFloat(getComputedStyle(el, pseudo).backgroundPositionX.match(/- ([\d.]+)px/)?.[1]);
-            return [inset('::before'), inset('::after')];
+        const icon = await toggle.evaluate(el => {
+            const menu = getComputedStyle(el, '::before');
+            const close = getComputedStyle(el, '::after');
+            return {
+                menuInset:parseFloat(menu.backgroundPositionX.match(/- ([\d.]+)px/)?.[1]),
+                closePosition:close.backgroundPosition,
+            };
         });
         expect(logoBox.x).toBeCloseTo(rowBox.x,1);
         expect(dossierBox.x).toBeCloseTo(rowBox.x,1);
-        for (const inset of iconInset) {
-            expect(toggleBox.x+toggleBox.width-inset).toBeCloseTo(rowBox.x+rowBox.width,1);
-        }
+        expect(toggleBox.x+toggleBox.width-icon.menuInset).toBeCloseTo(rowBox.x+rowBox.width,1);
+        expect(icon.closePosition).toBe('50% 50%');
         expect(quoteBox.x+quoteBox.width).toBeCloseTo(rowBox.x+rowBox.width,1);
     };
     for(const width of [320,767,375]) {
@@ -119,12 +122,18 @@ test('Koch tablet menu follows the Figma two-column states and keeps a keyboard 
     await page.goto(new URL('/',state.pages.long).href);
     await page.emulateMedia({reducedMotion:'reduce'});
     const header=page.locator('.header');
-    await expect(header.getByRole('link',{name:'Offerte aanvragen',exact:true})).toBeVisible();
+    const quote=header.getByRole('link',{name:'Offerte aanvragen',exact:true});
+    const search=header.getByRole('link',{name:'Zoeken op de website'});
+    const toggle=header.getByRole('button',{name:'Menu',exact:true});
+    await expect(quote).toBeVisible();
     const logo = await header.locator('.header-brand-logo-image').boundingBox();
     expect(Math.round(logo.width)).toBe(167);
     expect(logo.x).toBe(64);
-    await expect(header.locator('.koch-header-search img')).toHaveCSS('width','18px');
-    await page.getByRole('button',{name:'Menu',exact:true}).click();
+    await expect(search.locator('img')).toHaveCSS('width','18px');
+    const [quoteBox,searchBox,toggleBox]=await Promise.all([quote.boundingBox(),search.boundingBox(),toggle.boundingBox()]);
+    expect(searchBox.x-quoteBox.x-quoteBox.width).toBeCloseTo(16,1);
+    expect(toggleBox.x-searchBox.x-searchBox.width).toBeCloseTo(16,1);
+    await toggle.click();
     const menu=page.locator('[data-koch-menu]');
     await expect(menu).toHaveAttribute('data-tablet-view','primary');
     await expect(menu.locator('.koch-menu-areas')).toBeHidden();

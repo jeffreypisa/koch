@@ -29,7 +29,7 @@
       <div class="koch-knowledge-photo">{{ image(koch_hero.image,{size:'full',mobile_size:'koch-page-banner',eager:true,sizes:'(min-width: 768px) 88vw, 100vw',class:'koch-knowledge-image'})|raw }}</div>
       <div class="koch-knowledge-photo-reflection d-none d-md-block" aria-hidden="true">{{ image(koch_hero.image,{size:'full',eager:true,sizes:'88vw',class:'koch-knowledge-image'})|raw }}</div>
     {% else %}
-      {{ image(koch_hero.image,{size:'koch-page-banner',eager:true,sizes:'100vw'})|raw }}
+      {{ image(koch_hero.image,{size:'koch-page-banner',mobile_size:'koch-hero-mobile',eager:true,sizes:'100vw'})|raw }}
     {% endif %}
   </div>
 {% endif %}
