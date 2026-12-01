@@ -3,7 +3,21 @@ namespace Blanco;
 
 /** Theme-specific help belongs here; the dashboard remains a separate plugin. */
 final class WorkspaceIntegration {
+    private const MENU_PAGE = 'nav-menus.php';
+
     public function __construct() {
+        // Move the native screen before WordPress records denied submenu entries.
+        add_action('_admin_menu', static function() {
+            if (get_registered_nav_menus()) remove_submenu_page('themes.php', self::MENU_PAGE);
+        });
+        add_action('admin_menu', [self::class, 'registerMenus']);
+        add_action('load-'.self::MENU_PAGE, static function() {
+            global $pagenow;
+            if (is_blog_admin() && $pagenow === self::MENU_PAGE) self::allowNativeMenus();
+        });
+        foreach (['add-menu-item', 'menu-get-metabox', 'menu-locations-save', 'menu-quick-search'] as $action) {
+            add_action('wp_ajax_'.$action, [self::class, 'allowNativeMenus'], 0);
+        }
         add_filter('websitebeheer_content_types',static function($types){unset($types['post']);return $types;});
         add_filter('websitebeheer_actions',[self::class,'actions']);
         add_filter('websitebeheer_guides',[self::class,'guides']);
@@ -14,6 +28,35 @@ final class WorkspaceIntegration {
             return $guide;
         },10,2);
     }
+
+    public static function registerMenus(): void {
+        if (!get_registered_nav_menus()) return;
+
+        $capability = 'edit_theme_options';
+        if (!current_user_can($capability)) {
+            if (!self::isMenuEditor(wp_get_current_user())) return;
+            $capability = 'edit_others_pages';
+        }
+        $title = __('Menus');
+        add_menu_page($title, $title, $capability, self::MENU_PAGE, '', 'dashicons-menu', 58);
+    }
+
+    public static function allowNativeMenus(): void {
+        if (!get_registered_nav_menus() || !self::isMenuEditor(wp_get_current_user())) return;
+
+        // Core shares this capability with Appearance. Grant only the checks made by menu requests.
+        add_filter('user_has_cap', static function(array $caps, array $required, array $args) {
+            if ($args[0] === 'edit_theme_options' && (int) $args[1] === get_current_user_id()) {
+                $caps['edit_theme_options'] = true;
+            }
+            return $caps;
+        }, 10, 3);
+    }
+
+    private static function isMenuEditor(\WP_User $user): bool {
+        return in_array('editor', $user->roles, true) && user_can($user, 'edit_others_pages');
+    }
+
     public static function actions(array $actions): array {
         if (current_user_can('edit_pages')) $actions[]=['title'=>'Websitegegevens aanpassen','text'=>'Contactgegevens, sociale media en algemene teksten.','url'=>admin_url('admin.php?page='.WebsiteContent::SLUG),'icon'=>'admin-settings'];
         return $actions;

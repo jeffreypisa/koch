@@ -2,6 +2,20 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
+      "version": "3.2.11",
+      "date": "2026-12-01",
+      "changes": [
+        "Toon Menu’s als hoofdingang in wp-admin en geef redacteurs toegang tot het WordPress-menubeheer."
+      ]
+    },
+    {
+      "version": "3.2.10",
+      "date": "2026-11-30",
+      "changes": [
+        "Geef archieffilters en zoekvelden na automatisch scrollen 24 px bovenruimte op mobiel en 32 px op desktop."
+      ]
+    },
+    {
       "version": "3.2.9",
       "date": "2026-11-30",
       "changes": [

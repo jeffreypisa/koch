@@ -2,6 +2,14 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 3.2.11 — 2026-12-01
+
+- Toon Menu’s als hoofdingang in wp-admin en geef redacteurs toegang tot het WordPress-menubeheer.
+
+## 3.2.10 — 2026-11-30
+
+- Geef archieffilters en zoekvelden na automatisch scrollen 24 px bovenruimte op mobiel en 32 px op desktop.
+
 ## 3.2.9 — 2026-11-30
 
 - Scroll na filteren of zoeken naar de bediening van ieder AJAX-archief, met ruimte voor de zichtbare vaste header.

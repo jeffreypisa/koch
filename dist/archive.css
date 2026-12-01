@@ -1451,6 +1451,15 @@ span.flatpickr-weekday {
   transform: none;
 }
 
+[data-scroll-to-filters] {
+  scroll-margin-top: 1.5rem;
+}
+@media (min-width: 992px) {
+  [data-scroll-to-filters] {
+    scroll-margin-top: 2rem;
+  }
+}
+
 .filter-controls {
   padding: 1.5rem;
   background: var(--bs-tertiary-bg);

@@ -650,8 +650,9 @@ test('Koch filter spacing follows the overview designs', async ({page}) => {
     }
 });
 
-test('Koch archive controls scroll below fixed or revealed headers and to the top otherwise', async ({page}) => {
+test('Koch archive controls scroll into view with space above them in each header mode', async ({page}) => {
     const {token} = JSON.parse(fs.readFileSync(statePath));
+    const margin = page.viewportSize().width >= 992 ? 32 : 24;
 
     for (const [mode, fromBelow, reducedMotion, headerVisible] of [
         ['static', false, 'reduce', false],
@@ -682,11 +683,11 @@ test('Koch archive controls scroll below fixed or revealed headers and to the to
                 select.dispatchEvent(new Event('change', {bubbles: true}));
             }),
         ]);
-        await expect.poll(() => form.evaluate(element => {
+        await expect.poll(() => form.evaluate((element, margin) => {
             const header = document.querySelector('.header');
             const headerBottom = header.classList.contains('is-sticky') ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-            return Math.abs(element.getBoundingClientRect().top - headerBottom);
-        }), {message: `${mode} with ${reducedMotion}${fromBelow ? ' while scrolling up' : ''}`}).toBeLessThanOrEqual(1);
+            return Math.abs(element.getBoundingClientRect().top - headerBottom - margin);
+        }, margin), {message: `${mode} with ${reducedMotion}${fromBelow ? ' while scrolling up' : ''}`}).toBeLessThanOrEqual(1);
         if (headerVisible) await expect(header).toHaveCSS('position', 'fixed');
         expect(await header.evaluate(element => element.getBoundingClientRect().bottom > 1)).toBe(headerVisible);
     }
@@ -712,12 +713,13 @@ test('Koch archive design keeps native categories, AJAX and reload scopes',async
     await expect(card.locator('.koch-link-arrow')).toHaveCSS('mask-image',/koch-hero-link-arrow\.svg/);
     const category=page.locator('.koch-category-filter input[value="familierecht"]');
     await category.locator('..').click();await expect(page).toHaveURL(/rechtsgebied=familierecht/);
-    await expect.poll(() => categoryOptions.evaluate(options => {
+    const margin = page.viewportSize().width >= 992 ? 32 : 24;
+    await expect.poll(() => categoryOptions.evaluate((options, margin) => {
         const filters = options.closest('fieldset');
         const header = document.querySelector('.header');
         const headerBottom = Math.max(0, header.getBoundingClientRect().bottom);
-        return Math.abs(filters.getBoundingClientRect().top - headerBottom);
-    })).toBeLessThanOrEqual(1);
+        return Math.abs(filters.getBoundingClientRect().top - headerBottom - margin);
+    }, margin)).toBeLessThanOrEqual(1);
     await expect.poll(allCategoriesIcon).toMatch(/koch-category-unselected\.svg/);
     await expect.poll(()=>page.locator('#filter-results .koch-archive-card').count()).toBe(1);
     await page.reload();await expect(category).toBeChecked();await expect(page.locator('#filter-results .koch-archive-card')).toHaveCount(1);
