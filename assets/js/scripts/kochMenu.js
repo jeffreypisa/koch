@@ -7,6 +7,7 @@ export function kochMenu() {
     const panels = [...menu.querySelectorAll('[data-koch-panel]')];
     const preview = menu.querySelector('[data-koch-menu-preview]');
     const about = menu.querySelector('[data-koch-menu-about]');
+    const knowledge = menu.querySelector('[data-koch-menu-knowledge]');
     const aboutPanel = menu.querySelector('[data-koch-about-panel]');
     const aboutLinks = [...aboutPanel?.querySelectorAll('[data-koch-about-image]') ?? []];
     const areas = menu.querySelector('.koch-menu-areas');
@@ -39,7 +40,7 @@ export function kochMenu() {
     let imageRequest;
     let imageTimer;
     const imageHoverDelay = 220;
-    const showAboutImage = async (id = '', hoveredLink) => {
+    const showPreviewImage = async (id = '', hoveredLink) => {
         if (!currentImage || !defaultImage ||
             (imageRequest?.id === id && (!imageRequest.link || imageRequest.link === hoveredLink))) return;
         const request = { id, link: hoveredLink };
@@ -67,7 +68,7 @@ export function kochMenu() {
         const next = img || fallback;
         const animatePhoto = previous && next && previous !== next && next.animate &&
             !reducedMotion.matches && desktop.matches && !document.hidden &&
-            menu.dataset.activeSection === 'about' && menu.getAttribute('aria-hidden') === 'false';
+            ['about', 'knowledge'].includes(menu.dataset.activeSection) && menu.getAttribute('aria-hidden') === 'false';
         if (previous !== next) stopPhotoTransition();
         currentImage.replaceChildren(...(img ? [img] : []));
         currentImage.hidden = !img;
@@ -96,7 +97,7 @@ export function kochMenu() {
         }
         if (template && !img) imageRequest = undefined;
     };
-    const showFirstAboutImage = () => showAboutImage(aboutLinks[0]?.dataset.kochAboutImage);
+    const showFirstAboutImage = () => showPreviewImage(aboutLinks[0]?.dataset.kochAboutImage);
     let hoverTimer;
     const sectionHoverDelay = 160;
     const areaHoverDelay = 100;
@@ -124,13 +125,14 @@ export function kochMenu() {
         if (!isAbout) {
             clearTimeout(imageTimer);
             stopPhotoTransition();
-            showAboutImage();
+            showPreviewImage(name === 'knowledge' ? 'knowledge' : '');
         } else if (desktop.matches && (changed || !imageRequest?.id)) {
             showFirstAboutImage();
         }
         if (aboutPanel) { aboutPanel.hidden = !isAbout; aboutPanel.inert = !isAbout; }
         about?.setAttribute('aria-expanded', String(isAbout));
         about?.classList.toggle('is-active', isAbout);
+        knowledge?.classList.toggle('is-active', name === 'knowledge');
         root?.classList.toggle('is-active', showsAreas);
         if (showsAreas) root?.setAttribute('aria-current', 'true');
         else root?.removeAttribute('aria-current');
@@ -157,15 +159,15 @@ export function kochMenu() {
     const openAreas = () => { section('areas'); select(); setView('areas'); };
     const openAbout = () => { select(); section('about'); setView('about'); };
     const openPrimary = () => { section('areas'); select(); setView('primary'); };
-    const closeSubmenus = () => {
+    const showPrimaryLink = link => {
         if (!desktop.matches) return;
         select();
-        section('primary');
+        section(link === knowledge ? 'knowledge' : 'primary');
     };
     primary.querySelectorAll('a:not([data-koch-menu-reset], [data-koch-menu-about])').forEach(link => {
-        link.addEventListener('focus', closeSubmenus);
+        link.addEventListener('focus', () => showPrimaryLink(link));
         link.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse' && desktopHover.matches) closeSubmenus();
+            if (event.pointerType === 'mouse' && desktopHover.matches) showPrimaryLink(link);
         });
     });
     root?.addEventListener('focus', () => { if (desktop.matches) openAreas(); });
@@ -198,7 +200,7 @@ export function kochMenu() {
             link.addEventListener('pointermove', event => {
                 if (!desktopHover.matches || event.pointerType !== 'mouse') return;
                 clearTimeout(imageTimer);
-                imageTimer = setTimeout(() => showAboutImage(link.dataset.kochAboutImage, link), imageHoverDelay);
+                imageTimer = setTimeout(() => showPreviewImage(link.dataset.kochAboutImage, link), imageHoverDelay);
             });
             link.addEventListener('pointerleave', event => {
                 if (!desktopHover.matches || event.pointerType !== 'mouse') return;
@@ -270,13 +272,13 @@ export function kochMenu() {
         cancelHover();
         clearTimeout(imageTimer);
         if (desktop.matches && menu.dataset.activeSection === 'about' && menu.getAttribute('aria-hidden') === 'false') showFirstAboutImage();
-        else showAboutImage();
+        else showPreviewImage(desktop.matches && menu.dataset.activeSection === 'knowledge' ? 'knowledge' : '');
     });
     menu.addEventListener('takeover:closed', () => {
         cancelHover();
         clearTimeout(imageTimer);
         stopPhotoTransition();
-        showAboutImage();
+        showPreviewImage();
     });
     openPrimary();
 }

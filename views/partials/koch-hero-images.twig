@@ -2,7 +2,7 @@
 {% set options = {size:'koch-hero', mobile_size:'koch-hero-mobile', sizes:'(min-width: 768px) 50vw, 100vw'} %}
 {% if images|length > 1 %}
 <div class="koch-hero-carousel" data-koch-hero-carousel>
-    <div class="swiper" data-hero-track>
+    <div class="swiper" data-hero-track data-hero-interval="{{ koch_hero_interval }}">
         <div class="swiper-wrapper">
             {% for photo in images %}
                 <div class="swiper-slide">{{ image(photo, options|merge({eager:loop.first}))|raw }}</div>

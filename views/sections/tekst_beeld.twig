@@ -3,7 +3,7 @@
 {% set illustration = is_illustration or svg %}
 {% set position = section.beeldpositie|default('auto') %}
 {% set image_left = position == 'left' or (position == 'auto' and image_first) %}
-{% set intro %}{% if section.label %}<p class="koch-label">{{ section.label }}</p>{% endif %}{{ heading(section.titel)|raw }}{{ text(section.tekst, {tag:'div', class:'rich-text'})|raw }}{{ button(section.link,illustration ? 'text' : 'primary')|raw }}{% endset %}
+{% set intro %}{% if section.label %}<p class="koch-label">{{ section.label }}</p>{% endif %}{{ heading(section.titel)|raw }}{{ text(section.tekst, {tag:'div', class:'rich-text'})|raw }}{{ button(section.link,koch_location_page or koch_area_page or illustration ? 'text' : 'primary')|raw }}{% endset %}
 {% set media = image(section.afbeelding, {
     size: figure_layout ? 'full' : 'blanco-card',
     object_fit: illustration ? 'contain' : 'cover',

@@ -2,10 +2,19 @@ const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 const {statePath}=require('./paths.cjs');
 const home=()=>new URL('/',JSON.parse(fs.readFileSync(statePath)).pages.long).href;
+const subjectLinks=panel=>panel.locator('li > a').evaluateAll(links=>links.map(link=>[
+    link.textContent.trim(),link.href,link.target,
+]));
+const takeoverPanel=(page,slug)=>page.locator(`[data-koch-panel="${slug}"]`);
 
 test('Koch area tabs switch all content, stay full width and never clip links',async({page},testInfo)=>{
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto(home());
+    const menuOrder=await page.locator('[data-koch-area]').evaluateAll(items=>items.map(item=>item.dataset.kochArea));
+    const group=page.locator('[data-area-tabs]').first();
+    expect(await group.locator('[data-area-tab]').evaluateAll(items=>items.map(item=>item.dataset.areaTab))).toEqual(menuOrder);
+    expect(await group.locator('[data-area-mobile-open]').evaluateAll(items=>items.map(item=>item.dataset.areaMobileOpen))).toEqual(menuOrder);
+    await expect(group).toHaveAttribute('data-default-area',menuOrder[0]);
     if(testInfo.project.name==='mobile') {
         const menu=page.locator('[data-area-mobile]');
         await expect(menu).toBeVisible();
@@ -37,7 +46,8 @@ test('Koch area tabs switch all content, stay full width and never clip links',a
             await expect(heading.locator('.koch-mobile-area-chevron')).toHaveCSS('background-color',headingColor);
             await expect(panel.locator('li a .koch-mobile-area-chevron').first()).toHaveCSS('mask-image',/koch-mobile-subject-chevron\.svg/);
             await expect(menu.locator('[data-area-mobile-list]')).toBeHidden();
-            for(const href of await panel.locator('a').evaluateAll(es=>es.map(e=>e.href))) expect(href).toContain(`/${slug}/`);
+            await expect(heading).toHaveAttribute('href',new RegExp(`/${slug}/$`));
+            expect(await subjectLinks(panel)).toEqual(await subjectLinks(takeoverPanel(page,slug)));
             await panel.getByRole('button',{name:'Terug'}).click();
             await expect(opener).toBeFocused();await expect(menu.locator('[data-area-mobile-list]')).toBeVisible();
         }
@@ -45,13 +55,12 @@ test('Koch area tabs switch all content, stay full width and never clip links',a
         expect(errors).toEqual([]);return;
     }
     const url=page.url();
-    const group=page.locator('[data-area-tabs]').first();
     await expect(group.getByRole('tab')).toHaveCount(4);
-    await expect(group.getByRole('tab',{selected:true})).toHaveText(/Onroerend goed/);
+    await expect(group.getByRole('tab',{selected:true})).toHaveAttribute('data-area-tab',menuOrder[0]);
     const tablist=group.getByRole('tablist');
     const selected=group.getByRole('tab',{selected:true});
     const selectedLabel=selected.locator('.koch-area-tab-label');
-    const unselected=group.getByRole('tab',{name:'Familierecht'});
+    const unselected=group.locator(`[data-area-tab="${menuOrder[1]}"]`);
     await expect(unselected).toHaveCSS('background-size','100% 0px');
     await unselected.hover();
     await expect(unselected).toHaveCSS('background-position','50% 100%');
@@ -104,15 +113,15 @@ test('Koch area tabs switch all content, stay full width and never clip links',a
             });
             expect(geometry.left).toBe(0);expect(geometry.right).toBe(geometry.width);
             expect(geometry.inside).toBe(true);expect(geometry.overflow).toBe(false);expect(geometry.color).toBe(color);
-            for(const href of await panel.locator('a').evaluateAll(es=>es.map(e=>e.href)))expect(href).toContain(`/${slug}/`);
+            expect(await subjectLinks(panel)).toEqual(await subjectLinks(takeoverPanel(page,slug)));
             expect(page.url()).toBe(url);
         }
     }
     expect(photos.size).toBe(4);
     const tab=group.getByRole('tab',{selected:true});await tab.focus();await page.keyboard.press('Home');
-    await expect(group.getByRole('tab',{selected:true})).toHaveText(/Familierecht/);
-    await page.keyboard.press('ArrowRight');await expect(group.getByRole('tab',{selected:true})).toHaveText(/Onroerend goed/);
-    await page.keyboard.press('End');await expect(group.getByRole('tab',{selected:true})).toHaveText(/Ondernemingsrecht/);
+    await expect(group.getByRole('tab',{selected:true})).toHaveAttribute('data-area-tab',menuOrder[0]);
+    await page.keyboard.press('ArrowRight');await expect(group.getByRole('tab',{selected:true})).toHaveAttribute('data-area-tab',menuOrder[1]);
+    await page.keyboard.press('End');await expect(group.getByRole('tab',{selected:true})).toHaveAttribute('data-area-tab',menuOrder.at(-1));
     expect(errors).toEqual([]);
 });
 

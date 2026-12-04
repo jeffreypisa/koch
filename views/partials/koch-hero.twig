@@ -33,6 +33,6 @@
     {% endif %}
   </div>
 {% endif %}
-<div class="container"><div class="koch-page-hero-copy"><p class="koch-label">{{ koch_hero.label|default('Koch notarissen') }}</p><h1 id="page-title">{{ koch_hero.title|default(post.title) }}</h1>{% if koch_hero.intro %}<p class="lead">{{ koch_hero.intro }}</p>{% endif %}{{ button(koch_hero.link)|raw }}</div></div></section>
+<div class="container"><div class="koch-page-hero-copy"><p class="koch-label">{{ koch_hero.label|default('Koch notarissen') }}</p><h1 id="page-title">{{ koch_hero.title|default(post.title) }}</h1>{% if koch_hero.intro %}<p class="lead">{{ koch_hero.intro }}</p>{% endif %}{{ button(koch_hero.link, koch_location_page ? 'text' : 'primary')|raw }}</div></div></section>
 {% endif %}
 {% endif %}

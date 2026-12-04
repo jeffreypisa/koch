@@ -81,11 +81,12 @@ test('Koch tease photo and padding share the primary link and button hover',asyn
     await expect(card).toHaveCSS('outline-style','solid');
     await page.goto(new URL('/rechtsgebieden/',home()).href);
     const areas=page.locator('.section-koch_uitgelicht [data-area-tabs]');
-    await expect(areas).toHaveAttribute('data-default-area','onroerend-goed');
+    const firstArea=await areas.locator('[data-area-tab]').first().getAttribute('data-area-tab');
+    await expect(areas).toHaveAttribute('data-default-area',firstArea);
     let area=areas.getByRole('tabpanel');
     if (info.project.name==='mobile') {
-        await areas.getByRole('button',{name:'Onroerend goed'}).click();
-        area=areas.locator('[data-area-mobile-panel="onroerend-goed"]');
+        await areas.locator(`[data-area-mobile-open="${firstArea}"]`).click();
+        area=areas.locator(`[data-area-mobile-panel="${firstArea}"]`);
     }
     await expect(area).toBeVisible();
     const child=area.locator('li a').first();await child.scrollIntoViewIfNeeded();

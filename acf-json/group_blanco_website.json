@@ -18,7 +18,7 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796029071,
+    "modified": 1796377314,
     "title": "Website-inhoud",
     "key": "group_blanco_website",
     "menu_order": 0,
@@ -442,6 +442,31 @@
                     "prepend": ""
                 }
             ]
+        },
+        {
+            "aria-label": "",
+            "conditional_logic": 0,
+            "instructions": "Deze afbeelding verschijnt bij alle aanvraagformulieren.",
+            "key": "field_koch_offertekaart",
+            "label": "Kaartafbeelding",
+            "library": "all",
+            "max_height": 0,
+            "max_size": 0,
+            "max_width": 0,
+            "mime_types": "",
+            "min_height": 0,
+            "min_size": 0,
+            "min_width": 0,
+            "name": "offertekaart",
+            "preview_size": "medium",
+            "required": 0,
+            "return_format": "id",
+            "type": "image",
+            "wrapper": {
+                "class": "",
+                "id": "",
+                "width": ""
+            }
         },
         {
             "key": "field_koch_footer_tekst",

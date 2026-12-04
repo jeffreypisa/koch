@@ -184,7 +184,7 @@ html:has(body.koch-has-takeover) {scrollbar-gutter:stable;}
   .koch-menu-details {grid-column:3;}
   .koch-menu-panel {overflow-y:auto;}
   .koch-menu-credit {position:static;grid-row:2;grid-column:1 / -1;padding:var(--koch-menu-credit-padding) var(--koch-menu-primary-inset);}
-  &[data-active-section='about'] {
+  &:is([data-active-section='about'],[data-active-section='knowledge']) {
    .koch-menu-primary a:not(.is-active,:hover,:focus-visible) {color:#a9adad;}
    .koch-menu-details {position:static;}
    .koch-menu-preview {
@@ -201,25 +201,30 @@ html:has(body.koch-has-takeover) {scrollbar-gutter:stable;}
     a:focus-visible {outline-offset:-2px;}
     li > a {padding-block:1.25rem;font-weight:400;line-height:1.4375;color:#b8baba;border-bottom-color:#ffffff33;}
     a:is(:hover,:focus-visible) {color:#fff;}
-    &::before,&::after {
+    &::after {
+     // Shade the full-height photo around the opening at menu-panel height.
      content:'';
      position:absolute;
      z-index:-1;
      pointer-events:none;
-    }
-    &::before {
-     inset:0;
-     inset-inline-end:calc(-100% * var(--koch-menu-details-share) / var(--koch-menu-area-share));
-     background:#ffffff0d;
-    }
-    &::after {
-     // Shade the full-height photo around the opening at menu-panel height.
      inset-block:0;
      inset-inline-start:100%;
      inline-size:calc(100% * var(--koch-menu-details-share) / var(--koch-menu-area-share));
      box-shadow:0 0 0 100vmax #3b3f4033;
      clip-path:inset(-100vmax -100vmax -100vmax 0);
     }
+   }
+   .koch-takeover-content::before {
+    content:'';
+    position:absolute;
+    z-index:1;
+    grid-area:1 / 2 / 2 / -1;
+    inset-block-start:50%;
+    inset-inline:0;
+    block-size:var(--koch-menu-row-height);
+    translate:0 -50%;
+    background:#ffffff0d;
+    pointer-events:none;
    }
    .koch-takeover-content::after {
     content:'';

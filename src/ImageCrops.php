@@ -46,7 +46,11 @@ final class BlancoImageCrops {
         if (!$ratio||!is_array($meta)||empty($meta['width'])||empty($meta['height'])||!$file||!is_file($file)||get_post_mime_type($id)==='image/svg+xml') return [];
         $crops=get_post_meta($id,self::META,true)?:[];
         $choice=$crops['ratios'][$key]??$crops['focus']??apply_filters('blanco_default_image_crop',[],$id,$key);
-        $hash=substr(hash('sha256',wp_json_encode([$ratio['w'],$ratio['h'],$choice,$meta['width'],$meta['height'],filemtime($file)])),0,12);
+        [$x,$y,$w,$h]=self::rectangle((int)$meta['width'],(int)$meta['height'],$ratio,$choice);
+        $maxWidth=min($w,$ratio['max_width']??1600);
+        $signature=[$ratio['w'],$ratio['h'],$choice,$meta['width'],$meta['height'],filemtime($file)];
+        if ($maxWidth!==min($w,1600)) $signature[]=$maxWidth;
+        $hash=substr(hash('sha256',wp_json_encode($signature)),0,12);
         $prefix='blanco-'.$key.'-'.$hash.'-';
         $existing=[];
         foreach($meta['sizes']??[] as $name=>$size) if(str_starts_with($name,$prefix)&&is_file(dirname($file).'/'.$size['file'])) $existing[]=$size;
@@ -57,8 +61,8 @@ final class BlancoImageCrops {
         if (!add_option($lock,time(),'','no')) return [];
         $generated=[];
         try {
-            [$x,$y,$w,$h]=self::rectangle((int)$meta['width'],(int)$meta['height'],$ratio,$choice);
-            $targets=array_values(array_unique(array_merge(array_filter([320,640,960,1600],static fn($size)=>$size<$w),[min(1600,$w)])));
+            $targets=array_filter([320,640,960,1600,1920],static fn($size)=>$size<$maxWidth);
+            $targets[]=$maxWidth;
             foreach($targets as $target) {
                 $editor=wp_get_image_editor($file);
                 if (is_wp_error($editor)) break;

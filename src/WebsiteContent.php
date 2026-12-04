@@ -27,6 +27,7 @@ final class WebsiteContent {
         'geen_resultaten'=>['pages','Algemene meldingen','Melding bij geen resultaten','Verschijnt als een overzicht of filter geen passende items vindt. Leeg laten gebruikt de standaardmelding.'],
         'gerelateerde_titel'=>['pages','Algemene meldingen','Titel boven gerelateerde berichten','De kop boven gerelateerde inhoud bij een artikel. Leeg laten gebruikt de standaardtitel.'],
         'archiefteksten'=>['pages','Overzichtspagina’s','Introducties voor overzichten','Kies per overzicht het berichttype en vul de titel en introductie in. Gebruik ieder berichttype één keer.'],
+        'offertekaart'=>['pages','Aanvraagformulier','Kaartafbeelding','Deze afbeelding verschijnt bij alle aanvraagformulieren.'],
         'niet_gevonden_titel'=>['notfound','Pagina niet gevonden','Titel','Leeg laten gebruikt de titel uit het ontwerp.'],
         'niet_gevonden_tekst'=>['notfound','Pagina niet gevonden','Toelichting (optioneel)',''],
         'niet_gevonden_link'=>['notfound','Pagina niet gevonden','Link','Standaard staat hier ‘' . self::NOT_FOUND_LINK_TITLE . '’.'],

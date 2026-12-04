@@ -1,1 +1,16 @@
-<div class="text-center section-intro mb-5"><h2>{{ section.titel }}</h2><p>{{ section.tekst }}</p></div><div class="row g-4 justify-content-center koch-location-grid">{% for location in section.items %}<div class="col-md-6"><article class="koch-location h-100" data-tease>{% set media=image(location.afbeelding,{size:'blanco-card'}) %}{% if media %}<div class="overflow-hidden flex-shrink-0">{{ media|raw }}</div>{% endif %}<div class="p-4"><h3>{{ location.titel }}</h3><p class="koch-address">{{ location.tekst }}</p>{{ button(location.link,{style:'text',stretched:true})|raw }}</div></article></div>{% endfor %}</div>
+<div class="text-center section-intro mb-5"><h2>{{ section.titel }}</h2><p>{{ section.tekst }}</p></div>
+<div class="row g-4 justify-content-center koch-location-grid">
+    {% for location in section.items %}
+        <div class="col-md-6">
+            <article class="koch-location h-100" data-tease>
+                {% set media = image(location.afbeelding, {size:'blanco-card'}) %}
+                {% if media %}<div class="koch-location-photo overflow-hidden">{{ media|raw }}</div>{% endif %}
+                <div class="p-4">
+                    <h3>{{ location.titel }}</h3>
+                    <p class="koch-address">{{ location.tekst }}</p>
+                    {{ button(location.link, {style:'text',stretched:true})|raw }}
+                </div>
+            </article>
+        </div>
+    {% endfor %}
+</div>

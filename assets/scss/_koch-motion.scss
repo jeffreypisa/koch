@@ -39,7 +39,7 @@
  .koch .koch-location,.koch .card {@include koch-hover-transition(transform,box-shadow);}
  .koch .card>.overflow-hidden img,.koch .koch-location>.overflow-hidden img {transition:transform .6s $koch-hover-easing;}
  @media (hover:hover) and (pointer:fine) {
-  .koch .koch-location:hover,.koch .card:hover {transform:translateY(-6px);}
+  .koch .card:hover {transform:translateY(-6px);}
   .koch .card:hover>.overflow-hidden img,.koch .koch-location:hover>.overflow-hidden img {transform:scale(1.035);}
  }
 }

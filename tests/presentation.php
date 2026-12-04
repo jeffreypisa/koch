@@ -23,6 +23,12 @@ try{
  $check(Sections::prepare([['acf_fc_layout'=>'tekst','tekst'=>'<p><br></p>']])===[],'Empty rich-text strip removed');
  $check(Sections::prepare([['acf_fc_layout'=>'accordion','titel'=>'Empty','items'=>[]]])===[],'Empty accordion removed');
  $check(Sections::prepare([['acf_fc_layout'=>'../../base']])===[],'Unknown/path-traversal layout rejected');
+ $form_field=acf_get_field('field_koch_form_knopstijl');
+ $check($form_field['default_value']==='auto'&&array_keys($form_field['choices'])===['auto','primary','text'],'Form button style offers automatic and two explicit choices');
+ foreach([[[],false,false],[[],true,true],[['knopstijl'=>'text'],false,true],[['knopstijl'=>'primary'],true,false]] as [$section,$location,$text_submit]){
+  $form_html=Timber::compile('sections/koch_formulier.twig',['section'=>$section,'koch_form_image'=>0,'koch_location_page'=>$location,'form_html'=>'<form><button type="submit">Offerte aanvragen</button></form>']);
+  $check(str_contains($form_html,'koch-form-text-submit')===$text_submit&&str_contains($form_html,'<button type="submit">'),'Form button style applies to its section and preserves submission');
+ }
  $rows=Sections::prepare([['acf_fc_layout'=>'tekst_beeld','titel'=>'Text without image','tekst'=>'<p>Body</p>']]);
  $check(!str_contains($rows[0]['html'],'col-lg-6')&&str_contains($rows[0]['html'],'col-lg-8'),'Missing image leaves a text layout without empty half-column');
  $html=Timber::compile('sections.twig',['sections'=>[['acf_fc_layout'=>'tekst','titel'=>'First'],['acf_fc_layout'=>'tekst','tekst'=>'<p><br></p>'],['acf_fc_layout'=>'tekst','titel'=>'Second']]]);

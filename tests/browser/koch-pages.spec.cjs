@@ -89,7 +89,9 @@ test('Koch vertical lines follow the full strip and the Figma sides',async({page
 
     expect(await lines('.koch-home-hero')).toMatchObject({left:ink,right:clear,inset:'120px',top:'0px',bottom:'0px'});
     expect(await lines('.koch-area-nav')).toMatchObject({left:ink,right:ink,inset:'0px'});
-    expect(await lines('.koch-area-feature.active')).toMatchObject({left:'rgba(255, 255, 255, 0.8)',right:ink,inset:'120px'});
+    const activeArea=await page.locator('.koch-area-feature.active').getAttribute('data-area-panel');
+    const activeHasDarkRail=['familierecht','ondernemingsrecht'].includes(activeArea);
+    expect(await lines('.koch-area-feature.active')).toMatchObject({left:activeHasDarkRail?ink:'rgba(255, 255, 255, 0.8)',right:ink,inset:'120px'});
     for(const selector of ['.section-koch_quote','.section-koch_cta','.section-koch_review','.section-koch_banner','.section-koch_locaties']){
         expect(await lines(selector)).toMatchObject({left:ink,right:ink,inset:'120px',top:'0px',bottom:'0px',pointer:'none'});
     }
@@ -147,7 +149,7 @@ test('Koch vertical lines follow the full strip and the Figma sides',async({page
         }
     }
     await page.setViewportSize({width:768,height:1000});
-    expect(await lines('.koch-area-feature.active')).toMatchObject({left:white,right:white,inset:'40px'});
+    expect(await lines('.koch-area-feature.active')).toMatchObject({left:activeHasDarkRail?ink:white,right:white,inset:'40px'});
     expect((await page.locator('.koch-area-nav').boundingBox()).x).toBe(40);
 
     await page.setViewportSize({width:1440,height:1000});
@@ -171,9 +173,12 @@ test('Koch vertical lines follow the full strip and the Figma sides',async({page
     expect(await lines('.section-koch_formulier')).toMatchObject({left:ink,right:ink});
     await expect(page.locator('.koch-page-hero')).toHaveCSS('border-bottom-width','1px');
     await expect(page.locator('.section-koch_formulier')).toHaveCSS('border-bottom-width','1px');
-    const locationLineFraction=await page.locator('.section-koch_locaties').evaluate(element=>
-        parseFloat(getComputedStyle(element,'::after').height)/element.getBoundingClientRect().height);
-    expect(locationLineFraction).toBeCloseTo(.6,2);
+    const locationAlignment=await page.locator('.koch-location-grid').evaluate(grid=>{
+        const greyStart=grid.getBoundingClientRect().top+parseFloat(getComputedStyle(grid,'::before').top);
+        return [...grid.querySelectorAll('.koch-location-photo')].map(photo=>greyStart-photo.getBoundingClientRect().bottom);
+    });
+    expect(locationAlignment).toHaveLength(2);
+    for (const difference of locationAlignment) expect(difference).toBeCloseTo(0,1);
     await page.goto(url('/rechtsgebieden/erfrecht/'));
     await expect(page.locator('.koch-page-hero')).toHaveCSS('border-bottom-width','1px');
     await expect(page.locator('.section-tekst_beeld').first()).toHaveCSS('border-bottom-width','1px');
@@ -203,6 +208,30 @@ test('Koch mobile page hero uses the mobile crop with a fixed overlap',async({pa
         expect(initial.overlap).toBeCloseTo(24,1);
         await hero.locator('.lead').evaluate(element => { element.textContent = element.textContent.repeat(4); });
         expect(await measure()).toEqual(initial);
+    }
+});
+
+test('Koch photo hero title panels align to the page midpoint on desktop',async({page,isMobile})=>{
+    const locations=['/contact/utrecht/','/contact/maarssen/'];
+    for (const path of ['/over-ons/','/contact/','/kennisoverzicht/','/rechtsgebieden/onroerend-goed/woning-kopen/','/rechtsgebieden/erfrecht/',...locations]) {
+        await page.goto(url(path));
+        const hero=page.locator('.koch-page-hero.has-image');
+        const title=hero.locator('.koch-page-hero-copy');
+        if(isMobile){
+            await expect(title).toHaveCSS('max-width','100%');
+            continue;
+        }
+        for(const width of [992,1200,1440,1920]){
+            await page.setViewportSize({width,height:1000});
+            const titleBox=await title.boundingBox();
+            expect(titleBox.x+titleBox.width).toBeCloseTo(width/2,1);
+            if(locations.includes(path)){
+                const strip=page.locator('.section-tekst_beeld:has(.koch-text-image-right)');
+                await expect(strip).toHaveCSS('background-image',/50%.*50%/);
+                const stripBox=await strip.boundingBox();
+                expect(titleBox.x+titleBox.width).toBeCloseTo(stripBox.x+stripBox.width/2,1);
+            }
+        }
     }
 });
 
@@ -330,9 +359,26 @@ test('Koch grey FAQ keeps strip spacing and specialist buttons have room after t
 test('Koch form strips own a single line at their bottom edge',async({page},testInfo)=>{
     await page.emulateMedia({reducedMotion:'reduce'});
     const form=page.locator('.section-koch_formulier');
-    for(const path of ['/stroken/','/','/contact/','/kennisoverzicht/','/rechtsgebieden/onroerend-goed/woning-kopen/']){
+    for(const path of ['/stroken/','/','/over-ons/','/contact/','/kennisoverzicht/','/rechtsgebieden/onroerend-goed/woning-kopen/']){
         await page.goto(url(path));
         await expect(form).toHaveCSS('border-bottom-width','1px');
+        const map=form.locator('.koch-form-image img');
+        await expect(map).toHaveCSS('object-fit','cover');
+        const edges=await map.evaluate(image=>{
+            const box=image.getBoundingClientRect();
+            const frame=image.parentElement.getBoundingClientRect();
+            return [box.top-frame.top,box.bottom-frame.bottom];
+        });
+        expect(edges).toEqual([0,0]);
+        if(testInfo.project.name==='desktop' && ['/', '/over-ons/'].includes(path)) {
+            const alignment=await map.evaluate(image=>{
+                const locations=image.closest('.section-koch_formulier').previousElementSibling;
+                const [left,right]=locations.querySelectorAll('.koch-location');
+                const gapMidpoint=(left.getBoundingClientRect().right+right.getBoundingClientRect().left)/2;
+                return image.getBoundingClientRect().right-gapMidpoint;
+            });
+            expect(alignment).toBeCloseTo(0,1);
+        }
         expect(await form.evaluate(element=>{
             const next=element.nextElementSibling;
             if(!next)return [];
@@ -394,6 +440,11 @@ test('Koch topic rules align to strip boundaries and the portrait edges',async({
         expect(sizes).toMatchObject({offsetTop:'0px',offsetBottom:'0px'});
     }
     await expect(page.locator('.koch-portrait-copy .koch-text-link')).toBeVisible();
+    await page.locator('.section-koch_portret').evaluate(element=>{
+        const textImage=document.querySelector('.section-tekst_beeld:has(.koch-media-figure-row)');
+        element.before(textImage);
+    });
+    expect(await border('.section-tekst_beeld:has(+ .section-koch_portret)',null,'bottom')).toBe(desktop?'1px':'0px');
 });
 
 test('Ondernemingsrecht uses the Figma label and surface colors and uploaded illustrations',async({page},testInfo)=>{
@@ -502,7 +553,7 @@ test('Koch detail graphs are real responsive SVG media',async({page})=>{
     await expect(figures.nth(1).locator('figcaption')).not.toBeEmpty();
     await page.setViewportSize({width:1440,height:1000});
     await expect(page.locator('.section-tekst_beeld:has(.koch-media-figure-row)').nth(1))
-        .toHaveCSS('background-image','linear-gradient(to right, rgba(0, 0, 0, 0) 50%, rgb(251, 251, 251) 50%)');
+        .toHaveCSS('background-image','linear-gradient(to right, rgba(0, 0, 0, 0) 50%, rgb(251, 251, 251) 50%, rgb(251, 251, 251) calc(50% + 600px), rgba(0, 0, 0, 0) calc(50% + 600px))');
     await expect(page.locator('.section-tekst_beeld:has(.koch-media-figure-row)').first()).toHaveCSS('background-image','none');
     for(const [index,side] of [[0,'left'],[1,'right']]){
         const figure=figures.nth(index);

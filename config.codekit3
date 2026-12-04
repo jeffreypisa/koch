@@ -323,17 +323,17 @@
     },
     "\/acf-json\/group_blanco_website.json" : {
       "ft" : 524288,
-      "oA" : 0,
+      "oA" : 1,
       "oAP" : "\/acf-json\/group_blanco_website.json",
-      "oF" : 0,
+      "oF" : 1,
       "oO" : 1,
       "oS" : 1
     },
     "\/acf-json\/group_koch_home_hero.json" : {
       "ft" : 524288,
-      "oA" : 0,
+      "oA" : 1,
       "oAP" : "\/acf-json\/group_koch_home_hero.json",
-      "oF" : 0,
+      "oF" : 1,
       "oO" : 1,
       "oS" : 1
     },

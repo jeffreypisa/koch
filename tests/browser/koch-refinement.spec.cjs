@@ -36,7 +36,7 @@ test('Koch outline buttons fill left to right with keyboard and reduced-motion s
     await expect(input).toHaveCSS('border-top-color','rgb(18, 128, 107)');
 });
 
-test('Koch form focus follows the area and keeps invalid fields red',async({page})=>{
+test('Koch form label and focus follow the area and keep invalid fields red',async({page})=>{
     await page.emulateMedia({reducedMotion:'reduce'});
     for (const [area,color] of [
         ['familierecht','rgb(163, 72, 66)'],
@@ -45,6 +45,9 @@ test('Koch form focus follows the area and keeps invalid fields red',async({page
         ['ondernemingsrecht','rgb(140, 105, 0)'],
     ]) {
         await page.goto(new URL(`/rechtsgebieden/${area}/`,home()).href);
+        const label=page.locator('.koch-form-copy .koch-label').first();
+        const areaLabel=page.locator('.koch-portrait-copy .koch-label').first();
+        await expect(label).toHaveCSS('color',await areaLabel.evaluate(element=>getComputedStyle(element).color));
         const form=page.locator('.koch-form-copy .fluentform').first();
         const name=form.locator('input.ff-el-form-control').first();
         await name.click();
@@ -56,6 +59,21 @@ test('Koch form focus follows the area and keeps invalid fields red',async({page
         await message.evaluate(field=>field.setAttribute('aria-invalid','true'));
         await expect(message).toHaveCSS('border-top-color','rgb(200, 58, 58)');
         await expect(message).not.toHaveCSS('box-shadow','none');
+    }
+    await page.goto(new URL('/contact/',home()).href);
+    await expect(page.locator('.koch-form-copy .koch-label')).toHaveCSS('color','rgb(80, 84, 86)');
+});
+
+test('Koch automatic form button style keeps location buttons subtle and contact filled',async({page})=>{
+    for (const [path,background] of [
+        ['/contact/utrecht/','rgba(0, 0, 0, 0)'],
+        ['/contact/maarssen/','rgba(0, 0, 0, 0)'],
+        ['/contact/','rgb(94, 98, 100)'],
+    ]){
+        await page.goto(new URL(path,home()).href);
+        const submit=page.locator('.koch-form-copy .fluentform .ff-btn-submit');
+        await expect(submit).toHaveAttribute('type','submit');
+        await expect(submit).toHaveCSS('background-color',background);
     }
 });
 

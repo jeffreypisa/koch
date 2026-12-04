@@ -16,7 +16,9 @@ try {
     $areas=WebsiteContent::active_areas();
     $check(array_keys($areas)===['contact','pages','notfound'],'Only active, ordered areas');
     $fields=[];foreach($areas as $area)$fields+=$area['fields'];
-    $check(count($fields)===14 && isset($fields['field_koch_footer_tekst'],$fields['field_koch_footer_link'],$fields['field_koch_footer_kvk'],$fields['field_koch_footer_cta_tekst']),'Explicit Koch content allowlist includes all four footer fields');
+    $check(count($fields)===15 && isset($fields['field_koch_footer_tekst'],$fields['field_koch_footer_link'],$fields['field_koch_footer_kvk'],$fields['field_koch_footer_cta_tekst']),'Explicit Koch content allowlist includes all four footer fields');
+    $mapField=$areas['pages']['fields']['field_koch_offertekaart']??[];
+    $check(($mapField['type']??'')==='image' && ($mapField['return_format']??'')==='id','Shared offer map is an editable attachment in general content');
     $values=['field_blanco_telefoon'=>'012 345 6789','field_blanco_email'=>'example@example.com','field_blanco_niet_gevonden_titel'=>'Find your way','field_blanco_socials'=>[['field_blanco_social_naam'=>'Example','field_blanco_social_url'=>'https://example.com/']],
         'field_koch_footer_tekst'=>'About the office','field_koch_footer_cta_tekst'=>'Book an appointment','field_koch_footer_kvk'=>'12345678'];
     WebsiteContent::store($values);

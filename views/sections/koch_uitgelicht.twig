@@ -6,13 +6,13 @@
 </div></nav>
 <div data-area-mobile hidden>
 <div data-area-mobile-list>
-{% for area in koch_mobile_areas %}
+{% for area in koch_areas %}
 <button class="area-{{ area.slug }}" type="button" data-area-mobile-open="{{ area.slug }}" aria-expanded="false" aria-controls="{{ tabs_id }}mobile-{{ area.slug }}"><span class="koch-mobile-area-icon" aria-hidden="true"></span><span>{{ area.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></button>
 {% endfor %}
 </div>
 {% for area in koch_areas %}<div class="area-{{ area.slug }}" id="{{ tabs_id }}mobile-{{ area.slug }}" data-area-mobile-panel="{{ area.slug }}" hidden inert>
 <a class="koch-mobile-area-heading" href="{{ area.url|wp_url }}"><span class="koch-mobile-area-icon" aria-hidden="true"></span><span>{{ area.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a>
-<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"><span>{{ child.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a></li>{% endfor %}</ul>
+<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"{% if child.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}><span>{{ child.title }}</span><span class="koch-mobile-area-chevron" aria-hidden="true"></span></a></li>{% endfor %}</ul>
 <button type="button" data-area-mobile-back><span class="koch-mobile-area-chevron" aria-hidden="true"></span>Terug</button></div>{% endfor %}
 </div>
 <div data-area-panels>
@@ -21,7 +21,7 @@
 <div class="koch-area-feature-image">{{ image(area.image,{size:'koch-area-feature',sizes:'100vw'})|raw }}</div>
 <div class="koch-area-feature-copy">
 <div><img src="{{ function('get_template_directory_uri') }}/{{ area.icon }}" width="{{ area.icon_width }}" height="{{ area.icon_height }}" alt="" class="mb-3"><h2>{{ area.title }}</h2><p>{{ area.intro }}</p><a href="{{ area.url|wp_url }}" class="koch-text-link">{% include 'partials/koch-arrow-label.twig' with {label:'Meer over dit rechtsgebied'} only %}</a></div>
-<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"><span class="koch-link-label">{{ child.title }}</span><span class="koch-area-subject-arrow" aria-hidden="true"></span></a></li>{% endfor %}</ul>
+<ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"{% if child.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="koch-link-label">{{ child.title }}</span><span class="koch-area-subject-arrow" aria-hidden="true"></span></a></li>{% endfor %}</ul>
 </div></div>
 {% endfor %}
 </div></div>

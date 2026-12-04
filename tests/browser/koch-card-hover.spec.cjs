@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 const {statePath}=require('./paths.cjs');
 
-test('Koch cards lift, cast a shadow and keep zoom inside the image frame',async({page},testInfo)=>{
+test('Koch cards cast a shadow and keep zoom inside the image frame',async({page},testInfo)=>{
     const base=new URL('/',JSON.parse(fs.readFileSync(statePath)).pages.long);
     await page.emulateMedia({reducedMotion:'no-preference'});
     for(const [path,selector] of [['/','.koch-location'],['/kennisoverzicht/','.card']]){
@@ -14,7 +14,7 @@ test('Koch cards lift, cast a shadow and keep zoom inside the image frame',async
         if(testInfo.project.name==='desktop'){
             await card.hover();
             await expect(card.locator('.koch-text-link')).toHaveCSS('color','rgb(18, 128, 107)');
-            await expect(card).toHaveCSS('transform','matrix(1, 0, 0, 1, 0, -6)');
+            await expect(card).toHaveCSS('transform',selector==='.koch-location'?'none':'matrix(1, 0, 0, 1, 0, -6)');
             await expect(image).toHaveCSS('transform','matrix(1.035, 0, 0, 1.035, 0, 0)');
             expect(await card.evaluate(el=>getComputedStyle(el).boxShadow)).not.toBe('none');
             const after=await card.boundingBox();expect(after.height).toBeCloseTo(before.height,1);

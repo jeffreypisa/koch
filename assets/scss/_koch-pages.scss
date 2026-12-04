@@ -1,19 +1,18 @@
 .koch {
  .koch-page-hero .koch-label,
- &:not(.area-algemeen) :is(.section-tekst_beeld,.koch-circle-copy,.koch-media-figure-row,.koch-facts-copy,.koch-faq) .koch-label {
+ &:not(.area-algemeen) :is(.section-tekst_beeld,.koch-circle-copy,.koch-media-figure-row,.koch-facts-copy,.koch-faq,.koch-portrait-copy,.koch-form-copy) .koch-label {
   color:var(--koch-accent-label,var(--koch-accent));
  }
- &.koch-area-page.area-ondernemingsrecht .koch-illustration.order-lg-1 img[src$='.svg'] {transform:scaleX(-1);}
+ &.koch-area-page.area-ondernemingsrecht .koch-illustration.order-lg-1 img[src$='/koch-ondernemingsrecht-illustratie-1.svg'] {transform:scaleX(-1);}
  .koch-page-hero .lead,.koch-article-body .lead {font-size:20px;line-height:30px;}
  .koch-footer .koch-footer-contact p {margin-bottom:.25rem;line-height:1.5;}
- .koch-map-markers {position:absolute;inset:0;pointer-events:none;}
- .koch-form-image>img {opacity:.28;}
- .koch-map-markers:before,.koch-map-markers:after {content:'';position:absolute;width:43px;aspect-ratio:43/52;background:url('../images/menu/map-marker.svg') no-repeat center / contain;}
- .koch-map-markers:before {left:41.68%;top:27.95%;}
- .koch-map-markers:after {left:67.3%;top:68.12%;}
  @include media-breakpoint-up(lg) {
   .koch-form-image {width:51.01%;}
-  .koch-form-copy {width:48.99%;}
+  .koch-form-copy.col-lg-6 {width:48.99%;}
+  &.koch-location-page .section-koch_formulier,
+  .section-koch_locaties + .section-koch_formulier {
+   .koch-form-image,.koch-form-copy.col-lg-6 {width:50%;}
+  }
   .koch-form-content {max-width:25.5rem;}
  }
  .koch-page-hero.has-image>.container {padding-inline:0;}
@@ -56,8 +55,15 @@
   .koch-facts-values {padding-inline-start:var(--koch-content-padding);}
  }
  @include media-breakpoint-up(lg) {
+  .koch-page-hero.has-image .koch-page-hero-copy {max-width:50%;}
   .section-tekst_beeld:has(.koch-text-image-right) {
-   background-image:linear-gradient(to right, transparent 50%, #fbfbfb 50%);
+   background-image:linear-gradient(to right, transparent 50%, #fbfbfb 50% calc(50% + var(--koch-container-width) / 2), transparent calc(50% + var(--koch-container-width) / 2));
+  }
+  &.koch-location-page {
+   .section-tekst_beeld:has(.koch-text-image-right) {
+    background-image:linear-gradient(to right, transparent 50%, #fbfbfb 50%);
+   }
+   .koch-text-image-right > .order-lg-2 {padding-inline-start:calc(var(--bs-gutter-x) * .75);}
   }
   .section-koch_cijfers {
    padding-block-end:5.75rem;
@@ -78,8 +84,8 @@
    dd {line-height:.95;}
   }
  }
- .koch-media-figure-row figure {width:max-content;max-width:min(100%,528px);margin-inline:auto;}
- .koch-media-figure-row img {width:auto;height:auto;max-width:100%;max-height:none;}
+ .koch-media-figure-row figure {width:100%;max-width:528px;margin-inline:auto;}
+ .koch-media-figure-row img {width:100%;height:auto;}
  .koch-media-figure-row figcaption {margin-top:2rem;font-size:.875rem;}
  .section-tekst_beeld:has(.koch-media-figure-row) + .section-tekst_beeld:has(.koch-media-figure-row) {border-block-start:1px solid #aaa;}
  .section-koch_geschiedenis {background:#f3f3f3;overflow:hidden;padding-top:54px;padding-bottom:0;}
@@ -392,9 +398,6 @@
   .koch-article-body h1 {font-size:32px;}
  }
  @include media-breakpoint-down(md) {
-  .koch-map-markers:before,.koch-map-markers:after {width:22px;}
-  .koch-map-markers:before {top:6.7%;}
-  .koch-map-markers:after {top:65.5%;}
   .koch-page-hero .lead,.koch-article-body .lead {font-size:16px;line-height:24px;}
   .koch-facts {--bs-gutter-x:0;--bs-gutter-y:1.75rem;}
   .koch-facts-copy {order:2;}
@@ -489,7 +492,6 @@
  .koch-text-photo-copy .koch-label {color:inherit;}
  .koch-media-figure-row h2 {color:$black;}
  .koch-media-figure-row figcaption {font-size:1rem;line-height:1.75;}
- .koch-portrait-copy .koch-label {color:var(--koch-ink);}
  .koch-faq h2 {font-size:var(--koch-display-font-size);line-height:var(--koch-display-line-height);}
  .koch-faq-item summary {font-size:1.375rem;line-height:1.75rem;}
  .koch-faq-item {border-bottom-color:var(--koch-ink);}

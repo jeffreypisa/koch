@@ -18,7 +18,7 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795985294,
+    "modified": 1796378291,
     "title": "Home hero afbeeldingenslider",
     "key": "group_koch_home_hero",
     "menu_order": -9,
@@ -51,6 +51,19 @@
             "max_width": 0,
             "max_height": 0,
             "max_size": 0
+        },
+        {
+            "key": "field_koch_home_hero_wisselinterval",
+            "label": "Tijd tussen foto’s",
+            "name": "koch_hero_wisselinterval",
+            "type": "number",
+            "instructions": "Leeg laten gebruikt 5 seconden.",
+            "required": false,
+            "default_value": 5,
+            "min": 3,
+            "max": 30,
+            "step": 1,
+            "append": "seconden"
         }
     ]
 }

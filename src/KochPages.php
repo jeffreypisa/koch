@@ -6,6 +6,10 @@ use Timber\Timber;
 
 /** Project page compositions; all editable copy and media stay in WordPress. */
 final class Pages {
+    public static function isLocationPage(): bool {
+        return is_page(['contact/utrecht', 'contact/maarssen']);
+    }
+
     public function __construct(){
         add_action('wp_ajax_koch_faq_filter', [self::class, 'faqAjax']);
         add_action('wp_ajax_nopriv_koch_faq_filter', [self::class, 'faqAjax']);
@@ -18,6 +22,7 @@ final class Pages {
         },10,2);
         add_filter('timber/context',[$this,'context'],45);
         add_filter('body_class',static function($classes){
+            if (self::isLocationPage()) $classes[] = 'koch-location-page';
             foreach(['veelgestelde-vragen'=>'faq','contact'=>'contact','over-ons'=>'about'] as $slug=>$layout) {
                 if(is_page($slug)) $classes[]='koch-'.$layout.'-page';
             }
@@ -39,6 +44,7 @@ final class Pages {
             }
             $context['koch_topic_page']=self::isTopicPage();
             $context['koch_short_cta']=($row['acf_fc_layout']??'')==='koch_cta';
+            $context['koch_location_page']=self::isLocationPage();
             return $context;
         },20,3);
     }
@@ -90,6 +96,7 @@ final class Pages {
         return $area !== 'algemeen' && get_post_field('post_name', $id) !== $area;
     }
     public function context(array $context): array {
+        $context['koch_location_page']=self::isLocationPage();
         $type=is_page('ons-team')?'koch_team':(is_post_type_archive('koch_kennis')?'koch_kennis':'');
         if($type){
             foreach(\Blanco\WebsiteContent::data()['archiefteksten']??[] as $intro)if(($intro['berichttype']??'')===$type){

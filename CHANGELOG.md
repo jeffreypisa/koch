@@ -2,6 +2,74 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 3.6.0 — 2026-12-04
+
+- Maak de stijl van de verzendknop per aanvraagformulier instelbaar als automatisch, gevulde knop of tekstlink.
+
+## 3.5.12 — 2026-12-04
+
+- Lijn alle witte titelvlakken in fotohero’s op desktop uit met de middenlijn.
+
+## 3.5.11 — 2026-12-04
+
+- Lijn het witte titelvlak in de hero van Utrecht en Maarssen uit met de middenlijn van het grijze beeldvlak eronder.
+
+## 3.5.10 — 2026-12-04
+
+- Lijn de rechterrand van de offertekaart uit op het midden tussen de locatiekaarten erboven.
+
+## 3.5.9 — 2026-12-04
+
+- Lijn het lichtgrijze vlak van Over ons en Kennisoverzicht uit op dezelfde takeover-menurij.
+
+## 3.5.8 — 2026-12-04
+
+- Open automatisch de eerste tab van Uitgelicht rechtsgebied volgens de hoofdnavigatie.
+
+## 3.5.7 — 2026-12-04
+
+- Toon één onderstreping bij hover en toetsenbordfocus op de primaire takeover-links.
+
+## 3.5.6 — 2026-12-04
+
+- Gebruik de volgorde uit de hoofdnavigatie voor rechtsgebiedtabs, de mobiele lijst en het takeover-menu.
+
+## 3.5.5 — 2026-12-04
+
+- Lijn het grijze beeldvlak en de offertekaart op beide locatiepagina’s uit op de middenlijn en geef de foto extra ruimte.
+
+## 3.5.4 — 2026-12-04
+
+- Herstel de scheidingslijn boven Ons team na een strook met tekst en beeld op rechtsgebieddetailpagina’s.
+
+## 3.5.3 — 2026-12-04
+
+- Laat het offertelabel meekleuren met het rechtsgebied.
+
+## 3.5.2 — 2026-12-04
+
+- Laat de offertekaart beeldvullend doorlopen tot aan beide strookranden.
+
+## 3.5.1 — 2026-12-04
+
+- Beheer de verdiepingen van het Koch-takeover-menu uitsluitend vanuit de hoofdnavigatie.
+
+## 3.5.0 — 2026-12-04
+
+- Maak de drie takeover-kolommen beheerbaar en gebruik dezelfde menuonderwerpen in Uitgelicht rechtsgebied.
+
+## 3.4.0 — 2026-12-04
+
+- Maak de tijd tussen homepage-herofoto’s instelbaar in WordPress.
+
+## 3.3.0 — 2026-12-04
+
+- Beheer de offertekaart centraal, herstel SVG-illustraties en strooklijnen, en pas de locatieacties, homehero en het kennisvoorbeeld in het menu aan.
+
+## 3.2.12 — 2026-12-01
+
+- Maak onderwerplinks op rechtsgebiedoverzichten consistent en lever bredere uitsneden voor paginahero’s
+
 ## 3.2.11 — 2026-12-01
 
 - Toon Menu’s als hoofdingang in wp-admin en geef redacteurs toegang tot het WordPress-menubeheer.

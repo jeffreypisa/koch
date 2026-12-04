@@ -2,12 +2,11 @@ import Swiper from 'swiper/bundle';
 import { swipeSwiper } from '../plugins/horizontalSwipe.js';
 import { photoFadeDuration } from './kochPhotoTransition.js';
 
-const holdDuration = 6500;
-
 export function kochHeroCarousel() {
     const track = document.querySelector('[data-hero-track]');
     if (!track) return;
 
+    const holdDuration = Number(track.dataset.heroInterval) || 5000;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const swiper = new Swiper(track, {
         effect: 'fade',

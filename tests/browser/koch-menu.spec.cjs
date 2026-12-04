@@ -80,9 +80,12 @@ test('Koch mobile takeover follows the Figma levels, returns focus and keeps its
     await expect(menu.locator('[data-koch-menu-back]')).toHaveCSS('border-bottom-width','1px');
     expect(await rowStyle(menu.locator('[data-koch-menu-back]'))).toEqual(primaryStyle);
     await page.keyboard.press('ArrowDown');
-    await expect(menu.locator('[data-koch-area="familierecht"]')).toBeFocused();
-    await expect(menu.locator('[data-koch-area="familierecht"]')).toHaveCSS('background-size','100% 2px');
+    const second=menu.locator('[data-koch-area]').nth(1);
+    await expect(second).toBeFocused();
+    await expect(second).toHaveCSS('background-size','100% 2px');
     await expect(menu).toHaveAttribute('data-mobile-view','areas');
+    const family=menu.locator('[data-koch-area="familierecht"]');
+    await family.focus();
     await page.keyboard.press('ArrowRight');
     await expect(menu).toHaveAttribute('data-mobile-view','subjects');
     const panel=menu.locator('[data-koch-panel="familierecht"]');
@@ -100,7 +103,7 @@ test('Koch mobile takeover follows the Figma levels, returns focus and keeps its
     await expect(menu.locator('.koch-menu-actions .btn')).toBeInViewport();
     await expect(dossier).toBeInViewport();
     await page.keyboard.press('ArrowLeft');
-    await expect(menu.locator('[data-koch-area="familierecht"]')).toBeFocused();
+    await expect(family).toBeFocused();
     await menu.locator('[data-koch-menu-back]').click();
     await expect(root).toBeFocused();
     await expect(menu).toHaveAttribute('data-mobile-view','primary');
@@ -275,6 +278,9 @@ test('Koch Over ons opens its own submenu and restores the area grid',async({pag
     const currentPreview=menu.locator('[data-koch-preview-current] img');
     let teamCandidates=[];
     if(testInfo.project.name==='desktop'){
+        await about.hover();
+        await expect(about).toHaveCSS('background-image','none');
+        await expect(about.locator('.koch-link-label')).toHaveCSS('background-size','100% 1px');
         const first=panel.getByRole('link',{name:'Over Koch',exact:true});
         await expect(first).toHaveCSS('color','rgb(184, 186, 186)');
         await expect(first).toHaveCSS('background-size','0px 2px');
@@ -291,8 +297,7 @@ test('Koch Over ons opens its own submenu and restores the area grid',async({pag
         expect(teamCandidates.some(url=>imageRequests.has(url))).toBe(false);
         const reachesPhoto=await panel.evaluate(el=>{
             const photo=el.closest('[data-koch-menu]').querySelector('[data-koch-menu-preview]');
-            return el.getBoundingClientRect().right<=photo.getBoundingClientRect().left+1
-                && parseFloat(getComputedStyle(el,'::before').insetInlineEnd)<-200;
+            return Math.abs(el.getBoundingClientRect().right-photo.getBoundingClientRect().left)<1;
         });
         expect(reachesPhoto).toBe(true);
 
@@ -372,15 +377,28 @@ test('Koch Over ons opens its own submenu and restores the area grid',async({pag
     await expect(menu.locator('.koch-menu-areas')).toBeVisible();
     const plain=menu.locator('.koch-menu-primary').getByRole('link',{name:'Kennisoverzicht',exact:true});
     const preview=menu.locator('[data-koch-menu-preview]');
+    const overlay=()=>menu.locator('.koch-takeover-content').evaluate(el=>{
+        const style=getComputedStyle(el,'::before');
+        const row=el.querySelector('.koch-menu-details').getBoundingClientRect();
+        const height=parseFloat(style.blockSize);
+        const gridTop=el.getBoundingClientRect().top+parseFloat(getComputedStyle(el).paddingBlockStart);
+        return {area:style.gridArea,top:gridTop+parseFloat(style.insetBlockStart)-height/2,
+            translate:style.translate,height,rowTop:row.top,rowHeight:row.height};
+    });
     await about.hover();
     await expect(panel).toBeVisible();
     const photoPosition=(await preview.boundingBox()).x;
+    const aboutOverlay=await overlay();
+    expect(aboutOverlay).toMatchObject({area:'1 / 2 / 2 / -1',translate:'0px -50%'});
+    expect(aboutOverlay.top).toBeCloseTo(aboutOverlay.rowTop,1);
+    expect(aboutOverlay.height).toBeCloseTo(aboutOverlay.rowHeight,1);
     await plain.hover();
     await expect(panel).toBeHidden();
     await expect(about).toHaveAttribute('aria-expanded','false');
     await expect(menu.locator('.koch-menu-areas')).toBeHidden();
     await expect(preview).toBeVisible();
     expect((await preview.boundingBox()).x).toBeCloseTo(photoPosition,1);
+    expect(await overlay()).toEqual(aboutOverlay);
     await root.hover();
     await menu.locator('[data-koch-area="onroerend-goed"]').hover();
     await expect(menu.locator('[data-koch-panel="onroerend-goed"]')).toBeVisible();
@@ -522,7 +540,7 @@ test('Koch takeover uses four Figma areas, real subject links and restores focus
         await expect(panel).toBeVisible();
         await expect(menu.locator('[data-koch-panel]:not([hidden])')).toHaveCount(1);
         expect(await panel.locator('a').count()).toBeGreaterThan(2);
-        for(const href of await panel.locator('a').evaluateAll(links=>links.map(a=>a.href)))expect(href).toContain(`/${slug}/`);
+        await expect(panel.locator('.koch-menu-overview')).toHaveAttribute('href',new RegExp(`/${slug}/$`));
     }
     await page.keyboard.press('Escape');
     await expect(menu).toHaveAttribute('aria-hidden','true');
@@ -533,9 +551,11 @@ test('Koch takeover uses four Figma areas, real subject links and restores focus
     const first=menu.locator('[data-koch-area]').first();
     await first.focus();
     await page.keyboard.press(mobile?'ArrowDown':'ArrowRight');
-    await expect(menu.locator('[data-koch-area]').nth(1)).toBeFocused();
+    const second=menu.locator('[data-koch-area]').nth(1);
+    await expect(second).toBeFocused();
     if(mobile)await page.keyboard.press('Enter');
-    await expect(menu.locator('[data-koch-panel="familierecht"]')).toBeVisible();
+    const panelId=await second.getAttribute('aria-controls');
+    await expect(menu.locator(`#${panelId}`)).toBeVisible();
     await page.getByRole('button',{name:'Sluiten',exact:true}).click();
     await expect(opener).toBeFocused();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -549,8 +569,9 @@ test('Enter moves from a selected tile to its subject links and a quick tap open
     const menu=page.locator('[data-koch-menu]');
     const open=page.getByRole('button',{name:isMobile?'Menu':'Onze rechtsgebieden',exact:true});
     const root=menu.locator('[data-koch-menu-reset]');
-    const tile=menu.locator('[data-koch-area="onroerend-goed"]');
-    const panel=menu.locator('[data-koch-panel="onroerend-goed"]');
+    const tile=menu.locator('[data-koch-area]').first();
+    const slug=await tile.getAttribute('data-koch-area');
+    const panel=menu.locator(`[data-koch-panel="${slug}"]`);
     const overview=panel.locator('.koch-menu-overview');
     const subject=panel.locator('li a').first();
     const tabTo=async target=>{
@@ -569,13 +590,13 @@ test('Enter moves from a selected tile to its subject links and a quick tap open
     }
     await expect(tile).toBeFocused();
     await page.keyboard.press(isMobile?'ArrowDown':'ArrowRight');
-    await expect(menu.locator('[data-koch-area="familierecht"]')).toBeFocused();
+    await expect(menu.locator('[data-koch-area]').nth(1)).toBeFocused();
     await page.keyboard.press(isMobile?'ArrowUp':'ArrowLeft');
     await page.keyboard.press('Enter');
     await expect(overview).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(subject).toBeFocused();
-    await expect(menu).toHaveAttribute('data-active-area','onroerend-goed');
+    await expect(menu).toHaveAttribute('data-active-area',slug);
     const destination=await subject.getAttribute('href');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(destination);

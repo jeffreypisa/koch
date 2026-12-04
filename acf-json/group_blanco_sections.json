@@ -865,6 +865,28 @@
                         },
                         {
                             "aria-label": "",
+                            "choices": {
+                                "auto": "Automatisch",
+                                "primary": "Gevulde knop",
+                                "text": "Tekstlink"
+                            },
+                            "conditional_logic": false,
+                            "default_value": "auto",
+                            "instructions": "Bepaalt de weergave van de verzendknop.",
+                            "key": "field_koch_form_knopstijl",
+                            "label": "Knopstijl",
+                            "name": "knopstijl",
+                            "required": 0,
+                            "return_format": "value",
+                            "type": "select",
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "aria-label": "",
                             "conditional_logic": false,
                             "instructions": "",
                             "key": "field_koch_form_afbeelding",
@@ -1888,7 +1910,7 @@
         ]
     ],
     "menu_order": 0,
-    "modified": 1796029789,
+    "modified": 1796385761,
     "position": "normal",
     "show_in_rest": 0,
     "style": "seamless",

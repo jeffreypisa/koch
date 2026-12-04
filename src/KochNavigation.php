@@ -2,7 +2,6 @@
 namespace Koch;
 /** Project composition, backed by the existing WordPress menu and takeover controller. */
 final class Navigation {
-    private const ORDER=['onroerend-goed','familierecht','ondernemingsrecht','erfrecht'];
     private const ICONS=['onroerend-goed'=>[29.719,29.253],'familierecht'=>[29.7623,26.6853],'ondernemingsrecht'=>[29.7223,29.7223],'erfrecht'=>[33.9267,33]];
     public function __construct(){
         add_filter('timber/context',[$this,'context'],40);
@@ -19,32 +18,60 @@ final class Navigation {
         return wp_attachment_is_image($image) ? $image : 0;
     }
     public static function enabled(): bool {
-        if(\Blanco\Navigation::settings()['mode']!=='takeover')return false;
-        $page=get_page_by_path('rechtsgebieden');
-        if(!$page||$page->post_status!=='publish')return false;
-        foreach(self::items() as $item)if(!(int)$item->menu_item_parent&&(int)$item->object_id===(int)$page->ID)return true;
-        return false;
+        return \Blanco\Navigation::settings()['mode']==='takeover' && self::areaRoot(self::items()) !== null;
     }
+
+    private static function areaRoot(array $items): ?\WP_Post {
+        $page = get_page_by_path('rechtsgebieden');
+        if (!$page || $page->post_status !== 'publish' || $page->post_password !== '') return null;
+        foreach ($items as $item) {
+            if (!(int) $item->menu_item_parent && $item->type === 'post_type' && $item->object === 'page'
+                && (int) $item->object_id === $page->ID) return $item;
+        }
+        return null;
+    }
+
+    private static function links(array $items, int $parent): array {
+        $links = [];
+        foreach ($items as $item) {
+            if ((int) $item->menu_item_parent !== $parent || !esc_url_raw($item->url)) continue;
+            if ($item->type === 'post_type') {
+                $post = get_post((int) $item->object_id);
+                if (!$post || !is_post_publicly_viewable($post) || $post->post_password !== '') continue;
+            }
+            $links[] = ['title'=>$item->title, 'url'=>$item->url, 'target'=>$item->target];
+        }
+        return $links;
+    }
+
+    /** The takeover and the featured section use the same menu labels, order and links. */
+    public static function areaMenus(): array {
+        $items = self::items();
+        $root = self::areaRoot($items);
+        if (!$root) return [];
+
+        $areas = [];
+        foreach ($items as $item) {
+            if ((int) $item->menu_item_parent !== (int) $root->ID || $item->type !== 'post_type' || $item->object !== 'page') continue;
+            $page = get_post((int) $item->object_id);
+            if (!$page || $page->post_status !== 'publish' || $page->post_password !== '' || !isset(self::ICONS[$page->post_name])) continue;
+            $slug = $page->post_name;
+            $areas[$slug] = [
+                'slug'=>$slug, 'title'=>$item->title, 'url'=>$item->url,
+                'children'=>self::links($items, (int) $item->ID),
+                'icon_width'=>self::ICONS[$slug][0], 'icon_height'=>self::ICONS[$slug][1],
+            ];
+        }
+        return $areas;
+    }
+
     public function context(array $context): array {
         $context['koch_takeover']=self::enabled();
         if(!$context['koch_takeover'])return $context;
-        $items=self::items();$root=get_page_by_path('rechtsgebieden');$parent=0;
-        foreach($items as $item)if(!(int)$item->menu_item_parent&&(int)$item->object_id===(int)$root->ID)$parent=(int)$item->ID;
-        $areas=[];
-        foreach($items as $item){
-            if((int)$item->menu_item_parent!==$parent||get_post_status($item->object_id)!=='publish')continue;
-            $slug=(string)get_post_field('post_name',$item->object_id);
-            if(!isset(self::ICONS[$slug]))continue;
-            $children=[];
-            foreach($items as $child)if((int)$child->menu_item_parent===(int)$item->ID){
-                if($child->type==='post_type'&&get_post_status($child->object_id)!=='publish')continue;
-                $children[]=['title'=>$child->title,'url'=>$child->url,'target'=>$child->target];
-            }
-            $areas[$slug]=['slug'=>$slug,'title'=>$item->title,'url'=>$item->url,'children'=>$children,'icon_width'=>self::ICONS[$slug][0],'icon_height'=>self::ICONS[$slug][1]];
-        }
-        $context['koch_menu_areas']=[];
-        foreach(self::ORDER as $slug)if(isset($areas[$slug]))$context['koch_menu_areas'][]=$areas[$slug];
-        $context['koch_menu_root_id']=(int)$root->ID;
+        $items = self::items();
+        $root = self::areaRoot($items);
+        $context['koch_menu_areas'] = array_values(self::areaMenus());
+        $context['koch_menu_root_id']=(int)$root->object_id;
         $about=get_page_by_path('over-ons');
         if($about&&$about->post_status==='publish')foreach($items as $item){
             if((int)$item->menu_item_parent||(int)$item->object_id!==(int)$about->ID)continue;
@@ -60,8 +87,16 @@ final class Navigation {
                 'images'=>array_unique(array_filter(array_merge([$image],array_column($children,'image'))))];
             break;
         }
-        $context['koch_menu_overview']=get_permalink($root);
+        $context['koch_menu_overview']=$root->url;
         $context['koch_menu_preview']=get_post_thumbnail_id((int)get_option('page_on_front'));
+        $context['koch_menu_knowledge_url']=get_post_type_archive_link('koch_kennis');
+        foreach (\Blanco\WebsiteContent::data()['archiefteksten'] ?? [] as $intro) {
+            $image = (int) ($intro['afbeelding'] ?? 0);
+            if (($intro['berichttype'] ?? '') === 'koch_kennis' && wp_attachment_is_image($image)) {
+                $context['koch_menu_knowledge_image'] = $image;
+                break;
+            }
+        }
         return $context;
     }
 }

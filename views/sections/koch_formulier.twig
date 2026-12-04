@@ -1,8 +1,10 @@
-<div class="row g-0 align-items-stretch"><div class="col-lg-6 koch-form-image">{{ image(section.afbeelding,{size:'koch-map',object_fit:'cover',sizes:'(min-width: 992px) 50vw, 100vw'})|raw }}<span class="koch-map-markers" aria-hidden="true"></span></div><div class="col-lg-6 koch-form-copy">
+{% set map = image(koch_form_image,{size:'full',class:'w-100 object-fit-cover',sizes:'(min-width: 992px) 51vw, 100vw'}) %}
+{% set text_submit = section.knopstijl == 'text' or (section.knopstijl != 'primary' and koch_location_page) %}
+<div class="row g-0 align-items-stretch">{% if map %}<div class="col-lg-6 koch-form-image">{{ map|raw }}</div>{% endif %}<div class="{{ map ? 'col-lg-6' : 'col-12' }} koch-form-copy{{ text_submit ? ' koch-form-text-submit' }}">
     <div class="koch-form-content">
         <p class="koch-label">{{ section.label }}</p>
         <h2>{{ section.titel }}</h2>
         <p>{{ section.tekst }}</p>
-        {% if form_html %}{{ form_html|raw }}{% else %}<a class="btn btn-primary" href="{{ function('home_url','/contact/') }}">Neem contact op</a>{% endif %}
+        {% if form_html %}{{ form_html|raw }}{% else %}{{ button({url:function('home_url','/contact/'),title:'Neem contact op'},text_submit ? 'text' : 'primary')|raw }}{% endif %}
     </div>
 </div></div>

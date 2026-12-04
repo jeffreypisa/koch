@@ -43,7 +43,6 @@
    .koch-cta-image,.koch-cta-copy.col-md-6 {width:50%;}
   }
  }
- .section-koch_locaties {--koch-location-split:60%;background:linear-gradient(to bottom,#fff var(--koch-location-split),#f3f3f3 var(--koch-location-split));}
  .section-koch_locaties h2 {font-size:var(--bs-h1-font-size);}
  .section-koch_locaties .section-intro {max-width:650px;}
  .koch-location-grid {max-width:$koch-location-grid-width;margin-inline:auto;}
@@ -60,7 +59,8 @@
  .koch-form-copy .ff-btn-submit {font-size:1rem;}
  .koch-illustration-row {min-height:375px;}
  .koch-illustration {min-height:260px;}
- .koch-illustration img {max-width:390px;max-height:300px;}
+ .koch-illustration img {width:100%;max-width:390px;max-height:300px;}
+ .koch-illustration figure {width:100%;max-width:390px;}
  &:not(.area-algemeen) .section-tekst_beeld .section-intro {border-inline-start:0;padding-inline-start:calc(var(--bs-gutter-x)*.5);}
  .koch-footer {padding:80px 0 30px;font-size:1rem;}
  .koch-footer .container {max-width:1280px;}
@@ -183,10 +183,9 @@
  }
  .koch .koch-banner-media>img {aspect-ratio:375/177!important;}
  .koch .koch-cta-image img {height:auto;aspect-ratio:375/177!important;}
- .koch .section-koch_locaties {background:linear-gradient(to bottom,#fafafa 80%,#f3f3f3 80%);}
  .koch .section-koch_locaties .section-intro {margin-inline:0;text-align:left!important;}
  .koch .section-koch_locaties h2 {font-size:28px;line-height:34px;max-width:280px;}
- .koch .koch-location-grid {--bs-gutter-x:0;--bs-gutter-y:24px;}
+ .koch .koch-location-grid {--bs-gutter-x:0px;--bs-gutter-y:24px;}
  .koch .koch-location h3 {font-size:28px;line-height:34px;}
  .koch .koch-location .p-4 {padding:1rem!important;}
  .koch .koch-location .koch-address {font-size:18px;line-height:28px;}

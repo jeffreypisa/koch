@@ -37,6 +37,31 @@
  }
 }
 
+.koch .section-koch_locaties {
+ background:white;
+ isolation:isolate;
+ overflow:clip;
+ .section-intro,.koch-location {position:relative;z-index:2;}
+ .koch-location-grid {
+  position:relative;
+  container-type:inline-size;
+  --koch-location-photo-width:calc(100cqw - var(--bs-gutter-x));
+  &::before {
+   content:'';
+   position:absolute;
+   z-index:1;
+   pointer-events:none;
+   inset-inline:calc((100% - 100vw) / 2);
+   inset-block:var(--bs-gutter-y) -100vh;
+   background:$body-tertiary-bg;
+  }
+  &:has(.koch-location-photo)::before {
+   inset-block-start:calc(var(--bs-gutter-y) + var(--koch-location-photo-width) * 2 / 3);
+  }
+ }
+ .koch-location-photo img {aspect-ratio:3 / 2;object-fit:cover;}
+}
+
 @include media-breakpoint-up(md) {
  .koch {
   --koch-content-padding:#{$koch-section-inline-padding};
@@ -111,11 +136,16 @@
   }
  }
 
- .koch:is(.koch-about-page, .koch-contact-page) .section-koch_locaties {
-  --koch-lines-bottom: calc(100% - var(--koch-location-split));
+ .koch .section-koch_locaties .koch-location-grid {
+  // Each half-width column uses a full Bootstrap gutter in horizontal padding.
+  --koch-location-photo-width:calc(100cqw / 2 - var(--bs-gutter-x));
  }
+ .koch:is(.koch-about-page,.koch-contact-page) .section-koch_locaties::after {z-index:0;}
 
  .koch.koch-topic-page {
+  .section-tekst_beeld:has(+ .section-koch_portret) {
+   border-block-end:1px solid var(--koch-ink);
+  }
   .section-koch_quote:has(.koch-quote-row)::before,
   .section-koch_formulier::before {
    content:'';
@@ -188,17 +218,17 @@
    --koch-line-start: #{$white};
   }
 
-  // The inner lines run from the top of the location strip to the grey surface.
+  // The grey surface covers these inner lines from the bottom edge of the photos.
   .section-koch_locaties::before {
    $gutter: map-get($spacers, 4);
    $grid: min(#{$koch-location-grid-width}, calc(var(--koch-container-width) - 2 * #{$koch-section-inline-padding}));
    content: '';
    position: absolute;
-   inset-block: 0 calc(100% - var(--koch-location-split));
+   inset-block: 0;
    inset-inline: calc((100% - #{$grid} + #{$gutter}) / 2);
    border-inline: 1px solid var(--koch-ink);
    pointer-events: none;
-   z-index: 2;
+   z-index: 0;
   }
 
  }
@@ -224,10 +254,6 @@
    --koch-line-animation: koch-draw-across;
    pointer-events:none;
    z-index:1;
-  }
-  .section-koch_formulier::before {
-   background:linear-gradient(var(--koch-ink),var(--koch-ink))
-    no-repeat left max(0px, calc((100% - var(--koch-container-width)) / 2)) top / 1px 5.75rem;
   }
  }
 }

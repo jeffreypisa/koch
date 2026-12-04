@@ -24,7 +24,7 @@
  .koch-footer-contact a:is(:hover,:focus-visible) {text-decoration:none;}
  .koch-footer a:is(:hover,:focus-visible) {color:#fff;}
  .koch-form-image {position:relative;}
- .koch-form-image img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;}
+ .koch-form-image img {position:absolute;inset:0;display:block;width:100%;height:100%;object-position:left center;}
  .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-group .ff-el-form-control {min-height:48px;background:#f3f3f3;border-color:#e2e2e2;font-size:1rem;box-shadow:none;}
  .fluentform:is(.ff-default,.ff-inherit-theme-style) .ff-el-group textarea.ff-el-form-control {min-height:150px;}
  .fluentform:is(.ff-default,.ff-inherit-theme-style) {
@@ -67,6 +67,31 @@
   font-weight:700;
   &:hover:not(:disabled) {background:#3b3f40;}
  }
+ .koch-form-copy.koch-form-text-submit .fluentform .ff-btn.ff-btn-submit {
+  display:inline-flex;
+  align-items:center;
+  gap:.375rem;
+  min-height:44px;
+  padding:.5rem 0;
+  background:none;
+  color:var(--koch-ink);
+  font-weight:600;
+  &:is(:hover,:focus-visible,:active):not(:disabled) {
+   background:none;
+   color:var(--koch-link-highlight, #{$link-hover-color});
+   box-shadow:none;
+   translate:none;
+   text-decoration:underline;
+   text-underline-offset:.25em;
+  }
+  &::after {
+   content:'';
+   inline-size:1.25rem;
+   block-size:1.25rem;
+   background:currentColor;
+   mask:url('../images/figma/koch-hero-link-arrow.svg') -.1875rem center no-repeat;
+  }
+ }
  .header-inline-nav-link,.koch-footer li a {background:linear-gradient(currentColor,currentColor) no-repeat left bottom / 0 1px;}
  .header-inline-nav-link:is(:hover,:focus-visible),.koch-footer li a:is(:hover,:focus-visible) {background-size:100% 1px;text-decoration:none;}
  @include media-breakpoint-down(lg) {
@@ -81,14 +106,13 @@
 }
 .koch-takeover {
  overscroll-behavior:contain;
- .koch-menu-primary a {align-self:flex-start;background:linear-gradient(currentColor,currentColor) no-repeat left bottom / 0 1px;}
- .koch-menu-primary a:is(:hover,:focus-visible) {background-size:100% 1px;}
+ .koch-menu-primary a {align-self:flex-start;}
  @include media-breakpoint-down(sm) {.koch-menu-area {font-size:.875rem;hyphens:auto;overflow-wrap:anywhere;min-width:0;padding:1.15rem;}}
 }
 @media(prefers-reduced-motion:no-preference) {
  .koch .btn[class*='btn-outline-']:not(.header-takeover-toggle) {@include koch-hover-transition(background-size,color,border-color,translate,box-shadow);}
  .koch-has-takeover .koch-menu-toggle:before,.koch-has-takeover .koch-menu-toggle:after {transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .26s ease;}
- .koch .header-inline-nav-link,.koch .koch-footer li a,.koch-takeover .koch-menu-primary a {@include koch-hover-transition(background-size,color);}
+ .koch .header-inline-nav-link,.koch .koch-footer li a {@include koch-hover-transition(background-size,color);}
  .koch .fluentform .ff-el-form-control {transition:border-color .2s ease,box-shadow .2s ease;}
  @supports (animation-timeline: view()) and (animation-range: entry 50% exit 50%) {
   @include media-breakpoint-up(md) {

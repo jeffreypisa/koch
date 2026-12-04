@@ -714,3 +714,41 @@ Tien gerichte browserproeven voor FAQ-afstanden, AJAX-filtering, submenu’s en 
 Op Stroken, Home, Contact, Kennisoverzicht en Woning kopen heeft de formulierstrook in Chrome een onderlijn van 1 px op desktop en mobiel. De proef met opeenvolgende formulierstroken en een citaat toont één lijn per gedeelde grens. Het citaat behoudt zijn onderlijn. Op tablet zonder JavaScript geven Stroken, Home en Contact dezelfde schermbrede onderlijn.
 
 Tien gerichte browsertests, inclusief submenu’s en slidergrenzen, en alle 78 basiscontroles slaagden. De fixtures zijn opgeruimd. Login, anonieme beheerredirect, 404 en lege zoekresultaten gaven de verwachte uitkomst. CodeKit compileerde de hoofdstylesheet zonder fouten, met één Sass-waarschuwing. De releasecontrole tegen HEAD slaagde.
+
+## Rechtsgebiedlinks en beeldresolutie — 3.2.12
+
+Op 1440 en 390 px gecontroleerd dat alle 17 ‘Meer over’-links op de vier lokale rechtsgebiedoverzichten de pijlstijl van Ondernemingsrecht gebruiken en naar hun eigen onderwerpen gaan. Contact laadt op beide schermmaten de bijbehorende uitsnede. Een tijdelijke bronfoto van 2560 × 900 px leverde een desktopuitsnede van 2560 × 659 px en een afzonderlijke mobiele uitsnede. De huidige Contact-foto is in Figma en WordPress 1024 × 683 px. Voor een scherpere weergave is een grotere bronfoto nodig.
+
+In WordPress zijn de velden voor Contact en de hero van Kennisoverzicht gecontroleerd. Login, beheerredirect, 404 en lege zoekresultaten gaven de verwachte uitkomst. Alle 78 basiscontroles en de releasecontrole tegen HEAD slaagden. De volledige Chrome-reeks gaf 142 geslaagde tests en 14 schermspecifieke skips, inclusief controles voor submenu’s en slidergrenzen. De tijdelijke fixtures zijn opgeruimd.
+
+## Koch 3.3.0 — feedbackronde 4 december 2026
+
+- De Chrome-controle op `koch.test` is uitgevoerd op 1440, 820 en 390 px. Bij Kantoorlocaties ligt de overgang naar grijs op alle drie breedtes op de onderkant van de eerste fotorij. Het grijsvlak naast de foto in Maarssen eindigt op de rechter rasterlijn. De losse lijn boven de offertekaart is uit het kaartvlak gehaald. Dezelfde SVG-kaart verschijnt in Contact, Utrecht, Maarssen en Verklaring erfrecht, op volle dekking en met beide schildjes uit het bestand.
+- De vier lokale teamlabels gebruiken de bijbehorende rechtsgebiedkleur. De oudere lokale overzichtsinhoud verschilt van de feedbacksite. Alle elf actuele SVG’s van Familierecht, Ondernemingsrecht en Erfrecht zijn op 1440 en 390 px met de lokaal gebouwde stylesheet gecontroleerd in een apart browserprofiel. De afbeeldingen zijn geladen en hadden zichtbare afmetingen. De lokale grafiek- en illustratiestroken zijn afzonderlijk via WordPress gerenderd.
+- Utrecht en Maarssen leveren op een desktop met een pixeldichtheid van 2 een crop van 2560 px. Op tablet en mobiel kiest de browser een kleiner passend bestand. De locatieknoppen en verzendknoppen zijn vlakloos. Kennisoverzicht toont in de desktop-takeover de grote foto uit de archiefintroductie, inclusief het lichtere vlak. Escape sluit het menu. De ontbrekende lokale pagina Verklaring erfrecht is vanuit de feedbackpagina overgenomen en gebruikt de Erfrecht-opbouw.
+- Website-inhoud en de klassieke locatiebewerker gecontroleerd met een tijdelijke lokale beheersessie. De kaart staat eenmaal in de bestaande ACF-groep en het oude veld wordt niet meer aangeboden in de strook. Er zijn geen dubbele ACF-groepssleutels. De 404, lege zoekresultaten en loginroute zijn bereikbaar. Op de loginroute meldt het WordPress-corebestand `user-profile.min.js` een `serialize`-fout in Chrome.
+- Alle 78 basiscontroles en de versiecontrole tegen HEAD slagen. De volledige browserreeks telt 142 geslaagde tests en 14 schermspecifieke skips, inclusief submenu’s en slidergrenzen. Na de laatste correctie aan de hoverstijl zijn de twee formulierregressies opnieuw geslaagd. Op Utrecht en Maarssen is afzonderlijk gecontroleerd dat de verzendknop ook bij hover en toetsenbordfocus vlakloos blijft. De tijdelijke browserfixtures zijn opgeruimd. CodeKit rapporteert nul bouwfouten en de bestaande Sass-waarschuwing.
+
+## Instelbaar interval van de homehero — 3.4.0
+
+De bestaande ACF-groep is gesynchroniseerd zonder dubbele groepssleutels. De zes ingevoerde foto’s zijn behouden. Op de lokale homepage is tijdelijk 8 seconden opgeslagen. Het veld toonde 8 in de klassieke editor en Chrome wisselde rond dat interval. Leeg en 3–30 hele seconden zijn geaccepteerd. 2, 31, 8,5 en tekst zijn afgewezen. Na opruimen van de testwaarde gebruikt de lokale homepage weer 5 seconden.
+
+Alle 78 basiscontroles slagen. De browserreeks telt 142 geslaagde tests en 14 schermspecifieke skips. De tests bevestigen ook pauzeren achter het menu, verminderde beweging en de eerste foto zonder JavaScript. Tijdelijke fixtures zijn opgeruimd. CodeKit en de releasecontrole tegen HEAD slagen.
+
+## Takeover-menu en uitgelichte rechtsgebieden — 3.5.0
+
+De drie lege menu’s zijn lokaal aangemaakt en in wp-admin aan de bestaande takeover-locaties gekoppeld. Met tijdelijke links gecontroleerd op 1440, 820 en 390 px. De links volgen de drie toegewezen kolommen en staan op mobiel onder elkaar boven de offerteknop. Toetsenbordfocus en sluiten met Escape werken. Op mobiel verdwijnen de extra links bij het openen van een submenu.
+
+Een tijdelijk Erfrecht-onderwerp naar de zelfstandige pagina Verklaring erfrecht is in de takeover en beide weergaven van Uitgelicht rechtsgebied gevonden met dezelfde naam, positie, bestemming en nieuw-tabinstelling. De tijdelijke links zijn opgeruimd. Zonder toegevoegde links verschijnt er geen extra blok. De menu-editor, anonieme beheerredirect, loginroute, 404 en lege zoekresultaten zijn gecontroleerd.
+
+Alle 78 basiscontroles en de versiecontrole tegen HEAD slagen. De volledige Chrome-reeks telt 142 geslaagde tests en 14 schermspecifieke skips, inclusief submenu’s en slidergrenzen. De browserfixtures zijn opgeruimd. CodeKit heeft de stylesheet en menubundel zonder fouten gebouwd.
+
+## Takeover-verdiepingen vanuit Hoofdnavigatie — 3.5.1
+
+De drie extra menu’s waren leeg en zijn lokaal verwijderd, samen met hun menulocaties en extra linkrij. Alle 27 items van Koch hoofdnavigatie hadden na de verwijdering dezelfde titel, bestemming, volgorde en ouder. In wp-admin ontbreken de drie extra locaties. Op 1440, 820 en 390 px gecontroleerd dat Onze rechtsgebieden opent, Erfrecht zijn onderwerpen toont, Escape sluit en Uitgelicht rechtsgebied dezelfde onderwerpen gebruikt. Login, 404 en lege zoekresultaten zijn bereikbaar.
+
+Alle 78 basiscontroles slagen. De volledige Chrome-reeks telt 142 geslaagde tests en 14 schermspecifieke skips, inclusief submenu’s en slidergrenzen. Tijdelijke browserfixtures zijn opgeruimd. CodeKit en de releasecontrole tegen HEAD slagen.
+
+## Beeldvullende offertekaart — 3.5.2
+
+CodeKit heeft de stylesheet gebouwd. Alle 78 basiscontroles en zes gerichte browsercontroles voor formulier, focus en strooklijnen slagen. Op de live contactpagina raken de afbeelding en de formulierstrook dezelfde boven- en onderrand op desktop. Na publicatie en legen van de SiteGround-cache geven Home, Contact, Utrecht, Maarssen en Offerte aanvragen versie 3.5.2 en de beeldvullende bestaande kaart.

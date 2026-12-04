@@ -181,8 +181,7 @@
  .koch-address {white-space:pre-line;}
  .section-koch_formulier {padding:0;}
  .section-koch_formulier>.container {max-width:none;padding:0;border:0;}
- .koch-form-image {background:#f9f9f9;overflow:hidden;}
- .koch-form-image img {width:100%;height:100%;object-fit:cover;opacity:.65;}
+ .koch-form-image {background:$white;overflow:hidden;}
  .koch-form-copy {padding:5rem max(2rem,calc((100vw - 1050px)/2)) 5rem 6rem;}
  .koch-form-copy h2 {font-size:var(--bs-h2-font-size);}
  .fluentform .ff-el-form-control {border:1px solid #e2e2e2;background:#f3f3f3;border-radius:0;padding:.75rem;font-family:inherit;font-weight:300;}

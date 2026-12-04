@@ -19,6 +19,8 @@ De desktoplink ‘Leer ons kennen’ in de hero volgt Figma 5:3228 met Source Sa
 
 In een Tekst-strook gebruikt de knop na een afsluitende lijst dezelfde tussenruimte als de tekstblokken erboven.
 
+De vier rechtsgebiedoverzichten gebruiken voor hun ‘Meer over’-links de tekstlink met pijl uit Ondernemingsrecht. De brede paginahero kan op desktop een uitsnede tot 2560 px leveren als de bronfoto voldoende pixels heeft. De mobiele hero behoudt haar aparte uitsnede. De Contact-foto Z91_4809 uit Figma 1:1928 en 1:1929 heeft een bronresolutie van 1024 × 683 px. Voor een scherpere weergave is een groter origineel nodig.
+
 De strook Tekst naast grote foto sluit boven en onder direct aan op aangrenzende stroken. De tekstruimte zit binnen het gekleurde vlak.
 
 Vanaf 992 px deelt een korte foto met actie direct boven een Tekst en beeld-strook met beeld rechts de middenlijn op 50% met het grijze beeldvlak. De uitsnede van de actiefoto behoudt de verhouding 732:229.
@@ -484,3 +486,37 @@ Figma-frame 1:1101 gebruikt de kop ‘Je bent beland op een pagina die niet best
 ## Opkomst rechtsgebieden in het menu
 
 Op tablet en desktop komen het icoon en label van elke tegel samen op met een zachte fade en 10 px beweging. De vier tegels beginnen kort na elkaar. Het raster en de klikvlakken blijven op hun plek. Bij toetsenbordfocus is de betreffende tegel direct volledig zichtbaar. Bij verminderde beweging verschijnt het hele raster direct.
+
+## Feedbackronde 4 december 2026
+
+De offertekaart wordt gedeeld vanuit Website-inhoud → Algemene teksten → Aanvraagformulier. Vanaf 3.5.2 vult de afbeelding het volledige kaartvlak tot aan de boven- en onderrand. Ze behoudt haar verhouding, met de uitsnede links verankerd. De afbeelding bevat zelf eventuele schildjes en wordt op volle dekking getoond. Op onderwerpdetailpagina’s eindigt de linker FAQ-lijn vóór de kaart. Het grijze vlak naast een rechterfoto eindigt op de rechter rasterlijn. Bij Kantoorlocaties begint het grijs op de onderrand van de eerste fotorij, zoals in Contact (Figma 1:1893). De foto’s blijven ook bij hover op die lijn staan.
+
+Vanaf 3.5.3 gebruikt het label van het aanvraagformulier dezelfde accentkleur als de andere labels op een rechtsgebiedpagina. Op algemene pagina’s blijft het label grijs.
+
+Vanaf 3.5.4 krijgt de overgang van tekst en beeld naar ‘Ons team’ op een rechtsgebieddetailpagina vanaf het tabletbreekpunt een horizontale scheidingslijn over de volledige breedte. Die sluit aan op de bovenrand van het kleurvlak achter het portret.
+
+Vanaf 3.5.5 delen het grijze beeldvlak en de offertekaart op de kantoorlocatiepagina’s dezelfde middenlijn op desktop. Zoals in de Figma-strook ‘tekst+ beeld (kleurvlak)’ loopt het grijs door tot de rechter schermrand. De foto krijgt extra ruimte aan de linkerkant binnen het vlak.
+
+De rechtsgebiedoverzichten tonen SVG’s in dezelfde illustratiestrook als Onroerend goed. SVG-figuren binnen andere pagina’s krijgen een begrensde breedte. Het teamlabel neemt de aanwezige rechtsgebiedkleur over. Verklaring erfrecht gebruikt ook op de zelfstandige URL de Erfrecht-opbouw.
+
+Op de twee kantoorlocaties gebruiken de inhoudsacties de subtiele pijlvariant. De brede hero gebruikt de beschikbare 2560px-bron uit WordPress en levert op mobiel een eigen uitsnede. De homefoto’s wisselen na 5 seconden met dezelfde overgang. Op desktop toont hover of toetsenbordfocus op Kennisoverzicht de bestaande kennisfoto in de grote rechterkolom met een licht vlak.
+
+Vanaf 3.4.0 staat bij de fotogalerij op de homepage het veld ‘Tijd tussen foto’s’. Het interval is instelbaar van 3 tot 30 hele seconden, met 5 seconden als standaard.
+
+## Takeover en uitgelichte rechtsgebieden — 3.5.1
+
+De verdiepingen van het Koch-takeover-menu komen uit één WordPress-menu. Onder Hoofdnavigatie vormt het bovenste niveau het hoofdmenu. De rechtsgebieden en de links onder Over ons staan één niveau dieper. De onderwerpen onder elk rechtsgebied staan nog één niveau dieper. Op mobiel vormen deze niveaus opeenvolgende schermen.
+
+De onderwerpen in Uitgelicht rechtsgebied en het takeover-menu volgen de zichtbare menu-items direct onder het betrokken rechtsgebied in de hoofdnavigatie. De tabopbouw, titel, intro en uitgelichte afbeelding blijven gekoppeld aan de rechtsgebiedpagina. De homepagebewerker kiest het standaard geopende rechtsgebied.
+
+Vanaf 3.5.6 volgen de tabs, de mobiele lijst en de tegels in het takeover-menu de volgorde van de rechtsgebieden onder ‘Onze rechtsgebieden’ in de hoofdnavigatie.
+
+Vanaf 3.5.8 opent de eerste beschikbare tab automatisch. De oude gebiedskeuze is verborgen in het paginabeheer.
+
+Vanaf 3.5.10 valt de rechterrand van de offertekaart op desktop precies op het midden tussen de locatiekaarten wanneer het formulier direct op die strook volgt.
+
+Vanaf 3.5.11 eindigt het witte titelvlak in de hero van Utrecht en Maarssen op dezelfde middenlijn als het grijze beeldvlak eronder, vanaf het desktopbreekpunt.
+
+Vanaf 3.5.12 eindigt ieder wit titelvlak in een fotohero op de middenlijn van de pagina, vanaf het desktopbreekpunt.
+
+Vanaf 3.6.0 heeft de strook Aanvraagformulier de keuze Knopstijl. Automatisch gebruikt de tekstlink op Utrecht en Maarssen en de gevulde knop op overige pagina’s. De twee expliciete keuzes gelden per strook.

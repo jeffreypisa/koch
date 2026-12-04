@@ -1,7 +1,7 @@
 <?php
 /** Technical and design choices in code; editors manage only content. */
 return [
-    'menus' => ['primary'=>'Hoofdnavigatie', 'footer'=>'Footernavigatie', 'subfooter'=>'Subfooter', 'mobile'=>'Mobiele navigatie (optioneel)', 'takeover_primary'=>'Takeover hoofdmenu', 'takeover_secondary_1'=>'Takeover kolom 1', 'takeover_secondary_2'=>'Takeover kolom 2', 'takeover_secondary_3'=>'Takeover kolom 3'],
+    'menus' => ['primary'=>'Hoofdnavigatie', 'footer'=>'Footernavigatie', 'subfooter'=>'Subfooter', 'mobile'=>'Mobiele navigatie (optioneel)', 'takeover_primary'=>'Takeover hoofdmenu'],
     'header' => [
         'mode'=>'takeover', // mega_dropdown | normal (dropdown) | takeover
         'interaction'=>'hover', // hover | click; keyboard and touch are preserved
@@ -13,13 +13,13 @@ return [
         'dossier_url'=>'https://branding.nl/', // Temporary external portal URL.
     ],
     'icons' => ['regular','light','solid','brands'],
-    'images' => ['koch-history'=>[1074,903,true],'koch-text-photo'=>[1464,1150,true],'koch-hero-mobile'=>[1125,636,true],'koch-specialist'=>[1178,1008,true],'koch-page-banner'=>[2000,514,true],'koch-cta'=>[1464,458,true],'koch-map'=>[1200,1164,true], 'koch-area-feature'=>[2000,962,true], 'blanco-card'=>[900,600,true], 'blanco-wide'=>[1600,900,true], 'koch-hero'=>[1400,1068,true], 'koch-banner'=>[1800,900,true], 'koch-portret'=>[900,1200,true], 'koch-menu-preview'=>[764,922,true], 'koch-team-card'=>[945,621,true]],
+    'images' => ['koch-history'=>[1074,903,true],'koch-text-photo'=>[1464,1150,true],'koch-hero-mobile'=>[1125,636,true],'koch-specialist'=>[1178,1008,true],'koch-page-banner'=>[2560,659,true],'koch-cta'=>[1464,458,true],'koch-map'=>[1200,1164,true], 'koch-area-feature'=>[2000,962,true], 'blanco-card'=>[900,600,true], 'blanco-wide'=>[1600,900,true], 'koch-hero'=>[1400,1068,true], 'koch-banner'=>[1800,900,true], 'koch-portret'=>[900,1200,true], 'koch-menu-preview'=>[764,922,true], 'koch-team-card'=>[945,621,true]],
     'image_ratios' => [
         'koch-history'=>['w'=>358,'h'=>301,'label'=>'Koch geschiedenis'],
         'koch-text-photo'=>['w'=>732,'h'=>575,'label'=>'Koch grote foto naast tekst'],
         'koch-hero-mobile'=>['w'=>375,'h'=>212,'label'=>'Koch mobiele hero'],
         'koch-specialist'=>['w'=>589,'h'=>504,'label'=>'Koch specialist in strook'],
-        'koch-page-banner'=>['w'=>1450,'h'=>373,'label'=>'Koch pagina-introductie'],
+        'koch-page-banner'=>['w'=>1450,'h'=>373,'label'=>'Koch pagina-introductie','max_width'=>2560],
         'koch-cta'=>['w'=>732,'h'=>229,'label'=>'Koch actiestrook'],
         'koch-map'=>['w'=>367,'h'=>356,'label'=>'Koch kaartachtergrond'],
         'koch-area-feature'=>['w'=>722,'h'=>347,'label'=>'Rechtsgebied tabfoto'],

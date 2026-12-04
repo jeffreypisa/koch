@@ -2,6 +2,125 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
+      "version": "3.6.0",
+      "date": "2026-12-04",
+      "changes": [
+        "Maak de stijl van de verzendknop per aanvraagformulier instelbaar als automatisch, gevulde knop of tekstlink."
+      ]
+    },
+    {
+      "version": "3.5.12",
+      "date": "2026-12-04",
+      "changes": [
+        "Lijn alle witte titelvlakken in fotohero’s op desktop uit met de middenlijn."
+      ]
+    },
+    {
+      "version": "3.5.11",
+      "date": "2026-12-04",
+      "changes": [
+        "Lijn het witte titelvlak in de hero van Utrecht en Maarssen uit met de middenlijn van het grijze beeldvlak eronder."
+      ]
+    },
+    {
+      "version": "3.5.10",
+      "date": "2026-12-04",
+      "changes": [
+        "Lijn de rechterrand van de offertekaart uit op het midden tussen de locatiekaarten erboven."
+      ]
+    },
+    {
+      "version": "3.5.9",
+      "date": "2026-12-04",
+      "changes": [
+        "Lijn het lichtgrijze vlak van Over ons en Kennisoverzicht uit op dezelfde takeover-menurij."
+      ]
+    },
+    {
+      "version": "3.5.8",
+      "date": "2026-12-04",
+      "changes": [
+        "Open automatisch de eerste tab van Uitgelicht rechtsgebied volgens de hoofdnavigatie."
+      ]
+    },
+    {
+      "version": "3.5.7",
+      "date": "2026-12-04",
+      "changes": [
+        "Toon één onderstreping bij hover en toetsenbordfocus op de primaire takeover-links."
+      ]
+    },
+    {
+      "version": "3.5.6",
+      "date": "2026-12-04",
+      "changes": [
+        "Gebruik de volgorde uit de hoofdnavigatie voor rechtsgebiedtabs, de mobiele lijst en het takeover-menu."
+      ]
+    },
+    {
+      "version": "3.5.5",
+      "date": "2026-12-04",
+      "changes": [
+        "Lijn het grijze beeldvlak en de offertekaart op beide locatiepagina’s uit op de middenlijn en geef de foto extra ruimte."
+      ]
+    },
+    {
+      "version": "3.5.4",
+      "date": "2026-12-04",
+      "changes": [
+        "Herstel de scheidingslijn boven Ons team na een strook met tekst en beeld op rechtsgebieddetailpagina’s."
+      ]
+    },
+    {
+      "version": "3.5.3",
+      "date": "2026-12-04",
+      "changes": [
+        "Laat het offertelabel meekleuren met het rechtsgebied."
+      ]
+    },
+    {
+      "version": "3.5.2",
+      "date": "2026-12-04",
+      "changes": [
+        "Laat de offertekaart beeldvullend doorlopen tot aan beide strookranden."
+      ]
+    },
+    {
+      "version": "3.5.1",
+      "date": "2026-12-04",
+      "changes": [
+        "Beheer de verdiepingen van het Koch-takeover-menu uitsluitend vanuit de hoofdnavigatie."
+      ]
+    },
+    {
+      "version": "3.5.0",
+      "date": "2026-12-04",
+      "changes": [
+        "Maak de drie takeover-kolommen beheerbaar en gebruik dezelfde menuonderwerpen in Uitgelicht rechtsgebied."
+      ]
+    },
+    {
+      "version": "3.4.0",
+      "date": "2026-12-04",
+      "changes": [
+        "Maak de tijd tussen homepage-herofoto’s instelbaar in WordPress."
+      ]
+    },
+    {
+      "version": "3.3.0",
+      "date": "2026-12-04",
+      "changes": [
+        "Beheer de offertekaart centraal, herstel SVG-illustraties en strooklijnen, en pas de locatieacties, homehero en het kennisvoorbeeld in het menu aan."
+      ]
+    },
+    {
+      "version": "3.2.12",
+      "date": "2026-12-01",
+      "changes": [
+        "Maak onderwerplinks op rechtsgebiedoverzichten consistent en lever bredere uitsneden voor paginahero’s"
+      ]
+    },
+    {
       "version": "3.2.11",
       "date": "2026-12-01",
       "changes": [

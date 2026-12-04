@@ -82,7 +82,11 @@ test('Koch hero rotates decoratively, wraps and pauses behind the takeover', asy
     await page.goto(home());
     const hero = page.locator('[data-koch-hero-carousel]');
     const slides = hero.locator('.swiper-slide');
-    const activeIndex = () => hero.locator('[data-hero-track]').evaluate(track=>track.swiper.activeIndex);
+    const track = hero.locator('[data-hero-track]');
+    const activeIndex = () => track.evaluate(element => element.swiper.activeIndex);
+    const interval = Number(await track.getAttribute('data-hero-interval'));
+    expect(interval).toBeGreaterThanOrEqual(3000);
+    expect(interval).toBeLessThanOrEqual(30000);
     const count = await slides.count();
     expect(count).toBeGreaterThan(1);
     await expect(hero.locator('button, a, [tabindex]')).toHaveCount(0);
@@ -90,7 +94,7 @@ test('Koch hero rotates decoratively, wraps and pauses behind the takeover', asy
     await expect(hero.locator('picture source[media]')).toHaveCount(count);
     const initial = await hero.boundingBox();
 
-    await page.clock.runFor(6800);
+    await page.clock.runFor(interval + 300);
     expect(await activeIndex()).toBe(1);
     expect(await slides.nth(1).evaluate(slide=>slide.style.transitionDuration)).toBe('1100ms');
     await expect.poll(()=>slides.nth(1).locator('img').evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true);
@@ -100,7 +104,7 @@ test('Koch hero rotates decoratively, wraps and pauses behind the takeover', asy
     expect(await activeIndex()).toBe(1);
     await page.keyboard.press('Escape');
     for (let index=2; index<=count; index++) {
-        await page.clock.runFor(6500);
+        await page.clock.runFor(interval);
         expect(await activeIndex()).toBe(index % count);
     }
     expect((await hero.boundingBox()).height).toBeCloseTo(initial.height, 1);
