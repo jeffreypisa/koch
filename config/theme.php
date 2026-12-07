@@ -1,7 +1,7 @@
 <?php
 /** Technical and design choices in code; editors manage only content. */
 return [
-    'menus' => ['primary'=>'Hoofdnavigatie', 'footer'=>'Footernavigatie', 'subfooter'=>'Subfooter', 'mobile'=>'Mobiele navigatie (optioneel)', 'takeover_primary'=>'Takeover hoofdmenu'],
+    'menus' => ['primary'=>'Hoofdnavigatie', 'footer'=>'Footernavigatie', 'subfooter'=>'Subfooter', 'takeover_footer'=>'Onderaan het uitklapmenu'],
     'header' => [
         'mode'=>'takeover', // mega_dropdown | normal (dropdown) | takeover
         'interaction'=>'hover', // hover | click; keyboard and touch are preserved
@@ -37,7 +37,7 @@ return [
     'modules' => ['archive_filters'=>true,'search'=>true,'image_crops'=>true,'svg_uploads'=>true,'gallery'=>true,'templates'=>false,'inpage_nav'=>false,'video'=>false,'motion'=>false,'bars'=>false,'forms'=>true],
     'archives' => [
         'koch_kennis'=>['post_type'=>'koch_kennis','title'=>'Kennisoverzicht','per_page'=>12,'load'=>'more','search'=>false,'sort'=>false,'filters'=>['rechtsgebied'=>['name'=>'rechtsgebied','label'=>'Rechtsgebied','type'=>'select','source'=>'taxonomy']]],
-        'koch_team'=>['post_type'=>'koch_team','page_path'=>'ons-team','title'=>'Ons team','per_page'=>18,'load'=>'more','search'=>false,'sort'=>false,'filters'=>['functie'=>['name'=>'functie','label'=>'Functie','type'=>'select','acf_choices'=>'field_koch_team_functie'],'rechtsgebied'=>['name'=>'rechtsgebied','label'=>'Rechtsgebied','type'=>'select','source'=>'taxonomy']]],
+        'koch_team'=>['post_type'=>'koch_team','page_path'=>'ons-team','title'=>'Ons team','per_page'=>18,'load'=>'more','search'=>false,'sort'=>false,'orderby'=>['menu_order'=>'ASC','date'=>'DESC','ID'=>'DESC'],'filters'=>['functie'=>['name'=>'functie','label'=>'Functie','type'=>'select','acf_choices'=>'field_koch_team_functie'],'rechtsgebied'=>['name'=>'rechtsgebied','label'=>'Rechtsgebied','type'=>'select','source'=>'taxonomy']]],
     ],
     'single' => ['koch_kennis'=>['related'=>3]],
     'breadcrumbs' => true,

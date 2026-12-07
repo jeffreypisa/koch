@@ -18,7 +18,6 @@ final class WebsiteContent {
         'footer_tekst'=>['contact','Footer','Tekst onder het logo',''],
         'footer_kvk'=>['contact','Footer','KvK-nummer',''],
         'footer_cta_tekst'=>['contact','Footer','Tekst in de actiebalk',''],
-        'footer_link'=>['contact','Footer','Link onderaan de footer','Kies een pagina en een herkenbare linktekst. Leeg laten verbergt de link.'],
         'adres'=>['contact','Contactgegevens','Adres','Schrijf straat en huisnummer op de eerste regel en postcode en plaats op de volgende regel.'],
         'telefoon'=>['contact','Contactgegevens','Telefoonnummer','Vul het nummer in waarop bezoekers je kunnen bereiken, inclusief netnummer.'],
         'email'=>['contact','Contactgegevens','E-mailadres','Gebruik het e-mailadres voor vragen van bezoekers.'],
@@ -184,6 +183,15 @@ final class WebsiteContent {
         self::store($values);
         wp_safe_redirect(admin_url('admin.php?page='.self::SLUG.'&tab='.sanitize_key($_POST['content_tab'] ?? '').'&saved=1'));
         exit;
+    }
+
+    /** Keep the existing link visible until an editor assigns the new menu. */
+    public static function legacy_footer_links(): array {
+        $id = self::id();
+        if (get_post_type($id) !== self::TYPE || get_post_status($id) !== 'publish') return [];
+
+        $link = get_post_meta($id, 'footer_link', true);
+        return is_array($link) && !empty($link['url']) && esc_url_raw($link['url']) ? [$link] : [];
     }
 
     public static function data(): array {

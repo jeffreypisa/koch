@@ -2,6 +2,27 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
+      "version": "3.7.0",
+      "date": "2026-12-07",
+      "changes": [
+        "Beheer links onderaan het uitklapmenu via een afzonderlijke menulocatie. Verplaats de gedeelde footerlink uit Website-inhoud naar dat menu."
+      ]
+    },
+    {
+      "version": "3.6.2",
+      "date": "2026-12-07",
+      "changes": [
+        "Verwijder de ongebruikte menulocaties voor mobiele navigatie en het schermvullende hoofdmenu."
+      ]
+    },
+    {
+      "version": "3.6.1",
+      "date": "2026-12-07",
+      "changes": [
+        "Toon teamkaartjes in de volgorde die in WordPress is ingesteld, ook bij filteren en bijladen."
+      ]
+    },
+    {
       "version": "3.6.0",
       "date": "2026-12-04",
       "changes": [

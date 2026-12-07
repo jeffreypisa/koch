@@ -81,7 +81,7 @@ final class Archive {
         $args=array_merge(Components_Filter::build_query_from_filters($filters),[
             'post_type'=>$config['post_type'],'post_status'=>'publish','has_password'=>false,
             'posts_per_page'=>max(1,min(48,(int)$config['per_page'])),'paged'=>$page,
-            'orderby'=>[$orderby=>$order,'ID'=>$order],'s'=>$s,
+            'orderby'=>$config['orderby'] ?? [$orderby=>$order,'ID'=>$order],'s'=>$s,
             'blanco_site_search'=>$s!=='' && Theme::config()['modules']['search'],
         ]);
         // Full-text search still searches ACF, while explicit title/date sorting remains available.

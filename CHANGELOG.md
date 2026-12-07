@@ -2,6 +2,18 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 3.7.0 — 2026-12-07
+
+- Beheer links onderaan het uitklapmenu via een afzonderlijke menulocatie. Verplaats de gedeelde footerlink uit Website-inhoud naar dat menu.
+
+## 3.6.2 — 2026-12-07
+
+- Verwijder de ongebruikte menulocaties voor mobiele navigatie en het schermvullende hoofdmenu.
+
+## 3.6.1 — 2026-12-07
+
+- Toon teamkaartjes in de volgorde die in WordPress is ingesteld, ook bij filteren en bijladen.
+
 ## 3.6.0 — 2026-12-04
 
 - Maak de stijl van de verzendknop per aanvraagformulier instelbaar als automatisch, gevulde knop of tekstlink.

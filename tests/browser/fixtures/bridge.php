@@ -39,7 +39,7 @@ add_filter('request', static function ($query) {
 // CLI lifecycle must see real saved locations: WordPress writes them when deleting a menu.
 if (!(defined('WP_CLI') && WP_CLI)) add_filter('theme_mod_nav_menu_locations', static function ($locations) use ($blanco_e2e_state) {
     $locations=[];
-    foreach (['footer','primary','mobile','takeover_primary','takeover_secondary_1'] as $key) $locations[$key]=$blanco_e2e_state['menu'] ?? 0;
+    foreach (['footer','primary','takeover_secondary_1'] as $key) $locations[$key]=$blanco_e2e_state['menu'] ?? 0;
     return $locations;
 });
 add_filter('blanco_header', static function ($config) {

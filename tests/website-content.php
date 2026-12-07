@@ -16,7 +16,11 @@ try {
     $areas=WebsiteContent::active_areas();
     $check(array_keys($areas)===['contact','pages','notfound'],'Only active, ordered areas');
     $fields=[];foreach($areas as $area)$fields+=$area['fields'];
-    $check(count($fields)===15 && isset($fields['field_koch_footer_tekst'],$fields['field_koch_footer_link'],$fields['field_koch_footer_kvk'],$fields['field_koch_footer_cta_tekst']),'Explicit Koch content allowlist includes all four footer fields');
+    $check(count($fields)===14 && isset($fields['field_koch_footer_tekst'],$fields['field_koch_footer_kvk'],$fields['field_koch_footer_cta_tekst']),'Explicit Koch content allowlist includes the three footer copy fields');
+    $check(!isset($fields['field_koch_footer_link']),'The old footer link is no longer editable in Website-inhoud');
+    $legacyLink = ['url'=>'https://example.com/offerte/', 'title'=>'Offerteaanvraag', 'target'=>''];
+    update_post_meta($fixture, 'footer_link', $legacyLink);
+    $check(WebsiteContent::legacy_footer_links() === [$legacyLink],'An unassigned takeover footer keeps the stored link');
     $mapField=$areas['pages']['fields']['field_koch_offertekaart']??[];
     $check(($mapField['type']??'')==='image' && ($mapField['return_format']??'')==='id','Shared offer map is an editable attachment in general content');
     $values=['field_blanco_telefoon'=>'012 345 6789','field_blanco_email'=>'example@example.com','field_blanco_niet_gevonden_titel'=>'Find your way','field_blanco_socials'=>[['field_blanco_social_naam'=>'Example','field_blanco_social_url'=>'https://example.com/']],

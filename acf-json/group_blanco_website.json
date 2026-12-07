@@ -18,7 +18,7 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796377314,
+    "modified": 1796634141,
     "title": "Website-inhoud",
     "key": "group_blanco_website",
     "menu_order": 0,
@@ -527,22 +527,6 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
-        },
-        {
-            "key": "field_koch_footer_link",
-            "label": "Link onderaan de footer",
-            "name": "footer_link",
-            "aria-label": "",
-            "type": "link",
-            "instructions": "Een afsluitende link, bijvoorbeeld naar Contact. Leeg laten verbergt de link.",
-            "required": 0,
-            "conditional_logic": false,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "array"
         }
     ]
 }

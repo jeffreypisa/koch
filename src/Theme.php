@@ -73,6 +73,10 @@ final class Theme {
     public function context(array $context): array {
         $context['footer_menu'] = has_nav_menu('footer') ? Timber::get_menu('footer') : null;
         $context['subfooter_menu'] = has_nav_menu('subfooter') ? Timber::get_menu('subfooter') : null;
+        $locations = get_nav_menu_locations();
+        $context['takeover_footer_links'] = has_nav_menu('takeover_footer')
+            ? wp_get_nav_menu_items($locations['takeover_footer']) ?: []
+            : WebsiteContent::legacy_footer_links();
         $context['custom_logo'] = get_custom_logo();
         $context['year'] = wp_date('Y');
         $context['page_surface']=Sections::design('page',['background'=>'transparent'])['surface'];

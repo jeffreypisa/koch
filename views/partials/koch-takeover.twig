@@ -25,7 +25,12 @@
 </div>
 {% for area in koch_menu_areas %}<nav class="koch-menu-panel area-{{ area.slug }}" id="koch-menu-panel-{{ area.slug }}" data-koch-panel="{{ area.slug }}" aria-labelledby="koch-menu-button-{{ area.slug }}" hidden inert><a class="koch-menu-overview" href="{{ area.url|wp_url }}"><span class="koch-link-label">{{ 'Alles over'|pll }} {{ area.title|lower }}</span><span aria-hidden="true">→</span></a><ul class="list-unstyled mb-0">{% for child in area.children %}<li><a href="{{ child.url|wp_url }}"{% if child.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="koch-link-label">{{ child.title }}</span></a></li>{% endfor %}</ul><button type="button" class="koch-mobile-menu-back" data-koch-subject-back><span aria-hidden="true">←</span> <span class="koch-link-label">{{ 'Terug'|pll }}</span></button></nav>{% endfor %}
 </div>
-<div class="koch-menu-credit"><span>© {{ year }} {{ site.name }}</span>{% if website_content.footer_link.url %}<a href="{{ website_content.footer_link.url|wp_url }}">{{ website_content.footer_link.title }}</a>{% endif %}</div>
+<div class="koch-menu-credit">
+    <span>© {{ year }} {{ site.name }}</span>
+    {% for item in takeover_footer_links %}
+        <a href="{{ item.url|wp_url }}"{% if item.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+</div>
 </div>
 <div class="koch-menu-actions">
     {% if header_dossier_url %}<a class="koch-menu-dossier" href="{{ header_dossier_url|wp_url }}"><span class="koch-link-label">{{ 'Mijn dossier'|pll }}</span></a>{% endif %}
