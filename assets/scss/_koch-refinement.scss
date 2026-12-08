@@ -213,6 +213,13 @@
 
 .koch {
  .koch-category-filter label:is(:hover,:has(input:focus-visible)) {background:#15af970d;border-color:#12806b;}
+ .koch-topic-navigation {
+  :is(a.koch-category-option:is(:hover,:focus-visible),.koch-category-option:has(.koch-topic-return:is(:hover,:focus-visible))) {
+   background:color-mix(in srgb,var(--koch-accent) 8%,transparent);
+   border-color:var(--koch-accent);
+   color:var(--koch-link-highlight);
+  }
+ }
  .koch-select-filters select:hover,.koch-faq-filters :is(input,select):hover {background-color:#ebeeee;}
  .koch-search-hero button:is(:hover,:focus-visible) {background:#15af971a;}
  .koch-search-hero button:focus-visible {outline:2px solid #12806b;outline-offset:-4px;}
@@ -223,7 +230,7 @@
  .koch .koch-link-label,.koch .rich-text a:not(.btn,.koch-text-link,.stretched-link) {@include koch-hover-transition(background-size,color);}
  .koch :is(.koch-text-link,.koch-topbar a,.koch-footer-contact a,.koch-card-contact,.koch-search-result a,.koch-history-timeline button) {@include koch-hover-transition(color);}
  .koch .koch-text-link > [aria-hidden='true'] {@include koch-hover-transition(transform);}
- .koch :is(.koch-category-filter label,.koch-select-filters select,.koch-faq-filters input,.koch-faq-filters select,.accordion-button,.koch-faq-search button) {
+ .koch :is(.koch-category-option,.koch-select-filters select,.koch-faq-filters input,.koch-faq-filters select,.accordion-button,.koch-faq-search button) {
   @include koch-hover-transition(color,border-color,background-color,box-shadow);
  }
  .koch .koch-faq-item summary,.koch .koch-faq-item summary:after {@include koch-hover-transition(color,background-color,transform);}

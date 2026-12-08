@@ -2,6 +2,34 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 3.9.3 — 2026-12-08
+
+- Houd de afmetingen van onderwerpknoppen gelijk wanneer een onderwerp actief wordt.
+
+## 3.9.2 — 2026-12-08
+
+- Sluit de profieltekst op teamlidpagina’s aan op de contactgegevens, met het portret rechts vanaf tablet.
+
+## 3.9.1 — 2026-12-08
+
+- Geef de kantoorlinks in de footer hetzelfde normale tekstgewicht als de andere footerlinks.
+
+## 3.9.0 — 2026-12-07
+
+- Maakt Mijn dossier in de desktopbovenbalk en het mobiele menu beheerbaar via een eigen WordPress-menulocatie.
+
+## 3.8.2 — 2026-12-07
+
+- Verwijder de automatische aanhalingstekens rond de tekst in Klantenervaringen.
+
+## 3.8.1 — 2026-12-07
+
+- Geef lange onderwerptitels in de fotohero meer ruimte en breek Samenlevingscontract zo nodig af op de woordgrens.
+
+## 3.8.0 — 2026-12-07
+
+- Voeg onder de hero van rechtsgebiedonderwerpen navigatie toe naar zusterpagina’s en de bovenliggende pagina.
+
 ## 3.7.0 — 2026-12-07
 
 - Beheer links onderaan het uitklapmenu via een afzonderlijke menulocatie. Verplaats de gedeelde footerlink uit Website-inhoud naar dat menu.

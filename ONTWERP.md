@@ -247,6 +247,8 @@ Vanaf 1.21.0 verschijnt het actieve citaat bij het eerste zichtmoment en bij tab
 
 In Klantervaring wisselt een horizontale veeg over het citaat één review per gebaar. De naam en markering volgen de actieve review. Verticaal scrollen en zoomen blijven beschikbaar. De reeks stopt bij de eerste en laatste review.
 
+De reviewstrook toont de tekst uit WordPress zonder automatisch aanhalingstekens toe te voegen.
+
 ## Links, formulier, footer en strookruimte — 1.21.1
 
 De fotostrook vergroot de foto en het gespiegelde deel bij hover vanaf dezelfde naad. De onderstreping staat op de tekstlabels van links, inclusief pijllinks, en is ook zichtbaar bij toetsenbordfocus. Verminderde beweging schakelt de zoom en animatieduur uit.
@@ -411,7 +413,7 @@ De teamkaarten tonen de opgeslagen functietitel. Kaarten en het functiefilter ge
 
 De teamkaart volgt Figma-component `27:20429` met Scope One 22/33 px, Source Sans Pro 16 px en een schaduw van 0/3,3/3,3 px op 10% zwart. De body gebruikt 19 px binnenruimte boven en aan de zijkanten en 25 px onder. `koch-team-card` koppelt het fotovlak van 315:207 aan de maat 945 × 621 en de gedeelde image-helper. Per lokaal Figma-portret is de eigen kaartuitsnede uit het Figma-masker afgeleid. Tablet en mobiel gebruiken hetzelfde kaartontwerp in het bestaande Bootstrap-raster.
 
-Op de teamdetailpagina staan de naam en beschikbare contactgegevens in één strook met de uitgelichte afbeelding. Vanaf het tabletbreakpoint staat het portret rechts, met een maximale breedte van 336 px. Op mobiel staat het onder de gegevens en is het maximaal 288 px breed. De bestaande beeldrol `koch-portret` (3:4, 900 × 1200) gebruikt dezelfde cropketen als de rest van de site. Deze detailindeling volgt de feedback op de bestaande profielpagina.
+Op de teamdetailpagina staan de naam, beschikbare contactgegevens en profieltekst in één strook met de uitgelichte afbeelding. De profieltekst kan uit de gewone inhoud en de eerste zichtbare, transparante tekststrook zonder eigen beeld komen. Vanaf het tabletbreakpoint staat het portret rechts, met een maximale breedte van 336 px. Op mobiel staat het onder de profieltekst en is het maximaal 288 px breed. De bestaande beeldrol `koch-portret` (3:4, 900 × 1200) gebruikt dezelfde cropketen als de rest van de site. Deze detailindeling volgt de feedback op de bestaande profielpagina.
 
 Bij het wisselen tussen FAQ-antwoorden bewegen de hoogte en de dekking van beide antwoorden tegelijk, met dezelfde overgang van 300 ms. De native accordion werkt ook zonder JavaScript en bij verminderde beweging.
 
@@ -511,6 +513,16 @@ De onderwerpen in Uitgelicht rechtsgebied en het takeover-menu volgen de zichtba
 
 Vanaf 3.5.6 volgen de tabs, de mobiele lijst en de tegels in het takeover-menu de volgorde van de rechtsgebieden onder ‘Onze rechtsgebieden’ in de hoofdnavigatie.
 
+## Onderwerpnavigatie onder de hero
+
+De aangeleverde screenshot van de verdiepingspagina en de filterrij op het Kennisoverzicht zijn de referentie. De onderwerprij deelt de rand, tussenruimte, typografie en lege cirkel met de filters. Onderwerptitels behouden hun eigen schrijfwijze. De rij volgt het inhoudsraster, lijnt vanaf tablet rechts uit en loopt op smalle schermen door op meerdere regels.
+
+De navigatie is een transparante strook in de gedeelde presentatieketen en activeert daar de afstandsregel voor gelijke vlakken. Bij hetzelfde ononderbroken achtergrondvlak vervalt de extra bovenruimte van de volgende strook, zoals bij de cijfers op Samenwonen.
+
+De rij koppelt gepubliceerde, openbare pagina’s met dezelfde directe rechtsgebiedouder. Onderwerpen in de hoofdnavigatie volgen de menuvolgorde, overige onderwerpen volgen de paginavolgorde en titel. De huidige pagina draagt de actieve markering. Het kruisje is een gewone link naar de bovenliggende pagina. Het gebruikt wit op koraal, turquoise en groen, en donker op geel. Hover en focus gebruiken de kleur en tekstvariant van het rechtsgebied.
+
+Het kruisje en de lege cirkel staan op dezelfde plek en nemen evenveel ruimte in. De actieve knop behoudt daardoor zijn afmetingen, met een klikvlak van 2 rem breed rond het kruisje.
+
 Vanaf 3.5.8 opent de eerste beschikbare tab automatisch. De oude gebiedskeuze is verborgen in het paginabeheer.
 
 Vanaf 3.5.10 valt de rechterrand van de offertekaart op desktop precies op het midden tussen de locatiekaarten wanneer het formulier direct op die strook volgt.
@@ -518,5 +530,7 @@ Vanaf 3.5.10 valt de rechterrand van de offertekaart op desktop precies op het m
 Vanaf 3.5.11 eindigt het witte titelvlak in de hero van Utrecht en Maarssen op dezelfde middenlijn als het grijze beeldvlak eronder, vanaf het desktopbreekpunt.
 
 Vanaf 3.5.12 eindigt ieder wit titelvlak in een fotohero op de middenlijn van de pagina, vanaf het desktopbreekpunt.
+
+De kop van een onderwerp krijgt op desktop 24 px extra regelbreedte binnen het witte titelvlak. Als ‘Samenlevingscontract’ moet afbreken, heeft de overgang tussen ‘Samenlevings’ en ‘contract’ de voorkeur.
 
 Vanaf 3.6.0 heeft de strook Aanvraagformulier de keuze Knopstijl. Automatisch gebruikt de tekstlink op Utrecht en Maarssen en de gevulde knop op overige pagina’s. De twee expliciete keuzes gelden per strook.

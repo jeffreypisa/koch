@@ -752,3 +752,15 @@ Alle 78 basiscontroles slagen. De volledige Chrome-reeks telt 142 geslaagde test
 ## Beeldvullende offertekaart — 3.5.2
 
 CodeKit heeft de stylesheet gebouwd. Alle 78 basiscontroles en zes gerichte browsercontroles voor formulier, focus en strooklijnen slagen. Op de live contactpagina raken de afbeelding en de formulierstrook dezelfde boven- en onderrand op desktop. Na publicatie en legen van de SiteGround-cache geven Home, Contact, Utrecht, Maarssen en Offerte aanvragen versie 3.5.2 en de beeldvullende bestaande kaart.
+
+## Topbar menu voor Mijn dossier — 3.9.0
+
+Op `koch.test` is Topbar menu gekoppeld aan de gelijknamige menulocatie. De WordPress-menu-editor toont het item Mijn dossier en het bewerkbare URL-veld met de bestaande bestemming. De bovenbalk en het tablet- en mobiele menu tonen dezelfde bestemming. In een afzonderlijke WordPress-controle zijn een gewijzigd adres en de instelling voor openen in een nieuw tabblad doorgegeven aan de header.
+
+Er zijn 146 geslaagde browsertests en 14 schermspecifieke tests zijn overgeslagen. De proeven voor submenu’s en slidergrenzen slaagden. Login, de anonieme beheerredirect, 404 en de melding bij lege zoekresultaten zijn gecontroleerd. De browserfixtures zijn opgeruimd. Alle 78 basiscontroles en de versiecontrole tegen HEAD slaagden.
+
+## Profieltekst naast het teamportret — 3.9.2
+
+Op de lokale teamlidpagina van Wietske staat de profieltekst bij de contactgegevens. Chrome toont het portret rechts op 1440 en 768 px en onder de tekst op 390 px, met één H1 en zonder horizontale overloop. WordPress-rendering met tijdelijke gegevens in geheugen bevestigt dat Tekst met beeld zonder afbeelding in het profiel wordt opgenomen en een strook met eigen afbeelding afzonderlijk blijft. De volgende en afsluitende strook verschijnen elk eenmaal.
+
+Alle 78 basiscontroles en de versiecontrole tegen HEAD slagen. Het submenu Over ons is op alle drie breedtes getest. Begin en einde van de geschiedenisslider zijn op desktop gecontroleerd. Login, anonieme beheerredirect, 404 en lege zoekresultaten gaven de verwachte uitkomst. De gerichte Playwright-suite startte niet wegens een bestaand fixturestatusbestand. De browsercontroles zijn daarom rechtstreeks op de lokale pagina’s uitgevoerd. De wijziging gebruikt de bestaande gebouwde stylesheet.

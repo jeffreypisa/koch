@@ -5,6 +5,7 @@
 }
 $section-surfaces:map-merge($theme-colors,(body:$body-bg,tertiary:$body-tertiary-bg,white:$white));
 $merge-adjacent-section-spacing:true !default;
+$spacing-predecessor:if($merge-adjacent-section-spacing, '.section', '.section[data-merge-next-section-spacing]');
 $uninterrupted:':not([data-section-background-media]):not(:has(.extra-background, > .achtergrond, > .archive-title__media))';
 :root {--section-space-mobile:3rem;--section-space-tablet:4rem;--section-space-desktop:5rem;--collection-gap:24px;}
 .section {padding-block:var(--section-space-mobile);}
@@ -24,7 +25,9 @@ $uninterrupted:':not([data-section-background-media]):not(:has(.extra-background
  [data-page-surface="#{$name}"],.section[data-section-background="#{$name}"] {background-color:$color;}
  .section[data-section-surface="#{$name}"] [data-card-surface="auto"] {@include blanco-card-colors($card);}
  @each $next,$next-color in $section-surfaces {
-  @if $merge-adjacent-section-spacing and $color==$next-color {.section[data-section-surface="#{$name}"]#{$uninterrupted} + .section[data-section-surface="#{$next}"]#{$uninterrupted} {padding-top:0;}}
+  @if $color==$next-color {
+   #{$spacing-predecessor}[data-section-surface="#{$name}"]#{$uninterrupted} + .section[data-section-surface="#{$next}"]#{$uninterrupted} {padding-top:0;}
+  }
   .section[data-section-surface="#{$name}"] [data-card-surface="#{$next}"] {
    @include blanco-card-colors(if($color==$next-color,$card,$next-color));
   }

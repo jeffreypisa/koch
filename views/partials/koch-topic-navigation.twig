@@ -1,0 +1,23 @@
+<nav class="section koch-topic-navigation" {{ section_attributes(section_design('topic_navigation'))|raw }} data-merge-next-section-spacing aria-labelledby="koch-topic-navigation-label">
+    <div class="container">
+        <p class="koch-category-caption" id="koch-topic-navigation-label">{{ 'Navigeer naar andere onderwerpen'|pll }}</p>
+        <ul class="koch-category-options list-unstyled d-flex flex-wrap justify-content-md-end mb-0">
+            {% for topic in navigation.topics %}
+                <li>
+                    {% if topic.current %}
+                        <div class="koch-category-option">
+                            <span aria-current="page">{{ topic.title }}</span>
+                            <a class="koch-topic-return" href="{{ navigation.parent_url|wp_url }}" aria-label="{{ 'Terug naar %s'|pll|format(navigation.parent_title) }}">
+                                <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+                                    <path d="m4.5 4.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    {% else %}
+                        <a class="koch-category-option" href="{{ topic.url|wp_url }}">{{ topic.title }}</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</nav>

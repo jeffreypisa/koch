@@ -70,7 +70,13 @@ final class Sections {
             $context=['section'=>$row,'website_content'=>$website,'modules'=>Theme::config()['modules'],'card_surface'=>$design['card_surface']];
             $html=Timber::compile('sections/'.$type.'.twig',apply_filters('blanco_section_context',$context,$row,$index));
             if(!self::meaningful($html))continue;
-            $out[]=['acf_fc_layout'=>$type,'anker'=>sanitize_title($row['anker']??''),'design'=>$design,'html'=>$html];
+            $out[]=[
+                'acf_fc_layout'=>$type,
+                'anker'=>sanitize_title($row['anker']??''),
+                'design'=>$design,
+                'html'=>$html,
+                'text_only'=>$type==='tekst'||($type==='tekst_beeld'&&empty($row['afbeelding'])),
+            ];
         }
         return $out;
     }

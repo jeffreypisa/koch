@@ -3540,6 +3540,14 @@
       "oAP" : "\/views\/partials\/koch-team-profile.twig",
       "oF" : 0
     },
+    "\/views\/partials\/koch-topic-navigation.twig" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/views\/partials\/koch-topic-navigation.twig",
+      "oF" : 0
+    },
     "\/views\/partials\/menu-dropdown.twig" : {
       "cB" : 0,
       "ft" : 8192,

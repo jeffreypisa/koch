@@ -39,7 +39,10 @@ final class Navigation {
                 $post = get_post((int) $item->object_id);
                 if (!$post || !is_post_publicly_viewable($post) || $post->post_password !== '') continue;
             }
-            $links[] = ['title'=>$item->title, 'url'=>$item->url, 'target'=>$item->target];
+            $links[] = [
+                'title'=>$item->title, 'url'=>$item->url, 'target'=>$item->target,
+                'page_id'=>$item->type === 'post_type' && $item->object === 'page' ? (int) $item->object_id : 0,
+            ];
         }
         return $links;
     }
@@ -66,6 +69,14 @@ final class Navigation {
     }
 
     public function context(array $context): array {
+        $topbar_menu_id = get_nav_menu_locations()['topbar'] ?? 0;
+        if ($topbar_menu_id) {
+            $topbar_items = wp_get_nav_menu_items($topbar_menu_id) ?: [];
+            $context['header_dossier_link'] = self::links($topbar_items, 0)[0] ?? null;
+        } else {
+            $url = \Blanco\Navigation::settings()['dossier_url'] ?? '';
+            $context['header_dossier_link'] = $url ? ['url'=>$url, 'title'=>null, 'target'=>''] : null;
+        }
         $context['koch_takeover']=self::enabled();
         if(!$context['koch_takeover'])return $context;
         $items = self::items();

@@ -30,7 +30,6 @@ final class Navigation {
         $context['header_menu_breakpoint'] = $settings['breakpoint'];
         $context['mega_dropdown_interaction'] = $settings['interaction'];
         $context['header_topbar'] = $settings['topbar'];
-        $context['header_dossier_url'] = $settings['dossier_url'] ?? '';
         $context['header_navigation'] = ['hover'=>'underline','active'=>'underline','link_class'=>'fw-medium','list_class'=>'gap-4'];
         $logo = (int)get_theme_mod('custom_logo');
         $context['brand'] = ['logo'=>$logo ? wp_get_attachment_image_url($logo,'full') : '', 'logo_dark'=>'', 'logo_frame'=>''];

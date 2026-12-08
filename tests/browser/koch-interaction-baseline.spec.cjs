@@ -21,7 +21,7 @@ test('Koch topbar shares the header edge and opening takeover preserves the page
         await expect(contact).toHaveCSS('font-weight', '600');
         await expect(contact).toHaveCSS('font-size', '16px');
         await expect(dossier).toBeVisible();
-        await expect(dossier).toHaveAttribute('href','https://branding.nl/');
+        await expect(dossier).toHaveAttribute('href', /^https?:\/\//);
         await expect(page.locator('.header-inline-nav-list')).toHaveCSS('gap', '30px');
         const icon = await search.locator('img').boundingBox();
         const button = await toggle.boundingBox();
@@ -171,7 +171,11 @@ test('Koch menu keeps its painted panel on close and icon links stay undecorated
     }
     await expect(subject.locator('span:not([aria-hidden])')).toHaveCSS('background-image','none');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    const footerLink=page.locator('.koch-footer .koch-text-link').first();await footerLink.scrollIntoViewIfNeeded();
+    const footer=page.locator('.koch-footer');
+    const footerLink=footer.locator('.koch-footer-contact a:has(.koch-link-arrow)').first();
+    const footerWeight=await footer.locator('li a').first().evaluate(link=>getComputedStyle(link).fontWeight);
+    await expect(footerLink.locator('.koch-link-label')).toHaveCSS('font-weight',footerWeight);
+    await footerLink.scrollIntoViewIfNeeded();
     if(info.project.name==='desktop')await footerLink.hover();
     else {await page.keyboard.press('Tab');await footerLink.focus();}
     await expect(footerLink).toHaveCSS('text-decoration-line','none');

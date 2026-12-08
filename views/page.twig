@@ -3,6 +3,9 @@
 {% if post.password_required %}<section class="section"><div class="container"><h1>{{ post.title }}</h1>{{ post.content|raw }}</div></section>
 {% else %}
 {% include 'partials/koch-hero.twig' %}
+{% if koch_topic_navigation %}
+    {% include 'partials/koch-topic-navigation.twig' with {navigation:koch_topic_navigation} only %}
+{% endif %}
 {% if post.content %}<section class="section section-article" {{ section_attributes(section_design('article'))|raw }}><div class="container"><div class="rich-text">{{ post.content|raw }}</div></div></section>{% endif %}
 {% include 'sections.twig' with {sections:sections|merge(bottom_sections|default([]))} %}
 {% endif %}

@@ -16,6 +16,12 @@
   .koch-form-content {max-width:25.5rem;}
  }
  .koch-page-hero.has-image>.container {padding-inline:0;}
+ &.koch-topic-page .koch-page-hero {
+  h1 {hyphens:auto;}
+  @include media-breakpoint-up(lg) {
+   &.has-image .koch-page-hero-copy h1 {margin-inline-end:-1.5rem;}
+  }
+ }
  .koch-facts {
   --koch-facts-ink:#5a5b62;
  }
@@ -252,15 +258,17 @@
    img {display:block;}
   }
  }
- .koch-category-filter legend {float:none;width:auto;margin:0 0 .8125rem auto;font-size:1rem;line-height:1.75;text-align:right;}
+ .koch-category-caption {float:none;width:auto;margin:0 0 .8125rem auto;font-size:1rem;line-height:1.75;text-align:right;}
  .koch-category-options {gap:.3125rem;border-block-start:1px solid #d3d3d3;padding-block-start:1.1875rem;}
- .koch-category-filter label {
-  position:relative;cursor:pointer;font-size:.8125rem;font-weight:600;line-height:1.3125rem;text-transform:uppercase;
+ .koch-category-option {
+  position:relative;font-size:.8125rem;font-weight:600;line-height:1.3125rem;
   display:inline-flex;align-items:center;gap:.5rem;min-block-size:30px;padding:.1875rem .5rem;border:1px solid #d3d3d3;border-radius:5px;
  }
+ .koch-category-filter .koch-category-option {cursor:pointer;text-transform:uppercase;}
  .koch-category-filter input {position:absolute;opacity:0;width:1px;height:1px;}
- .koch-category-filter label::after {
-  content:'';flex:none;inline-size:14px;block-size:14px;
+ $category-indicator-size:14px;
+ :is(.koch-category-filter label, .koch-topic-navigation a.koch-category-option)::after {
+  content:'';flex:none;inline-size:$category-indicator-size;block-size:$category-indicator-size;
   background:url('../images/figma/koch-category-unselected.svg') center / contain no-repeat;
  }
  .koch-category-filter label:has(input:checked)::after {
@@ -271,6 +279,27 @@
  }
  .koch-category-options label:has(input:checked) + .koch-category-clear {display:block;}
  .koch-category-filter label:has(input:focus-visible),.koch-category-clear:focus-visible {outline:2px solid #12806b;outline-offset:2px;}
+ .koch-topic-navigation {
+  padding-block:map-get($spacers, 4);
+  > .container {padding-inline:var(--koch-content-padding, var(--koch-mobile-content-gutter));}
+  @include media-breakpoint-up(md) {padding-block:map-get($spacers, 5);}
+
+  .koch-category-option {color:var(--koch-ink);text-decoration:none;overflow-wrap:anywhere;vertical-align:top;}
+  :is(a.koch-category-option,.koch-topic-return):focus-visible {outline:2px solid var(--koch-link-highlight);outline-offset:2px;}
+  .koch-topic-return {
+   $return-target-width:2rem;
+   display:grid;place-items:center;flex:none;inline-size:$return-target-width;min-block-size:28px;
+   // Keep the full link clickable while reserving only the indicator's width.
+   margin-block:-.1875rem;
+   margin-inline:calc(($category-indicator-size - $return-target-width) / 2);
+   border-radius:5px;
+  }
+  .koch-topic-return svg {
+   display:block;inline-size:$category-indicator-size;block-size:$category-indicator-size;border-radius:50%;
+   background-color:var(--koch-accent);color:var(--koch-topic-cross-ink, #{$white});
+  }
+ }
+ &.area-ondernemingsrecht .koch-topic-navigation {--koch-topic-cross-ink:#3b3f40;}
  .koch-select-filters>[data-filter-name] {width:240px;margin-bottom:0!important;}
  .koch-select-filters select {background-color:#f5f5f5;border:0;border-radius:0;padding:1rem;min-height:52px;font-size:16px;font-weight:300;}
  .koch-select-filters select:focus {outline:2px solid #12806b;outline-offset:-2px;box-shadow:none;}
@@ -437,7 +466,7 @@
   }
   .koch-history-timeline button {flex:0 0 var(--koch-history-step);min-height:44px;font-size:.875rem;font-weight:700;}
   .koch-history-timeline button span {width:11px;height:11px;margin-top:.5rem;box-shadow:none;}
-  .koch-category-filter legend {margin-inline-start:0;text-align:left;}
+  .koch-category-caption {margin-inline-start:0;text-align:left;}
   .koch-select-filters {gap:1rem!important;}
   .koch-select-filters>[data-filter-name] {width:100%;}
   .koch-faq-filters {gap:1rem;flex-direction:column;}
@@ -502,7 +531,7 @@
   .koch-page-hero.has-image .koch-page-hero-copy {padding-bottom:1.25rem;}
   .koch-page-hero-copy .lead {max-width:27rem;margin-bottom:0;}
 
-  .koch-page-hero + .section-tekst .section-intro {
+  :is(.koch-page-hero, .koch-topic-navigation) + .section-tekst .section-intro {
    max-width:32rem;
    margin-inline-start:1.5rem;
   }

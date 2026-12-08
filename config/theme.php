@@ -1,7 +1,7 @@
 <?php
 /** Technical and design choices in code; editors manage only content. */
 return [
-    'menus' => ['primary'=>'Hoofdnavigatie', 'footer'=>'Footernavigatie', 'subfooter'=>'Subfooter', 'takeover_footer'=>'Onderaan het uitklapmenu'],
+    'menus' => ['primary'=>'Hoofdnavigatie', 'topbar'=>'Topbar menu', 'footer'=>'Footernavigatie', 'subfooter'=>'Subfooter', 'takeover_footer'=>'Onderaan het uitklapmenu'],
     'header' => [
         'mode'=>'takeover', // mega_dropdown | normal (dropdown) | takeover
         'interaction'=>'hover', // hover | click; keyboard and touch are preserved

@@ -1,4 +1,4 @@
-{% for section in section_rows(sections) %}
+{% for section in prepared_sections ?? section_rows(sections) %}
 <section class="section section-{{ section.acf_fc_layout }}" {{ section_attributes(section.design)|raw }}{% if section.anker %} id="{{ section.anker }}"{% endif %}>
 <div class="container section-content">{{ section.html|raw }}</div>
 </section>

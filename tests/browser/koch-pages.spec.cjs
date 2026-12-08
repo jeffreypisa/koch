@@ -464,6 +464,24 @@ test('Ondernemingsrecht uses the Figma label and surface colors and uploaded ill
     await expect(link).toHaveCSS('color','rgb(140, 105, 0)');
 });
 
+test('Koch topic navigation keeps the same dimensions when a topic becomes active', async ({page}) => {
+    const areaPath = '/rechtsgebieden/ondernemingsrecht/';
+    await page.goto(url(areaPath + 'bedrijf-oprichten/'));
+    const navigation = page.locator('.koch-topic-navigation');
+    const nextTopic = navigation.locator('a.koch-category-option').first();
+    const measure = locator => locator.evaluate(async element => {
+        await document.fonts.ready;
+        const {width, height} = element.getBoundingClientRect();
+        return {width, height};
+    });
+    const inactiveSize = await measure(nextTopic);
+    await nextTopic.click();
+    const activeTopic = navigation.locator('.koch-category-option').filter({has: page.locator('[aria-current="page"]')});
+    expect(await measure(activeTopic)).toEqual(inactiveSize);
+    await activeTopic.getByRole('link', {name: 'Terug naar Ondernemingsrecht'}).click();
+    await expect(page).toHaveURL(url(areaPath));
+});
+
 test('Koch history timeline follows slides, keyboard and reduced motion',async({page})=>{
     await page.emulateMedia({reducedMotion:'reduce'});await page.goto(url('/over-ons/'));
     const history=page.locator('[data-koch-history]');

@@ -24,7 +24,10 @@ test('Koch mobile takeover follows the Figma levels, returns focus and keeps its
     await expect(menu.locator('.koch-menu-areas')).toBeHidden();
     const dossier=menu.getByRole('link',{name:'Mijn dossier',exact:true});
     await expect(dossier).toBeVisible();
-    await expect(dossier).toHaveAttribute('href','https://branding.nl/');
+    const desktopDossier = page.locator('.koch-topbar a').filter({hasText: /^Mijn dossier$/});
+    const dossierUrl = await desktopDossier.getAttribute('href');
+    expect(dossierUrl).toMatch(/^https?:\/\//);
+    await expect(dossier).toHaveAttribute('href', dossierUrl);
     await expect(dossier).toHaveCSS('font-size','16px');
     await expect(dossier).toHaveCSS('font-weight','600');
     await expect(dossier.locator('.koch-link-label')).toHaveText('Mijn dossier');

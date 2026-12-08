@@ -95,8 +95,41 @@ final class Pages {
         $area = Site::area($id);
         return $area !== 'algemeen' && get_post_field('post_name', $id) !== $area;
     }
+
+    private static function topicNavigation(\WP_Post $page, array $areas): array {
+        $parentId = (int) $page->post_parent;
+        $area = array_column($areas, null, 'id')[$parentId] ?? null;
+        if (!$area || $page->post_status !== 'publish' || $page->post_password !== '') return [];
+
+        $siblings = get_posts([
+            'post_type' => 'page',
+            'post_status' => 'publish',
+            'post_parent' => $parentId,
+            'has_password' => false,
+            'posts_per_page' => -1,
+            'orderby' => ['menu_order' => 'ASC', 'title' => 'ASC', 'ID' => 'ASC'],
+            'suppress_filters' => false,
+        ]);
+        $topics = [];
+        foreach ($siblings as $sibling) {
+            $topics[$sibling->ID] = [
+                'title' => get_the_title($sibling),
+                'url' => get_permalink($sibling),
+                'current' => $sibling->ID === $page->ID,
+            ];
+        }
+        if (count($topics) < 2 || !isset($topics[$page->ID])) return [];
+
+        $menuOrder = array_flip(array_column($area['children'], 'page_id'));
+        $ordered = array_replace(array_intersect_key($menuOrder, $topics), $topics);
+        return ['parent_url' => $area['url'], 'parent_title' => $area['title'], 'topics' => array_values($ordered)];
+    }
+
     public function context(array $context): array {
         $context['koch_location_page']=self::isLocationPage();
+        if (is_page() && get_queried_object() instanceof \WP_Post) {
+            $context['koch_topic_navigation'] = self::topicNavigation(get_queried_object(), $context['koch_areas'] ?? []);
+        }
         $type=is_page('ons-team')?'koch_team':(is_post_type_archive('koch_kennis')?'koch_kennis':'');
         if($type){
             foreach(\Blanco\WebsiteContent::data()['archiefteksten']??[] as $intro)if(($intro['berichttype']??'')===$type){

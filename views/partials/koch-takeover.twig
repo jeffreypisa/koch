@@ -2,7 +2,7 @@
 <div class="container koch-takeover-content">
 <nav class="koch-menu-primary" aria-label="{{ 'Take-over primair menu'|pll }}">
 {% for item in header_items %}{% set style=item.link_stijl|default(item.meta('link_stijl')|default('link')) %}{% if style == 'link' %}<a href="{{ item.link|wp_url }}"{% if item.object_id == koch_menu_root_id %} class="is-active" aria-current="true" data-koch-menu-reset{% elseif koch_menu_about and item.object_id == koch_menu_about.id %} id="koch-menu-about-trigger" data-koch-menu-about aria-expanded="false" aria-controls="koch-menu-about-panel"{% elseif koch_menu_knowledge_image and function('untrailingslashit',item.link) == function('untrailingslashit',koch_menu_knowledge_url) %} data-koch-menu-knowledge{% endif %}><span class="koch-link-label">{{ item.title }}</span></a>{% endif %}{% endfor %}
-{% if header_dossier_url %}<a class="d-none d-md-block d-lg-none" href="{{ header_dossier_url|wp_url }}"><span class="koch-link-label">{{ 'Mijn dossier'|pll }}</span></a>{% endif %}
+{% if header_dossier_link %}<a class="d-none d-md-block d-lg-none" href="{{ header_dossier_link.url|wp_url }}"{% if header_dossier_link.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="koch-link-label">{{ header_dossier_link.title|default('Mijn dossier'|pll)|e }}</span></a>{% endif %}
 {% if koch_contact %}<a class="d-lg-none" href="{{ koch_contact|wp_url }}"><span class="koch-link-label">{{ 'Contact'|pll }}</span></a>{% endif %}
 </nav>
 <div class="koch-menu-areas" id="koch-menu-areas" role="group" aria-label="{{ 'Kies een rechtsgebied'|pll }}">
@@ -33,7 +33,7 @@
 </div>
 </div>
 <div class="koch-menu-actions">
-    {% if header_dossier_url %}<a class="koch-menu-dossier" href="{{ header_dossier_url|wp_url }}"><span class="koch-link-label">{{ 'Mijn dossier'|pll }}</span></a>{% endif %}
+    {% if header_dossier_link %}<a class="koch-menu-dossier" href="{{ header_dossier_link.url|wp_url }}"{% if header_dossier_link.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="koch-link-label">{{ header_dossier_link.title|default('Mijn dossier'|pll)|e }}</span></a>{% endif %}
     {% for item in header_items %}
         {% if item.link_stijl|default(item.meta('link_stijl')|default('link')) == 'btn-primary' %}
             <a class="btn btn-light" href="{{ item.link|wp_url }}"{% if item.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>

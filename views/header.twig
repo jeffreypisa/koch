@@ -36,7 +36,7 @@
 	<div class="container-fluid container-{{ menu_breakpoint }}">
 		<div class="row w-100 g-2">
 			<div class="col d-flex align-items-center justify-content-end koch-topbar-links">
-				{% if header_dossier_url %}<a href="{{ header_dossier_url|wp_url }}">{{ 'Mijn dossier'|pll }}</a>{% endif %}
+				{% if header_dossier_link %}<a href="{{ header_dossier_link.url|wp_url }}"{% if header_dossier_link.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ header_dossier_link.title|default('Mijn dossier'|pll)|e }}</a>{% endif %}
 				<a href="{{ koch_contact }}">Contact</a>
 				<a class="koch-topbar-search" href="{{ site.url }}/?s=" aria-label="Zoeken op de website"><img src="{{ function('get_template_directory_uri') }}/images/menu/search.svg" width="12" height="12" alt=""></a>
 			</div>

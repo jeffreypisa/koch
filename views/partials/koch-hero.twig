@@ -33,6 +33,9 @@
     {% endif %}
   </div>
 {% endif %}
-<div class="container"><div class="koch-page-hero-copy"><p class="koch-label">{{ koch_hero.label|default('Koch notarissen') }}</p><h1 id="page-title">{{ koch_hero.title|default(post.title) }}</h1>{% if koch_hero.intro %}<p class="lead">{{ koch_hero.intro }}</p>{% endif %}{{ button(koch_hero.link, koch_location_page ? 'text' : 'primary')|raw }}</div></div></section>
+{% set hero_title = koch_hero.title|default(post.title) %}
+{# Prefer the compound boundary even when the browser lacks a Dutch hyphenation dictionary. #}
+{% if hero_title == 'Samenlevingscontract' %}{% set hero_title = 'Samenlevings­contract' %}{% endif %}
+<div class="container"><div class="koch-page-hero-copy"><p class="koch-label">{{ koch_hero.label|default('Koch notarissen') }}</p><h1 id="page-title">{{ hero_title }}</h1>{% if koch_hero.intro %}<p class="lead">{{ koch_hero.intro }}</p>{% endif %}{{ button(koch_hero.link, koch_location_page ? 'text' : 'primary')|raw }}</div></div></section>
 {% endif %}
 {% endif %}

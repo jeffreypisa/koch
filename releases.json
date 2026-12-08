@@ -2,6 +2,55 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
+      "version": "3.9.3",
+      "date": "2026-12-08",
+      "changes": [
+        "Houd de afmetingen van onderwerpknoppen gelijk wanneer een onderwerp actief wordt."
+      ]
+    },
+    {
+      "version": "3.9.2",
+      "date": "2026-12-08",
+      "changes": [
+        "Sluit de profieltekst op teamlidpagina’s aan op de contactgegevens, met het portret rechts vanaf tablet."
+      ]
+    },
+    {
+      "version": "3.9.1",
+      "date": "2026-12-08",
+      "changes": [
+        "Geef de kantoorlinks in de footer hetzelfde normale tekstgewicht als de andere footerlinks."
+      ]
+    },
+    {
+      "version": "3.9.0",
+      "date": "2026-12-07",
+      "changes": [
+        "Maakt Mijn dossier in de desktopbovenbalk en het mobiele menu beheerbaar via een eigen WordPress-menulocatie."
+      ]
+    },
+    {
+      "version": "3.8.2",
+      "date": "2026-12-07",
+      "changes": [
+        "Verwijder de automatische aanhalingstekens rond de tekst in Klantenervaringen."
+      ]
+    },
+    {
+      "version": "3.8.1",
+      "date": "2026-12-07",
+      "changes": [
+        "Geef lange onderwerptitels in de fotohero meer ruimte en breek Samenlevingscontract zo nodig af op de woordgrens."
+      ]
+    },
+    {
+      "version": "3.8.0",
+      "date": "2026-12-07",
+      "changes": [
+        "Voeg onder de hero van rechtsgebiedonderwerpen navigatie toe naar zusterpagina’s en de bovenliggende pagina."
+      ]
+    },
+    {
       "version": "3.7.0",
       "date": "2026-12-07",
       "changes": [
