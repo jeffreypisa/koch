@@ -17873,6 +17873,13 @@ html:has(body.koch-has-takeover) {
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+.koch :where(.koch-team-profile) .koch-team-role,
+.koch :where(.koch-team-profile .koch-team-contact-in-functiestijl) .koch-card-contact {
+  color: #12806b;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+}
 .koch .koch-card-contact:is(:hover, :focus-visible) {
   color: #12806b;
   text-decoration: underline;
@@ -17897,8 +17904,6 @@ html:has(body.koch-has-takeover) {
   overflow-wrap: anywhere;
 }
 .koch .koch-team-profile .koch-team-role {
-  color: #12806b;
-  font-weight: 600;
   margin: 0.375rem 0 0.75rem;
 }
 .koch .koch-team-profile .koch-card-contact:first-of-type {

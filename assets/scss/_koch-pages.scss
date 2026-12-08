@@ -227,6 +227,13 @@
   .koch-text-link {color:#5e6264;padding-block-start:.8125rem;}
  }
  .koch-card-contact {position:relative;z-index:2;display:block;font-size:1rem;line-height:1.75;font-weight:300;color:#5a5b62;text-decoration:none;overflow-wrap:anywhere;}
+ :where(.koch-team-profile) .koch-team-role,
+ :where(.koch-team-profile .koch-team-contact-in-functiestijl) .koch-card-contact {
+  color:$secondary;
+  font-size:inherit;
+  font-weight:600;
+  line-height:inherit;
+ }
  .koch-card-contact:is(:hover,:focus-visible) {color:#12806b;text-decoration:underline;}
  .section.koch-team-profile:not([data-section-spacing]) {
   padding-block:clamp(2rem, 4vw, 3.5rem);
@@ -246,11 +253,7 @@
    }
   }
   h1 {overflow-wrap:anywhere;}
-  .koch-team-role {
-   color:$secondary;
-   font-weight:600;
-   margin:.375rem 0 .75rem;
-  }
+  .koch-team-role {margin:.375rem 0 .75rem;}
   .koch-card-contact:first-of-type {margin-block-start:.75rem;}
   .koch-team-profile-portrait {
    max-inline-size:18rem;

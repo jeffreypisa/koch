@@ -1,4 +1,9 @@
 {% set is_team = archive_key == 'koch_team' %}
+{% set title = item.title %}
+{% if archive_key == 'koch_kennis' %}
+  {# Give the compound a preferred break before falling back to overflow wrapping. #}
+  {% set title = title|replace({'Overdrachtsbelasting':'Overdrachts­belasting'}) %}
+{% endif %}
 {% set heading_tag = related_card ? 'h3' : 'h2' %}
 {% set image_size = is_team ? 'koch-team-card' : 'blanco-card' %}
 {% set image_sizes = is_team ? '(min-width: 1200px) 315px, (min-width: 768px) 50vw, 100vw' : '(min-width: 992px) 33vw, 100vw' %}
@@ -14,7 +19,7 @@
   </div>
   {% endif %}
   <div class="card-body d-flex flex-column">
-    <{{ heading_tag }}><a class="stretched-link" href="{{ item.link }}">{{ item.title }}</a></{{ heading_tag }}>
+    <{{ heading_tag }}><a class="stretched-link" href="{{ item.link }}">{{ title }}</a></{{ heading_tag }}>
     {% if is_team %}
       {% include 'partials/koch-team-details.twig' with {member:item} only %}
     {% else %}

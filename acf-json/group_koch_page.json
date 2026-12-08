@@ -13,13 +13,6 @@
                 "param": "post_type",
                 "value": "koch_kennis"
             }
-        ],
-        [
-            {
-                "operator": "==",
-                "param": "post_type",
-                "value": "koch_team"
-            }
         ]
     ],
     "position": "normal",
@@ -32,7 +25,7 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796029071,
+    "modified": 1796729213,
     "title": "Hero",
     "key": "group_koch_page",
     "menu_order": -10,

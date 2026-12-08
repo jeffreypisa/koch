@@ -2,6 +2,10 @@
 
 Wijzigingen per Blanco-release. `releases.json` is de bron; maak releases met `scripts/theme-release.py`.
 
+## 3.10.0 — 2026-12-08
+
+- Breek Overdrachtsbelasting op de woordgrens af, verberg Hero bij teamleden en maak de functiestijl voor contactlinks per teamlid instelbaar.
+
 ## 3.9.3 — 2026-12-08
 
 - Houd de afmetingen van onderwerpknoppen gelijk wanneer een onderwerp actief wordt.

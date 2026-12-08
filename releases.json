@@ -2,6 +2,13 @@
   "format": "blanco-releases-v1",
   "releases": [
     {
+      "version": "3.10.0",
+      "date": "2026-12-08",
+      "changes": [
+        "Breek Overdrachtsbelasting op de woordgrens af, verberg Hero bij teamleden en maak de functiestijl voor contactlinks per teamlid instelbaar."
+      ]
+    },
+    {
       "version": "3.9.3",
       "date": "2026-12-08",
       "changes": [

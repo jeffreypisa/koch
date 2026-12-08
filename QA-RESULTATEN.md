@@ -764,3 +764,11 @@ Er zijn 146 geslaagde browsertests en 14 schermspecifieke tests zijn overgeslage
 Op de lokale teamlidpagina van Wietske staat de profieltekst bij de contactgegevens. Chrome toont het portret rechts op 1440 en 768 px en onder de tekst op 390 px, met één H1 en zonder horizontale overloop. WordPress-rendering met tijdelijke gegevens in geheugen bevestigt dat Tekst met beeld zonder afbeelding in het profiel wordt opgenomen en een strook met eigen afbeelding afzonderlijk blijft. De volgende en afsluitende strook verschijnen elk eenmaal.
 
 Alle 78 basiscontroles en de versiecontrole tegen HEAD slagen. Het submenu Over ons is op alle drie breedtes getest. Begin en einde van de geschiedenisslider zijn op desktop gecontroleerd. Login, anonieme beheerredirect, 404 en lege zoekresultaten gaven de verwachte uitkomst. De gerichte Playwright-suite startte niet wegens een bestaand fixturestatusbestand. De browsercontroles zijn daarom rechtstreeks op de lokale pagina’s uitgevoerd. De wijziging gebruikt de bestaande gebouwde stylesheet.
+
+## Kenniskaart en teamlidbeheer — 3.10.0
+
+De lokale kenniskaart is in WordPress gerenderd met de actuele titel ‘Overdrachtsbelasting in 2026’. In Chrome bleef het woord op één regel als het paste. Bij afbreken op 1440, 1200 en 320 px viel de breuk tussen ‘Overdrachts’ en ‘belasting’. Het artikel zelf stond op de feedbacksite en ontbrak in de lokale database.
+
+In de lokale editor van Wietske ontbreekt Hero. De contactvelden en de standaard ingeschakelde schakelaar zijn zichtbaar. Beide ACF-groepen zijn bijgewerkt op hun bestaande ID. De eerdere veld-ID’s en profielwaarden zijn behouden en er zijn geen dubbele groepssleutels. Chrome bevestigt op 1440 en 390 px dat de contactlinks dezelfde typografie en kleur als ‘Notaris’ gebruiken. Een gesimuleerde opgeslagen uit-waarde levert de gewone linkopmaak op met dezelfde linkbestemmingen.
+
+CodeKit bouwde de stylesheet zonder fouten. Alle 78 basiscontroles, de releasecontrole tegen HEAD en acht gerichte browsertests voor teamkaarten, teamprofiel, submenu Over ons en slidergrenzen slaagden. Login, de anonieme beheerredirect, 404 en lege zoekresultaten zijn gecontroleerd. De browserfixtures zijn opgeruimd.
